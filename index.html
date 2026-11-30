@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Práctica: Creación de Videojuegos desde Cero en la Era de la IA</title>
+  <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+  <div class="portal-shell">
+    <header class="portal-topbar">
+      <div class="topbar-brand">
+        <button type="button" class="btn menu-toggle-btn" data-menu-toggle aria-expanded="false" aria-controls="navegacion-lateral">Menú</button>
+        <a class="topbar-title" href="index.html">Videojuegos desde Cero con IA</a>
+      </div>
+      <div class="topbar-actions">
+        <span class="badge">Avance: <strong data-progress-percent>0 %</strong></span>
+        <button type="button" class="btn" data-theme-toggle aria-pressed="false">Tema: Salvia Clara</button>
+      </div>
+    </header>
+
+    <aside id="navegacion-lateral" class="portal-sidebar" data-sidebar aria-label="Navegación de módulos">
+      <div class="card-subtle">
+        <strong>Tu progreso</strong>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" data-progress-bar style="inline-size: 0%"></div></div>
+        <p>Módulos: <strong data-progress-completed>0 / 11</strong> · Labs: <strong data-progress-labs>0 / 11</strong></p>
+      </div>
+      <nav aria-label="Mapa del curso">
+        <ul class="sidebar-nav">
+          <li><a class="sidebar-link is-active" href="index.html" aria-current="page"><span>Inicio · Ruta Completa</span></a></li>
+          <li><a class="sidebar-link" href="primeros-pasos-godot.html"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
+          <li><a class="sidebar-link" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-3-gdd-vertical-slice.html" data-nav-module="3"><span>3. GDD y Corte Vertical</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-4-arte-ui-audio.html" data-nav-module="4"><span>4. Arte, UI y Audio</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-5-entorno-ia-git.html" data-nav-module="5"><span>5. Godot 4, Git e IA</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-6-construccion-centinela.html" data-nav-module="6"><span>6. Construir Centinela</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-7-gamefeel-depuracion.html" data-nav-module="7"><span>7. Game Feel y Debug</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-8-salto-2d-a-3d.html" data-nav-module="8"><span>8. Salto de 2D a 3D</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-9-publicacion-multimotor.html" data-nav-module="9"><span>9. Publicar y Transferir</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-10-multijugador-red.html" data-nav-module="10"><span>10. Multijugador en Red</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-11-ia-enemigos-navegacion.html" data-nav-module="11"><span>11. IA de Enemigos</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="glosario.html"><span>Glosario y Errores</span></a></li>
+        </ul>
+      </nav>
+      <button type="button" class="btn" data-reset-progress>Reiniciar progreso</button>
+    </aside>
+
+    <main id="contenido-principal" class="portal-main">
+      <section class="hero-banner">
+        <span class="badge">Ruta autoguiada · 100 % offline-first · Del desarrollo web CRUD al videojuego completo</span>
+        <h1>Aprende a crear videojuegos desde cero dirigiendo Inteligencia Artificial</h1>
+        <p>Si alguna vez has hecho un formulario, una página web o una consulta a base de datos, ya tienes la lógica base. Aquí empiezas desde <strong>cero absoluto en videojuegos</strong>: primero juegas y ves qué ocurre en pantalla, luego aprendes a usar el editor gratuito <strong>Godot 4</strong> sin perderte entre botones, y por último diriges asistentes de IA con el método <strong>CRTT+L</strong> y la verificación <strong>V.E.R.A.</strong> para construir <em>Centinela del Faro</em> y tus propios juegos.</p>
+        <div class="callout">
+          <strong>Aviso único sobre materiales de práctica:</strong> Todos los ejemplos, escenarios de juego, activos visuales/sonoros y datos de partida guardada incluidos en este portal y en la carpeta <code>centinela-del-faro/</code> se prepararon únicamente para aprender y no contienen información real ni claves privadas.
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="primeros-pasos-godot.html">1. Cómo usar Godot 4 desde cero</a>
+          <a class="btn" href="#jugar-centinela-inicio">2. Probar el juego aquí ahora</a>
+          <a class="btn" href="modulo-1-del-crud-al-gameloop.html">3. Ir al Módulo 1</a>
+          <a class="btn" href="glosario.html">Glosario simple</a>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="por-donde-empezar-titulo">
+        <h2 id="por-donde-empezar-titulo">Por dónde empezar en 5 minutos (sin saber nada de videojuegos)</h2>
+        <p>No intentes leer todo de memoria antes de probar. Sigue este orden exacto para entender de qué habla la guía desde el primer minuto:</p>
+        <div class="grid-cards">
+          <article class="card-subtle">
+            <span class="badge badge-ok">Paso 1 · Juega primero</span>
+            <h3>Prueba <em>Centinela del Faro</em> abajo</h3>
+            <p>Antes de leer teoría, muévete en el tablero jugable de abajo con <code>WASD</code>, las flechas o la cruceta. Así verás qué son los cristales, el dron patrullero y la baliza de salida.</p>
+          </article>
+          <article class="card-subtle">
+            <span class="badge badge-ok">Paso 2 · Abre Godot 4</span>
+            <h3>Usa el manual de la herramienta</h3>
+            <p>Abre <a href="primeros-pasos-godot.html">Primeros Pasos con Godot 4</a>. Ahí descargas el juego (o lo lanzas directo si estás en <code>localhost:8051</code>) y conoces los 5 paneles del editor sin perderte.</p>
+          </article>
+          <article class="card-subtle">
+            <span class="badge">Paso 3 · Usa los módulos así</span>
+            <h3>Cada módulo tiene 4 pestañas</h3>
+            <p><strong>Pestaña 1:</strong> explicación en lenguaje claro. <strong>Pestaña 2:</strong> error típico vs. forma correcta. <strong>Pestaña 3:</strong> simulador interactivo y prompts. <strong>Pestaña 4:</strong> lista de chequeo y notas.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="jugar-centinela-inicio" class="mini-game-card" data-mini-centinela aria-labelledby="mini-centinela-inicio-titulo">
+        <div class="lab-header">
+          <h2 id="mini-centinela-inicio-titulo">Prueba en vivo: <em>Centinela del Faro</em> (en navegador o en Godot 4)</h2>
+          <span class="badge badge-ok">Juego base jugable</span>
+        </div>
+        <p>Este tablero reproduce en tu navegador las mecánicas reales del proyecto <code>centinela-del-faro/</code>: recoge los <strong>3 cristales azules</strong>, evita que el <strong>dron</strong> te alcance dentro de su círculo de detección y entra en la <strong>baliza verde</strong> a la derecha.</p>
+
+        <div class="mini-game-hud">
+          <span class="badge" data-mini-hud-lives>Vidas: 3 / 3</span>
+          <span class="badge" data-mini-hud-crystals>Cristales: 0 / 3</span>
+          <span class="badge" data-mini-hud-drone>Dron: PATRULLA</span>
+        </div>
+        <canvas id="mini-centinela-canvas" class="mini-game-canvas" width="640" height="360" aria-label="Versión jugable en navegador de Centinela del Faro"></canvas>
+        <p role="status" data-mini-status-msg>Haz clic sobre el tablero o usa WASD / Flechas / cruceta para recoger los 3 cristales.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="mini-toggle-btn">Activar teclado y jugar</button>
+          <button type="button" class="btn" id="mini-hit-btn">Simular toque de dron</button>
+          <button type="button" class="btn" id="mini-reset-btn">Reiniciar mini-juego</button>
+        </div>
+        <div class="mini-dpad" aria-label="Controles táctiles o con clic">
+          <button type="button" class="btn" data-mini-dir="left">← Izquierda</button>
+          <button type="button" class="btn" data-mini-dir="up">↑ Arriba</button>
+          <button type="button" class="btn" data-mini-dir="down">↓ Abajo</button>
+          <button type="button" class="btn" data-mini-dir="right">Derecha →</button>
+        </div>
+
+        <div class="grid-two">
+          <article class="card-subtle">
+            <h3>Abrir el juego real en Godot 4 (en este equipo)</h3>
+            <p>Si abriste esta guía desde <code>localhost:8051</code> con Godot 4 instalado, puedes lanzar la ventana real del juego o abrir su carpeta en el Explorador:</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" data-launch-godot>Jugar Centinela del Faro en Godot 4</button>
+              <button type="button" class="btn" data-open-guide-folder>Abrir carpeta del juego</button>
+            </div>
+            <p class="visual-lab-status" data-launcher-status role="status">También puedes ejecutar <code>.\abrir-en-godot.ps1 -Play</code> en PowerShell.</p>
+          </article>
+          <article class="card-subtle">
+            <h3>Descargar proyecto Godot (.zip) y aprender a usarlo</h3>
+            <p>¿Prefieres descargarlo o abrirlo en otro computador? Baja el paquete completo y sigue la guía visual paso a paso de Godot 4:</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" data-download-centinela>Descargar centinela-del-faro.zip</button>
+              <a class="btn" href="primeros-pasos-godot.html">Ver guía visual de Godot 4 →</a>
+            </div>
+            <p class="visual-lab-status" data-download-status role="status">Al descomprimirlo, abre Godot 4 → Importar → elige <code>project.godot</code>.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="tablero-avance-titulo">
+        <h2 id="tablero-avance-titulo">Tablero de tu recorrido autoguiado</h2>
+        <div class="kpi-grid">
+          <article class="card-subtle">
+            <span>Módulos completados</span>
+            <div class="kpi-value" data-progress-completed>0 / 11</div>
+            <p>De fundamentos 2D hasta 3D, red, IA táctica y exportación.</p>
+          </article>
+          <article class="card-subtle">
+            <span>Simuladores validados</span>
+            <div class="kpi-value" data-progress-labs>0 / 11</div>
+            <p>Evaluación determinista en tus decisiones técnicas.</p>
+          </article>
+          <article class="card-subtle">
+            <span>Hitos en Portafolio</span>
+            <div class="kpi-value" data-progress-notes>0 / 11</div>
+            <p>Notas propias consolidadas por cada estación.</p>
+          </article>
+          <article class="card-subtle">
+            <span>Avance global</span>
+            <div class="kpi-value" data-progress-percent>0 %</div>
+            <p>Persistencia local en tu navegador sin servidor.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="ruta-panoramica-titulo">
+        <h2 id="ruta-panoramica-titulo">Vista panorámica de los 11 módulos</h2>
+        <figure class="figure-slot">
+          <svg role="img" aria-label="Mapa en cinco etapas desde fundamentos CRUD hasta expansión 3D, red, IA y cierre de publicación" viewBox="0 0 980 190">
+            <rect x="8" y="25" width="175" height="135" rx="12" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+            <text x="20" y="54" fill="var(--accent-strong)" font-size="13" font-weight="700">Etapa 1 · Paradigma</text>
+            <text x="20" y="82" fill="var(--text-main)" font-size="12">M1: CRUD → Game Loop</text>
+            <text x="20" y="104" fill="var(--text-main)" font-size="12">M2: 8 Motores</text>
+            <text x="20" y="132" fill="var(--text-muted)" font-size="11">Mentalidad y elección</text>
+            <line x1="183" y1="92" x2="203" y2="92" stroke="var(--accent)" stroke-width="3"></line>
+
+            <rect x="203" y="25" width="180" height="135" rx="12" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+            <text x="215" y="54" fill="var(--accent-strong)" font-size="13" font-weight="700">Etapa 2 · Preparación</text>
+            <text x="215" y="82" fill="var(--text-main)" font-size="12">M3: GDD y Niveles</text>
+            <text x="215" y="104" fill="var(--text-main)" font-size="12">M4: Arte, UI y Audio</text>
+            <text x="215" y="126" fill="var(--text-main)" font-size="12">M5: Godot 4, Git y CRTT+L</text>
+            <line x1="383" y1="92" x2="403" y2="92" stroke="var(--accent)" stroke-width="3"></line>
+
+            <rect x="403" y="25" width="180" height="135" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+            <text x="415" y="54" fill="var(--accent-strong)" font-size="13" font-weight="700">Etapa 3 · Juego Base</text>
+            <text x="415" y="82" fill="var(--text-main)" font-size="12">M6: Centinela del Faro</text>
+            <text x="415" y="104" fill="var(--text-main)" font-size="12">M7: Game Feel y Debug</text>
+            <text x="415" y="132" fill="var(--text-muted)" font-size="11">Construcción con IA</text>
+            <line x1="583" y1="92" x2="603" y2="92" stroke="var(--accent)" stroke-width="3"></line>
+
+            <rect x="603" y="25" width="180" height="135" rx="12" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+            <text x="615" y="54" fill="var(--accent-strong)" font-size="13" font-weight="700">Etapa 4 · Expansión</text>
+            <text x="615" y="82" fill="var(--text-main)" font-size="12">M8: Salto de 2D a 3D</text>
+            <text x="615" y="104" fill="var(--text-main)" font-size="12">M10: Multijugador Red</text>
+            <text x="615" y="126" fill="var(--text-main)" font-size="12">M11: IA de Enemigos</text>
+            <line x1="783" y1="92" x2="803" y2="92" stroke="var(--ok)" stroke-width="3"></line>
+
+            <rect x="803" y="25" width="169" height="135" rx="12" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"></rect>
+            <text x="815" y="54" fill="var(--ok)" font-size="13" font-weight="700">Etapa 5 · Cierre</text>
+            <text x="815" y="82" fill="var(--text-main)" font-size="12">M9: Publicar y</text>
+            <text x="815" y="102" fill="var(--text-main)" font-size="12">Transferir</text>
+            <text x="815" y="132" fill="var(--text-muted)" font-size="11">itch.io / Unity / Web</text>
+          </svg>
+          <figcaption>Diagrama 0.1. Progresión completa en 5 etapas (M1–M8 → M10–M11 → cierre en M9) durante 30 horas sugeridas de estudio práctico y verificable.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card" aria-labelledby="ruta-dos-tramos-titulo">
+        <h2 id="ruta-dos-tramos-titulo">Ruta completa en 2 tramos: tronco común y especialidad opcional Web3</h2>
+        <p>Esta formación está organizada en dos tramos independientes para que avances sin sobrecarga innecesaria:</p>
+        <div class="grid-two">
+          <article class="callout callout-ok">
+            <h3>Tramo 1 · Tronco común (esta guía: Godot 4 + Game Design)</h3>
+            <p>Abarca los 11 módulos y 30 horas de este portal. Es autosuficiente para diseñar mecánicas y niveles, producir gráficos y audio, construir videojuegos 2D/3D con IA, añadir red tradicional o enemigos tácticos y publicar en Windows, Web o itch.io.</p>
+          </article>
+          <article class="callout">
+            <h3>Tramo 2 opcional · Videojuegos Web3 con reglas y activos verificables</h3>
+            <p>Da este paso solo cuando quieras construir duelos por turnos sin servidor central o activos verificables entre jugadores mediante contratos inteligentes y esquema <em>Commit-Reveal</em>.</p>
+            <div class="btn-row">
+              <a class="btn" href="../guia-blockchain-videojuego-ia/index.html">Explorar Tramo 2 opcional (Guía Web3 + IA) →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="proyecto-base-titulo">
+        <h2 id="proyecto-base-titulo">Qué incluye el proyecto base <em>Centinela del Faro</em></h2>
+        <p>En la carpeta <code class="tech-value">centinela-del-faro/</code> tienes un videojuego 2D vista superior (<em>Top-Down</em>) real y completo que aprenderás a pensar y generar desde la primera línea con IA: controlas a una guardiana con animación <code>AnimatedSprite2D</code> que recolecta cristales con partículas <code>CPUParticles2D</code>, esquiva drones patrulleros y drones tácticos con <code>NavigationAgent2D</code> y <code>RayCast2D</code>, escucha efectos WAV locales, consulta su HUD con pausa, recorre tres zonas jugables y guarda la partida en JSON.</p>
+        <div class="grid-cards">
+          <article class="card-subtle">
+            <h3>1. Qué instalar gratis</h3>
+            <p>Descarga <strong>Godot Engine 4.3+ (Standard)</strong> (~130 MB) y <strong>Git para Windows</strong>. Sigue el paso a paso en <a href="primeros-pasos-godot.html">Primeros Pasos: Godot 4</a> y presiona <strong>F5</strong> para jugar.</p>
+          </article>
+          <article class="card-subtle">
+            <h3>2. Flujo con IA (2 carriles)</h3>
+            <p>Puedes dirigir un <strong>agente IA en tu IDE</strong> (Antigravity, Cursor, VS Code) leyendo <code class="tech-value">PROJECT_CONTEXT.md</code> o usar <strong>chat web</strong> (ChatGPT, Gemini, Claude) pegando los bloques paso a paso.</p>
+          </article>
+          <article class="card-subtle">
+            <h3>3. Tu molde para cualquier idea</h3>
+            <p>En el Módulo 9 verás cómo convertir exactamente esta arquitectura en plataformas, RPG, roguelite o trasladarla hacia Unity, Unreal Engine 5 o Phaser 3.</p>
+          </article>
+        </div>
+        <figure class="figure-slot">
+          <img src="img/portada-centinela-faro.svg" alt="Ilustración de Centinela del Faro con el faro costero, muelle, guardiana con linterna, tres cristales luminosos y un dron patrullero." />
+          <figcaption>Figura 0.1. Escena conceptual de Centinela del Faro en paleta Verde Salvia.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card" aria-labelledby="metodo-trabajo-titulo">
+        <h2 id="metodo-trabajo-titulo">Cómo dirigir a la IA sin escribir código manual ni perder el control</h2>
+        <div class="grid-two">
+          <article class="callout">
+            <h3>1. Pide con CRTT+L</h3>
+            <p>Toda instrucción antes de enviarla declara cinco pilares en orden: <strong>Contexto</strong> (archivos, motor y versión exacta), <strong>Rol</strong> (especialidad técnica), <strong>Tarea</strong> (entregable pequeño y verificable), <strong>Tono</strong> (español de Colombia claro) y <strong>Límites</strong> (qué prohibir, como APIs viejas o cambios fuera de alcance).</p>
+          </article>
+          <article class="callout callout-ok">
+            <h3>2. Comprueba con V.E.R.A.</h3>
+            <p>Después de recibir cada entrega de la IA: <strong>V</strong>erifica que nodos y métodos existan en la versión elegida, <strong>E</strong>xamina jugando o ejecutando pruebas, <strong>R</strong>evisa licencias/seguridad y <strong>A</strong>tribuye el avance con un <em>commit</em> de Git como punto de guardado.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="mapa-modulos-titulo">
+        <h2 id="mapa-modulos-titulo">Acceso directo a los 11 módulos, tutorial Godot 4, guía docente y glosario</h2>
+        <div class="grid-cards">
+          <article class="card-subtle"><h3><a href="primeros-pasos-godot.html">Primeros Pasos · Godot 4 desde Cero</a></h3><p>Descarga, importación de project.godot, mapa de paneles y primer experimento en 3 minutos.</p></article>
+          <article class="card-subtle"><h3><a href="guia-docente.html">Guía del Docente · Acompañante de Clase</a></h3><p>Guion sesión a sesión para instructores principiantes, preguntas clave y errores de aula.</p></article>
+          <article class="card-subtle"><h3><a href="modulo-1-del-crud-al-gameloop.html">Módulo 1 · Del CRUD al Game Loop</a></h3><p>60 FPS, deltaTime, física, señales y por qué no necesitas base de datos SQL al iniciar.</p></article>
+          <article class="card-subtle"><h3><a href="modulo-2-motores-mercado.html">Módulo 2 · 8 Motores del Mercado</a></h3><p>Comparativa honesta de Godot 4, Phaser, GDevelop, Bevy, Unity, Unreal, GameMaker y Construct 3.</p></article>
+          <article class="card-subtle"><h3><a href="modulo-3-gdd-vertical-slice.html">Módulo 3 · GDD y Corte Vertical</a></h3><p>Diseña en 1 página y evita el error clásico de pedir un mundo abierto gigante a la IA.</p></article>
+          <article class="card-subtle"><h3><a href="modulo-4-arte-ui-audio.html">Módulo 4 · Arte, UI y Audio</a></h3><p>Sprites con IA consistente, bancos gratuitos CC0, HUD y efectos WAV sin saber dibujar.</p></article>
+          <article class="card-subtle"><h3><a href="modulo-5-entorno-ia-git.html">Módulo 5 · Godot 4, Git e IA</a></h3><p>Workspace limpio, puntos de guardado Git, PROJECT_CONTEXT.md y método CRTT+L.</p></article>
+          <article class="card-subtle"><h3><a href="modulo-6-construccion-centinela.html">Módulo 6 · Construir Centinela</a></h3><p>Paso a paso desde la línea 1: jugador animado, capas físicas, cristales, drones FSM, HUD, zonas y JSON.</p></article>
+          <article class="card-subtle"><h3><a href="modulo-7-gamefeel-depuracion.html">Módulo 7 · Game Feel y Debug</a></h3><p>Pulido de sensaciones, balanceo justo, playtesting y diagnóstico de errores con IA.</p></article>
+          <article class="card-subtle"><h3><a href="modulo-8-salto-2d-a-3d.html">Módulo 8 · El Salto de 2D a 3D</a></h3><p>Equivalencias 2D→3D, Blender con formato .glb, cámaras SpringArm3D e iluminación.</p></article>
+          <article class="card-subtle"><h3><a href="modulo-9-publicacion-multimotor.html">Módulo 9 · Publicar y Transferir</a></h3><p>Exportación a Windows/itch.io/Web y traducción de tu arquitectura a otros motores.</p></article>
+          <article class="card-subtle"><h3><a href="modulo-10-multijugador-red.html">Módulo 10 · Multijugador en Red</a></h3><p>ENetMultiplayerPeer, autoridad de servidor, @rpc seguros y sincronización a 20 Hz.</p></article>
+          <article class="card-subtle"><h3><a href="modulo-11-ia-enemigos-navegacion.html">Módulo 11 · IA de Enemigos</a></h3><p>NavigationAgent2D (A*), línea de visión con RayCast2D y estados tácticos con aviso.</p></article>
+          <article class="card-subtle"><h3><a href="glosario.html">Glosario y Errores Comunes</a></h3><p>26 conceptos web→videojuegos y solución directa a los 8 fallos más frecuentes.</p></article>
+        </div>
+      </section>
+
+      <section class="portfolio-card" aria-labelledby="portafolio-inicio-titulo">
+        <h2 id="portafolio-inicio-titulo">Tu Portafolio de Evidencias autoguiado</h2>
+        <p>En la Fase 4 de cada módulo puedes registrar tus notas e hitos (<code>H01</code>–<code>H11</code>). Aquí se consolidan automáticamente para que descargues tu bitácora completa en Markdown cuando termines.</p>
+        <pre><code data-portfolio-preview>Cargando resumen del Portafolio de Evidencias...</code></pre>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" data-portfolio-download>Descargar Portafolio de Evidencias (.md)</button>
+        </div>
+      </section>
+
+      <footer class="portal-footer">
+        <span>Guía 100 % navegable offline abriendo <code>index.html</code> directamente desde tu computador.</span>
+        <a class="btn btn-primary" href="primeros-pasos-godot.html">Primeros Pasos con Godot 4 →</a>
+      </footer>
+
+      <section id="m1-fase-4" class="module-station"><div data-db-evidence="H01"></div></section>
+      <section id="m2-fase-4" class="module-station"><div data-db-evidence="H02"></div></section>
+      <section id="m3-fase-4" class="module-station"><div data-db-evidence="H03"></div></section>
+      <section id="m4-fase-4" class="module-station"><div data-db-evidence="H04"></div></section>
+      <section id="m5-fase-4" class="module-station"><div data-db-evidence="H05"></div></section>
+      <section id="m6-fase-4" class="module-station"><div data-db-evidence="H06"></div></section>
+      <section id="m7-fase-4" class="module-station"><div data-db-evidence="H07"></div></section>
+      <section id="m8-fase-4" class="module-station"><div data-db-evidence="H08"></div></section>
+      <section id="m9-fase-4" class="module-station"><div data-db-evidence="H09"></div></section>
+      <section id="m10-fase-4" class="module-station"><div data-db-evidence="H10"></div></section>
+      <section id="m11-fase-4" class="module-station"><div data-db-evidence="H11"></div></section>
+      <section id="cierre-portafolio" class="portafolio-station">
+        <div data-db-evidence-portafolio></div>
+      </section>
+    </main>
+  </div>
+
+  <script defer src="devbrain-prose.js" data-devbrain-prose-runtime></script>
+  <script defer src="js/data/guide-catalog.js"></script>
+  <script defer src="js/data/centinela-bundle.js"></script>
+  <script defer src="js/core/zip-bundle.js"></script>
+  <script defer src="js/core/store.js"></script>
+  <script defer src="js/core/simulators-foundation.js"></script>
+  <script defer src="js/core/simulators-production.js"></script>
+  <script defer src="js/core/simulators-scale.js"></script>
+  <script defer src="js/core/mini-centinela-engine.js"></script>
+  <script defer src="js/ui/mini-centinela-ui.js"></script>
+  <script defer src="js/ui/portal-ui.js"></script>
+  <script defer src="js/ui/labs-ui.js"></script>
+
+  <script src="js/vendor/devbrain-evidence.js"></script>
+  <script>if(window.DevBrainSDK && window.DevBrainSDK.evidence){window.DevBrainEvidence = window.DevBrainSDK.evidence;}</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/dron_patrulla.gd" id="1_dron"]
+[ext_resource type="Texture2D" path="res://assets/sprites/dron.png" id="2_tex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cuerpo"]
+radius = 12.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_impacto"]
+radius = 16.0
+
+[node name="DronPatrulla" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("1_dron")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_cuerpo")
+
+[node name="ZonaImpacto" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaImpacto"]
+shape = SubResource("CircleShape2D_impacto")

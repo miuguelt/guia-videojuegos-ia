@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primeros Pasos con Godot 4 · Cómo Usar la Herramienta desde Cero</title>
+  <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+  <div class="portal-shell">
+    <header class="portal-topbar">
+      <div class="topbar-brand">
+        <button type="button" class="btn menu-toggle-btn" data-menu-toggle aria-expanded="false" aria-controls="navegacion-lateral">Menú</button>
+        <a class="topbar-title" href="index.html">Videojuegos desde Cero con IA</a>
+      </div>
+      <div class="topbar-actions">
+        <span class="badge">Avance: <strong data-progress-percent>0 %</strong></span>
+        <button type="button" class="btn" data-theme-toggle aria-pressed="false">Tema: Salvia Clara</button>
+      </div>
+    </header>
+
+    <aside id="navegacion-lateral" class="portal-sidebar" data-sidebar aria-label="Navegación de módulos">
+      <div class="card-subtle">
+        <strong>Tu progreso</strong>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" data-progress-bar style="inline-size: 0%"></div></div>
+        <p>Módulos: <strong data-progress-completed>0 / 11</strong> · Labs: <strong data-progress-labs>0 / 11</strong></p>
+      </div>
+      <nav aria-label="Mapa del curso">
+        <ul class="sidebar-nav">
+          <li><a class="sidebar-link" href="index.html"><span>Inicio · Ruta Completa</span></a></li>
+          <li><a class="sidebar-link is-active" href="primeros-pasos-godot.html" aria-current="page"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
+          <li><a class="sidebar-link" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-3-gdd-vertical-slice.html" data-nav-module="3"><span>3. GDD y Corte Vertical</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-4-arte-ui-audio.html" data-nav-module="4"><span>4. Arte, UI y Audio</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-5-entorno-ia-git.html" data-nav-module="5"><span>5. Godot 4, Git e IA</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-6-construccion-centinela.html" data-nav-module="6"><span>6. Construir Centinela</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-7-gamefeel-depuracion.html" data-nav-module="7"><span>7. Game Feel y Debug</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-8-salto-2d-a-3d.html" data-nav-module="8"><span>8. Salto de 2D a 3D</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-9-publicacion-multimotor.html" data-nav-module="9"><span>9. Publicar y Transferir</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-10-multijugador-red.html" data-nav-module="10"><span>10. Multijugador en Red</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-11-ia-enemigos-navegacion.html" data-nav-module="11"><span>11. IA de Enemigos</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="glosario.html"><span>Glosario y Errores</span></a></li>
+        </ul>
+      </nav>
+      <button type="button" class="btn" data-reset-progress>Reiniciar progreso</button>
+    </aside>
+
+    <main id="contenido-principal" class="portal-main">
+      <section class="hero-banner">
+        <span class="badge">Manual práctico desde cero · Antes de programar nada</span>
+        <h1>Cómo usar Godot 4 y abrir <em>Centinela del Faro</em> paso a paso</h1>
+        <p>Si abriste esta guía y no sabes qué programa abrir primero, dónde está el juego o qué significan los paneles de la pantalla de Godot, empieza aquí. En 10 minutos tendrás el proyecto abierto, entenderás cada zona del editor y harás tu primera modificación segura sin escribir código.</p>
+        <div class="callout callout-ok">
+          <strong>Qué pieza cumple cada herramienta en este curso:</strong>
+          <p><strong>1. Este portal web</strong> es tu guía de estudio con simuladores interactivos. <strong>2. Godot Engine 4</strong> es el programa donde abres, ves y juegas <em>Centinela del Faro</em>. <strong>3. Tu asistente de IA</strong> (en IDE o chat web) redacta o corrige los archivos cuando tú le das instrucciones claras con <strong>CRTT+L</strong>.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="abrir-juego-titulo">
+        <h2 id="abrir-juego-titulo">Paso 1 · Descarga o abre <em>Centinela del Faro</em> ahora mismo</h2>
+        <p>El juego de práctica vive en la carpeta <code class="tech-value">centinela-del-faro/</code> dentro de este proyecto. Puedes abrirlo de tres maneras según cómo estés consultando el portal:</p>
+
+        <div class="grid-cards">
+          <article class="card-subtle">
+            <h3>Opción A · Lanzamiento local directo (si ves la guía en <code>localhost:8051</code>)</h3>
+            <p>Si ya tienes el servidor local de DevBrain activo junto con Godot 4 en este computador Windows, usa estos accesos directos:</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" data-launch-godot>Jugar Centinela del Faro en Godot 4</button>
+              <button type="button" class="btn" data-open-guide-folder>Abrir carpeta del juego</button>
+            </div>
+            <p class="visual-lab-status" data-launcher-status role="status">Listo para lanzar desde localhost:8051.</p>
+          </article>
+
+          <article class="card-subtle">
+            <h3>Opción B · Descargar paquete <code>.zip</code> (funciona en cualquier PC)</h3>
+            <p>Descarga una copia limpia de todo el proyecto Godot 4 lista para descomprimir en tu Escritorio o carpeta de proyectos:</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" data-download-centinela>Descargar centinela-del-faro.zip</button>
+            </div>
+            <p class="visual-lab-status" data-download-status role="status">Incluye las 3 zonas 2D, escena 3D, sprites PNG animados, audio WAV y scripts.</p>
+          </article>
+
+          <article class="card-subtle">
+            <h3>Opción C · Desde terminal PowerShell</h3>
+            <p>En la carpeta raíz de la guía ejecuta cualquiera de estos tres comandos:</p>
+            <pre><code id="cmd-abrir-godot">.\abrir-en-godot.ps1          # Abre el editor de Godot 4
+.\abrir-en-godot.ps1 -Play    # Arranca el juego en 2D
+.\abrir-en-godot.ps1 -Scene3D # Abre la prueba 3D</code></pre>
+            <button type="button" class="btn" data-copy-target="#cmd-abrir-godot">Copiar comandos</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="instalar-importar-titulo">
+        <h2 id="instalar-importar-titulo">Paso 2 · Instalar Godot 4 e importar el proyecto por primera vez</h2>
+        <div class="grid-two">
+          <article class="card-subtle">
+            <h3>1. Qué descargar (y qué NO descargar)</h3>
+            <ol class="steps-list">
+              <li>Ingresa a <strong>godotengine.org/download</strong> (programa libre y gratuito, ~130 MB).</li>
+              <li>Elige <strong>Godot Engine 4.3 o superior — Standard</strong> (la que usa GDScript). <em>No necesitas la versión .NET</em> para este curso.</li>
+              <li>Descomprime el archivo descargado en una carpeta sencilla (no requiere instalador) y haz doble clic en <code>Godot_v4.x_win64.exe</code>.</li>
+            </ol>
+          </article>
+
+          <article class="card-subtle">
+            <h3>2. Cómo abrir <code>project.godot</code> en 4 clics</h3>
+            <ol class="steps-list">
+              <li>En la ventana inicial de Godot (Gestor de Proyectos), haz clic en el botón <strong>Importar</strong>.</li>
+              <li>Haz clic en <strong>Explorar</strong> y navega hasta la carpeta <code>centinela-del-faro/</code> que descargaste o descomprimiste.</li>
+              <li>Haz doble clic sobre el archivo <code>project.godot</code>.</li>
+              <li>Presiona <strong>Importar y editar</strong>. En 3 segundos verás el editor completo.</li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="anatomia-editor-titulo">
+        <h2 id="anatomia-editor-titulo">Paso 3 · Qué es cada zona de la pantalla de Godot 4</h2>
+        <p>Cuando abres el editor por primera vez parece lleno de botones, pero en realidad solo necesitas ubicar <strong>cinco paneles</strong>:</p>
+        <figure class="figure-slot">
+          <img src="img/godot4-editor-anatomia.svg" alt="Mapa anotado del editor de Godot 4 mostrando Árbol de Escenas arriba a la izquierda, FileSystem abajo a la izquierda, Viewport 2D/3D/Script al centro, Inspector a la derecha y botones F5/F6 arriba a la derecha." />
+          <figcaption>Figura G.1. Mapa de los cinco paneles clave dentro del editor de Godot 4.</figcaption>
+        </figure>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Panel en Godot 4</th>
+                <th>Dónde está</th>
+                <th>Para qué sirve (en palabras simples)</th>
+                <th>Qué encuentras ahí en <em>Centinela del Faro</em></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. FileSystem (<code>res://</code>)</strong></td>
+                <td>Abajo a la izquierda</td>
+                <td>Es el explorador de archivos del proyecto. Todo empieza con <code>res://</code> (raíz del juego).</td>
+                <td>Carpetas <code>scenes/</code> (mapas), <code>scripts/</code> (código) y <code>assets/</code> (dibujos y sonidos).</td>
+              </tr>
+              <tr>
+                <td><strong>2. Escena (Árbol de nodos)</strong></td>
+                <td>Arriba a la izquierda</td>
+                <td>Muestra las piezas que componen la pantalla abierta (igual que etiquetas HTML anidadas).</td>
+                <td>En <code>zona_muelle.tscn</code> ves al <code>Jugador</code>, <code>Muros</code>, <code>Cristales</code>, <code>Drones</code> y el <code>HUD</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Viewport central (<code>2D</code> / <code>3D</code> / <code>Script</code>)</strong></td>
+                <td>Centro de la ventana</td>
+                <td>Es tu mesa de trabajo. Arriba puedes alternar entre ver el mapa visual (<code>2D</code>/<code>3D</code>) o editar código (<code>Script</code>).</td>
+                <td>Usa la rueda del mouse para acercar/alejar y mantén clic central (o Espacio + clic) para mover el mapa.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Inspector</strong></td>
+                <td>Columna derecha</td>
+                <td>Muestra las perillas y valores del nodo que tengas seleccionado en el Árbol de Escenas.</td>
+                <td>Al hacer clic en <code>Jugador</code> puedes cambiar <code>Velocidad</code> sin tocar código.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Botones Play y Salida</strong></td>
+                <td>Arriba a la derecha y abajo</td>
+                <td>Ejecutan el juego para probarlo y muestran mensajes o errores en rojo si algo falla.</td>
+                <td><strong>F5</strong> (triángulo Play) lanza el juego entero; <strong>F6</strong> (claqueta) prueba solo el mapa abierto; <strong>F8</strong> detiene.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="experimento-titulo">
+        <h2 id="experimento-titulo">Paso 4 · Tu primer experimento seguro en 3 minutos (sin programar)</h2>
+        <p>Antes de empezar el Módulo 1, haz esta prueba rápida dentro de Godot 4 para perderle el miedo al editor:</p>
+        <ol class="steps-list">
+          <li><strong>Abre el Nivel 1:</strong> en el panel <strong>FileSystem</strong> (abajo a la izquierda), entra a <code>scenes/niveles/</code> y haz doble clic en <code>zona_muelle.tscn</code>.</li>
+          <li><strong>Selecciona a la guardiana:</strong> en el panel <strong>Escena</strong> (arriba a la izquierda), haz un clic sobre el nodo <code>Jugador</code>.</li>
+          <li><strong>Cambia su velocidad sin código:</strong> mira el panel <strong>Inspector</strong> (a la derecha). Busca la casilla <code>Velocidad</code> (dice <code>210</code>) y cámbiala a <code>340</code>.</li>
+          <li><strong>Guarda y prueba solo esa escena:</strong> presiona <code>Ctrl+S</code> para guardar y luego haz clic en el botón <strong>Ejecutar escena actual (F6)</strong> arriba a la derecha. Muévete con <code>W/A/S/D</code> o las flechas y siente qué rápido camina.</li>
+          <li><strong>Vuelve al balance original:</strong> cierra la ventana del juego (o presiona <code>F8</code>), regresa <code>Velocidad</code> a <code>210</code> y guarda de nuevo con <code>Ctrl+S</code>.</li>
+        </ol>
+        <div class="callout">
+          <strong>Nota sobre cómo ver código dentro de Godot:</strong>
+          <p>En el panel <strong>Escena</strong>, cualquier nodo que tenga un ícono de pergamino al lado tiene código conectado. Haz clic en ese pergamino (por ejemplo, junto a <code>Jugador</code>) para abrir su archivo <code>jugador.gd</code> en el panel central <strong>Script</strong>.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="flujo-ia-herramienta-titulo">
+        <h2 id="flujo-ia-herramienta-titulo">Paso 5 · Cómo trabajar entre este portal, Godot 4 y tu asistente de IA</h2>
+        <div class="grid-two">
+          <article class="ia-lane-card is-primary-lane">
+            <span class="badge badge-ok">Si usas agente IA en IDE (Antigravity, Cursor, VS Code)</span>
+            <ol class="steps-list">
+              <li>Abre en tu editor la carpeta <code>centinela-del-faro/</code>.</li>
+              <li>Copia cualquiera de los prompts <strong>CRTT+L</strong> de la Fase 3 de los módulos.</li>
+              <li>El asistente editará los archivos <code>.gd</code> o <code>.tscn</code> directamente en tu disco.</li>
+              <li>Cambia a la ventana de Godot 4, presiona <strong>F5</strong> para probar y revisa el panel <strong>Depurador / Salida</strong>.</li>
+            </ol>
+          </article>
+
+          <article class="ia-lane-card">
+            <span class="badge">Si usas chat web (ChatGPT, Gemini, Claude)</span>
+            <ol class="steps-list">
+              <li>Copia el contenido de <code>centinela-del-faro/PROJECT_CONTEXT.md</code> en tu primer mensaje del chat para que la IA conozca tus carpetas y la versión de Godot.</li>
+              <li>Pega el prompt <strong>CRTT+L</strong> del módulo que estés estudiando.</li>
+              <li>En Godot 4 abre el archivo <code>.gd</code> en la pestaña <strong>Script</strong>, pega el código nuevo, guarda con <code>Ctrl+S</code> y prueba con <strong>F5</strong>.</li>
+            </ol>
+          </article>
+        </div>
+
+        <figure class="figure-slot">
+          <img src="img/godot4-senales-inspector.svg" alt="Cómo conectar señales entre nodos en Godot 4 desde la pestaña Nodo junto al Inspector." />
+          <figcaption>Figura G.2. En Godot 4 también puedes conectar eventos visuales desde la pestaña Nodo (junto al Inspector) sin memorizar código.</figcaption>
+        </figure>
+      </section>
+
+      <footer class="portal-footer">
+        <a class="btn" href="index.html">← Volver al Inicio y jugar en navegador</a>
+        <a class="btn btn-primary" href="modulo-1-del-crud-al-gameloop.html">Empezar Módulo 1 · Del CRUD al Game Loop →</a>
+      </footer>
+    </main>
+  </div>
+
+  <script defer src="devbrain-prose.js" data-devbrain-prose-runtime></script>
+  <script defer src="js/data/guide-catalog.js"></script>
+  <script defer src="js/data/centinela-bundle.js"></script>
+  <script defer src="js/core/zip-bundle.js"></script>
+  <script defer src="js/core/store.js"></script>
+  <script defer src="js/ui/portal-ui.js"></script>
+</body>
+</html>

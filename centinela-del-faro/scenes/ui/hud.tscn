@@ -1,0 +1,83 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="BarraSuperior" type="PanelContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 44.0
+
+[node name="Margen" type="MarginContainer" parent="BarraSuperior"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Fila" type="HBoxContainer" parent="BarraSuperior/Margen"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="EtiquetaVidas" type="Label" parent="BarraSuperior/Margen/Fila"]
+layout_mode = 2
+text = "Vidas: 3 / 3"
+
+[node name="EtiquetaCristales" type="Label" parent="BarraSuperior/Margen/Fila"]
+layout_mode = 2
+text = "Cristales: 0"
+
+[node name="EtiquetaZona" type="Label" parent="BarraSuperior/Margen/Fila"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Zona 1"
+
+[node name="EtiquetaObjetivo" type="Label" parent="BarraSuperior/Margen/Fila"]
+layout_mode = 2
+text = "Faltan cristales"
+
+[node name="PanelPausa" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -120.0
+offset_right = 160.0
+offset_bottom = 120.0
+
+[node name="Margen" type="MarginContainer" parent="PanelPausa"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Columna" type="VBoxContainer" parent="PanelPausa/Margen"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TituloPausa" type="Label" parent="PanelPausa/Margen/Columna"]
+layout_mode = 2
+text = "Juego en pausa"
+horizontal_alignment = 1
+
+[node name="EtiquetaGuardado" type="Label" parent="PanelPausa/Margen/Columna"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="BotonReanudar" type="Button" parent="PanelPausa/Margen/Columna"]
+layout_mode = 2
+text = "Reanudar"
+
+[node name="BotonGuardar" type="Button" parent="PanelPausa/Margen/Columna"]
+layout_mode = 2
+text = "Guardar partida"
+
+[node name="BotonMenu" type="Button" parent="PanelPausa/Margen/Columna"]
+layout_mode = 2
+text = "Volver al menú"

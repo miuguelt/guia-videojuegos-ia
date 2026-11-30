@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Flujo de trabajo seguro entre director humano, asistente IA, nodos de guardado en Git y editor Godot 4">
+  <rect width="960" height="540" rx="20" fill="#f6f8f5"/>
+
+  <text x="480" y="34" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="19" font-weight="700" fill="#1b2a22">Flujo seguro con IA, Godot 4 y puntos de guardado Git</text>
+
+  <!-- Líneas de flujo -->
+  <line x1="258" y1="160" x2="352" y2="160" stroke="#407156" stroke-width="4.5"/>
+  <polygon points="348,153 362,160 348,167" fill="#407156"/>
+  <line x1="598" y1="160" x2="692" y2="160" stroke="#407156" stroke-width="4.5"/>
+  <polygon points="688,153 702,160 688,167" fill="#407156"/>
+  <line x1="480" y1="262" x2="480" y2="306" stroke="#8a5a19" stroke-width="4" stroke-dasharray="7 5"/>
+  <polygon points="474,302 480,314 486,302" fill="#8a5a19"/>
+
+  <!-- 1. Director humano -->
+  <rect x="52" y="64" width="206" height="198" rx="16" fill="#ffffff" stroke="#407156" stroke-width="3"/>
+  <circle cx="155" cy="112" r="24" fill="#407156"/>
+  <path d="M116 176 C116 146 194 146 194 176 Z" fill="#2d533e"/>
+  <text x="155" y="206" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b2a22">1. Director humano</text>
+  <text x="155" y="226" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4a5f53">Define objetivo, límites</text>
+  <text x="155" y="244" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4a5f53">y criterio de prueba</text>
+
+  <!-- 2. Asistente IA con CRTT+L -->
+  <rect x="364" y="64" width="232" height="198" rx="16" fill="#e3efe7" stroke="#2d533e" stroke-width="3.5"/>
+  <polygon points="480,82 510,108 498,144 462,144 450,108" fill="#407156"/>
+  <circle cx="480" cy="116" r="10" fill="#facc15"/>
+  <text x="480" y="176" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b2a22">2. Asistente IA (CRTT+L)</text>
+  <rect x="386" y="192" width="188" height="46" rx="8" fill="#ffffff" stroke="#407156" stroke-width="1.5"/>
+  <text x="480" y="212" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#256445">1 archivo .gd o escena</text>
+  <text x="480" y="229" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11.5" fill="#4a5f53">sin sobrescribir todo el proyecto</text>
+
+  <!-- 3. Editor Godot 4 -->
+  <rect x="702" y="64" width="206" height="198" rx="16" fill="#ffffff" stroke="#256445" stroke-width="3"/>
+  <rect x="738" y="84" width="134" height="82" rx="10" fill="#1b2a22"/>
+  <polygon points="792,108 822,125 792,142" fill="#6ec498"/>
+  <text x="805" y="196" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b2a22">3. Editor Godot 4</text>
+  <text x="805" y="216" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#256445">Prueba con F5 / F6</text>
+  <text x="805" y="234" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4a5f53">y revisa protocolo V.E.R.A.</text>
+
+  <!-- 4. Rama Git abajo (puntos de guardado) -->
+  <rect x="80" y="314" width="800" height="188" rx="16" fill="#ebf1ec" stroke="#407156" stroke-width="3"/>
+  <text x="480" y="346" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b2a22">4. Puntos de guardado en Git (puedes volver atrás si algo falla)</text>
+
+  <line x1="175" y1="432" x2="785" y2="432" stroke="#2d533e" stroke-width="6"/>
+  <path d="M555 432 Q620 374 710 374" fill="none" stroke="#f59e0b" stroke-width="5"/>
+
+  <circle cx="175" cy="432" r="18" fill="#256445" stroke="#ffffff" stroke-width="3"/>
+  <text x="175" y="472" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b2a22">1. Base</text>
+
+  <circle cx="365" cy="432" r="18" fill="#256445" stroke="#ffffff" stroke-width="3"/>
+  <text x="365" y="472" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b2a22">2. Jugador</text>
+
+  <circle cx="555" cy="432" r="18" fill="#256445" stroke="#ffffff" stroke-width="3"/>
+  <text x="555" y="472" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b2a22">3. Cristales</text>
+
+  <circle cx="710" cy="374" r="15" fill="#f59e0b" stroke="#ffffff" stroke-width="3"/>
+  <text x="782" y="378" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#8a5a19">Rama de prueba</text>
+
+  <circle cx="785" cy="432" r="18" fill="#407156" stroke="#ffffff" stroke-width="3"/>
+  <text x="785" y="472" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#256445">4. F5 en verde</text>
+</svg>

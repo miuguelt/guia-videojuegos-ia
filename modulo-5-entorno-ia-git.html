@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 5 · Entorno Godot 4, Git como Guardado y CRTT+L</title>
+  <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body data-module-id="5">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+  <div class="portal-shell">
+    <header class="portal-topbar">
+      <div class="topbar-brand">
+        <button type="button" class="btn menu-toggle-btn" data-menu-toggle aria-expanded="false" aria-controls="navegacion-lateral">Menú</button>
+        <a class="topbar-title" href="index.html">Videojuegos desde Cero con IA</a>
+      </div>
+      <div class="topbar-actions">
+        <span class="badge">Avance: <strong data-progress-percent>0 %</strong></span>
+        <button type="button" class="btn" data-theme-toggle aria-pressed="false">Tema: Salvia Clara</button>
+      </div>
+    </header>
+
+    <aside id="navegacion-lateral" class="portal-sidebar" data-sidebar aria-label="Navegación de módulos">
+      <div class="card-subtle">
+        <strong>Tu progreso</strong>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" data-progress-bar style="inline-size: 0%"></div></div>
+        <p>Módulos: <strong data-progress-completed>0 / 11</strong> · Labs: <strong data-progress-labs>0 / 11</strong></p>
+      </div>
+      <nav aria-label="Mapa del curso">
+        <ul class="sidebar-nav">
+          <li><a class="sidebar-link" href="index.html"><span>Inicio · Ruta Completa</span></a></li>
+          <li><a class="sidebar-link" href="primeros-pasos-godot.html"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
+          <li><a class="sidebar-link" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-3-gdd-vertical-slice.html" data-nav-module="3"><span>3. GDD y Corte Vertical</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-4-arte-ui-audio.html" data-nav-module="4"><span>4. Arte, UI y Audio</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link is-active" href="modulo-5-entorno-ia-git.html" data-nav-module="5" aria-current="page"><span>5. Godot 4, Git e IA</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-6-construccion-centinela.html" data-nav-module="6"><span>6. Construir Centinela</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-7-gamefeel-depuracion.html" data-nav-module="7"><span>7. Game Feel y Debug</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-8-salto-2d-a-3d.html" data-nav-module="8"><span>8. Salto de 2D a 3D</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-9-publicacion-multimotor.html" data-nav-module="9"><span>9. Publicar y Transferir</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-10-multijugador-red.html" data-nav-module="10"><span>10. Multijugador en Red</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-11-ia-enemigos-navegacion.html" data-nav-module="11"><span>11. IA de Enemigos</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="glosario.html"><span>Glosario y Errores</span></a></li>
+        </ul>
+      </nav>
+      <button type="button" class="btn" data-reset-progress>Reiniciar progreso</button>
+    </aside>
+
+    <main id="contenido-principal" class="portal-main">
+      <section class="hero-banner">
+        <span class="badge">Módulo 5 de 11 · Preparación del taller de trabajo</span>
+        <h1>Prepara Godot 4, Git como «puntos de guardado» y el método CRTT+L para dirigir a la IA</h1>
+        <p>Sin reglas fijas, la inteligencia artificial suele mezclar sintaxis antigua de Godot 3 con Godot 4 o tocar archivos que ya servían. En este módulo montas tu carpeta segura en Windows, aprendes a crear un <em>commit</em> de Git antes de cada cambio grande y dominas el archivo <code>PROJECT_CONTEXT.md</code> junto con el método <strong>CRTT+L</strong> y la verificación <strong>V.E.R.A.</strong></p>
+        <div class="summary-strip">
+          <strong>En 30 segundos · Qué dejarás listo hoy</strong>
+          <p>Instalarás Godot 4.3+, abrirás <code>centinela-del-faro/</code> en tu editor, protegerás el avance con <code>.gitignore</code> y Git, y validarás tus propios prompts en el Simulador 5 antes de generar mecánicas reales.</p>
+        </div>
+      </section>
+
+      <section class="card" data-phase-container>
+        <div class="phase-tabs" role="tablist" aria-label="Fases del Módulo 5" data-phase-tabs>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="true" aria-controls="m5-fase-1">1. Fundamentos y flujo</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m5-fase-2">2. Deficiente vs. Profesional</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m5-fase-3">3. Taller IA + Validador</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m5-fase-4">4. Verificación V.E.R.A.</button>
+        </div>
+
+        <div id="m5-fase-1" class="phase-panel" role="tabpanel">
+          <div class="concept-plain-box">
+            <strong>En palabras simples (qué haces en Godot 4 antes de pedir código)</strong>
+            <p>En Godot 4 cada objeto del juego es un <strong>Nodo</strong> (como un bloque LEGO: uno dibuja, otro choca, otro reproduce sonido) y un grupo de nodos guardado en disco es una <strong>Escena (<code>.tscn</code>)</strong>. Si nunca has abierto el programa, revisa primero el paso a paso visual en <a href="primeros-pasos-godot.html">Primeros Pasos con Godot 4</a>.</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" data-launch-godot>Abrir Centinela del Faro en Godot 4</button>
+              <button type="button" class="btn" data-download-centinela>Descargar centinela-del-faro.zip</button>
+              <a class="btn" href="primeros-pasos-godot.html">Tutorial visual desde cero →</a>
+            </div>
+            <p class="visual-lab-status" data-launcher-status role="status"></p>
+            <p class="visual-lab-status" data-download-status role="status"></p>
+          </div>
+          <div class="phase-jump-bar">
+            <span><strong>¿Quieres probar un prompt antes de enviarlo?</strong> Audita tus instrucciones CRTT+L en el Simulador 5.</span>
+            <button type="button" class="btn btn-primary" data-jump-phase="m5-fase-3">Probar Validador CRTT+L →</button>
+          </div>
+          <h2>Tu flujo de trabajo seguro en cuatro pasos repetibles</h2>
+          <figure class="figure-slot">
+            <svg role="img" aria-label="Ciclo repetible: punto de guardado Git, prompt CRTT+L, prueba en Godot con F5 y revisión V.E.R.A." viewBox="0 0 840 175">
+              <rect x="10" y="25" width="185" height="115" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+              <text x="24" y="58" fill="var(--accent-strong)" font-size="13" font-weight="700">1. Punto Git previo</text>
+              <text x="24" y="84" fill="var(--text-main)" font-size="12">git commit antes de</text>
+              <text x="24" y="104" fill="var(--text-main)" font-size="12">pedir nueva mecánica</text>
+              <line x1="195" y1="82" x2="225" y2="82" stroke="var(--accent)" stroke-width="2.5"></line>
+
+              <rect x="225" y="25" width="195" height="115" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+              <text x="239" y="58" fill="var(--accent-strong)" font-size="13" font-weight="700">2. Prompt CRTT+L</text>
+              <text x="239" y="84" fill="var(--text-main)" font-size="12">Contexto, Rol, Tarea,</text>
+              <text x="239" y="104" fill="var(--text-main)" font-size="12">Tono y Límites</text>
+              <line x1="420" y1="82" x2="450" y2="82" stroke="var(--accent)" stroke-width="2.5"></line>
+
+              <rect x="450" y="25" width="185" height="115" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+              <text x="464" y="58" fill="var(--accent-strong)" font-size="13" font-weight="700">3. Probar en Godot</text>
+              <text x="464" y="84" fill="var(--text-main)" font-size="12">Presionar F5 y revisar</text>
+              <text x="464" y="104" fill="var(--text-main)" font-size="12">consola de Depuración</text>
+              <line x1="635" y1="82" x2="665" y2="82" stroke="var(--ok)" stroke-width="2.5"></line>
+
+              <rect x="665" y="25" width="165" height="115" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"></rect>
+              <text x="679" y="58" fill="var(--ok)" font-size="13" font-weight="700">4. Auditoría V.E.R.A.</text>
+              <text x="679" y="84" fill="var(--text-main)" font-size="12">Verificar, Examinar,</text>
+              <text x="679" y="104" fill="var(--text-main)" font-size="12">Revisar y Atribuir</text>
+            </svg>
+            <figcaption>Diagrama 5.1. Si la IA rompe algo que funcionaba, un <code>git restore .</code> te devuelve al último punto sano en 2 segundos.</figcaption>
+          </figure>
+
+          <h3>Pasos iniciales en Windows y archivos obligatorios</h3>
+          <div class="grid-cards">
+            <article class="card-subtle">
+              <h3>1. Instalar Godot 4.3+ (Standard)</h3>
+              <p>Descarga la versión estándar (GDScript, sin necesidad de .NET al empezar), descomprime el ejecutable y abre <code>centinela-del-faro/project.godot</code> con <strong>Importar</strong>.</p>
+            </article>
+            <article class="card-subtle">
+              <h3>2. Configurar <code>.gitignore</code></h3>
+              <p>Excluye siempre <code>.godot/</code> (caché pesada que regenera el motor), <code>builds/</code> y <code>export_presets.cfg</code> para mantener el historial limpio.</p>
+            </article>
+            <article class="card-subtle">
+              <h3>3. Usar <code>PROJECT_CONTEXT.md</code></h3>
+              <p>Fija que trabajas en Godot 4.3 (renderizador <code>GL Compatibility</code>) y prohíbe código viejo de Godot 3 como <code>KinematicBody2D</code> o <code>export var</code> sin arroba.</p>
+            </article>
+          </div>
+
+          <h3>Mapa visual del editor Godot 4</h3>
+          <figure class="figure-slot">
+            <img src="img/godot4-editor-anatomia.svg" alt="Mapa anotado de la interfaz de Godot 4 con Árbol de Escenas, Viewport 2D y 3D, Inspector con propiedades exportadas, FileSystem res://, botones F5 y F6 y consola de depuración." />
+            <figcaption>Figura 5.0. Anatomía del editor de Godot 4: dónde ubicar cada panel cuando sigas instrucciones de la IA.</figcaption>
+          </figure>
+
+          <h3>Cómo leer un <code>.gd</code> y un <code>.tscn</code> generados por IA y qué ajustar en el Inspector</h3>
+          <p>En 5 minutos puedes auditar cualquier entrega sin memorizar toda la API de Godot 4:</p>
+          <div class="grid-two">
+            <article class="card-subtle">
+              <h4>1. Qué revisar en un script <code>.gd</code> (ej. <code>scripts/jugador.gd</code>)</h4>
+              <ol class="steps-list">
+                <li><strong>Primera línea (<code>extends</code>):</strong> confirma el tipo de nodo raíz (por ejemplo <code>CharacterBody2D</code>).</li>
+                <li><strong>Eventos (<code>signal</code>):</strong> identifica qué avisa hacia afuera, como <code>signal jugador_herido</code>.</li>
+                <li><strong>Perillas (<code>@export var</code>):</strong> son los números que podrás afinar luego sin tocar código (<code>velocidad = 210.0</code>).</li>
+                <li><strong>Ciclo (<code>_physics_process(delta)</code>):</strong> verifica que use <code>velocity</code> y <code>move_and_slide()</code> sin argumentos.</li>
+              </ol>
+            </article>
+            <article class="card-subtle">
+              <h4>2. Qué mirar en un <code>.tscn</code> y ajustar en el Inspector</h4>
+              <ol class="steps-list">
+                <li><strong>Recursos externos (<code>[ext_resource]</code>):</strong> revisa que todas las rutas <code>res://</code> existan en minúsculas en el panel FileSystem.</li>
+                <li><strong>Jerarquía (<code>[node]</code>):</strong> comprueba que <code>Sprite2D</code>, <code>CollisionShape2D</code> y <code>Camera2D</code> cuelguen del nodo raíz <code>Jugador</code>.</li>
+                <li><strong>Ajuste en el Inspector:</strong> selecciona cualquier nodo y modifica <code>Velocidad</code>, <code>Tiempo Invulnerable</code>, textura o suavizado de cámara sin volver a generar el archivo con IA.</li>
+              </ol>
+            </article>
+          </div>
+
+          <div class="callout callout-warn">
+            <h3>Cuándo NO pedirle a la IA editar sin contexto ni respaldo</h3>
+            <p><strong>No pidas cambios grandes sin hacer commit antes</strong> y nunca olvides indicar la versión exacta (Godot 4.3). La mayoría de errores que frustran a principiantes ocurren porque el asistente genera sintaxis de Godot 3 (<code>move_and_slide(velocity)</code> con argumento) o porque no hay respaldo Git al cual volver.</p>
+          </div>
+
+          <details class="accordion-card">
+            <summary>Comandos literales de Git y configuración del Mapa de Entrada (<code>InputMap</code>) en Godot 4</summary>
+            <div class="grid-two">
+              <div>
+                <h4>4 comandos Git que salvan tu proyecto</h4>
+                <pre><code>git init                  # 1. Activa Git una sola vez
+git status                # 2. Muestra qué archivos cambiaron
+git add .                 # 3. Prepara los cambios
+git commit -m "hito 1"    # 4. Guarda punto seguro
+git restore .             # Si algo falla: vuelve al último punto</code></pre>
+              </div>
+              <div>
+                <h4>Cómo crear controles en Godot 4 (InputMap)</h4>
+                <ol class="steps-list">
+                  <li>En el menú superior entra a <em>Proyecto → Configuración del proyecto</em>.</li>
+                  <li>Abre la pestaña <strong>Mapa de Entrada (Input Map)</strong>.</li>
+                  <li>Escribe el nombre exacto (ej. <code>mover_arriba</code>) y haz clic en <strong>Añadir</strong>.</li>
+                  <li>Haz clic en el <strong>+</strong> al lado de la acción y presiona la tecla <code>W</code> (y luego la flecha arriba).</li>
+                </ol>
+              </div>
+            </div>
+          </details>
+
+          <section class="quiz-card" data-quiz-block aria-labelledby="m5-quiz-titulo">
+            <div class="lab-header">
+              <h3 id="m5-quiz-titulo">Chequeo rápido de comprensión (3 preguntas)</h3>
+              <button type="button" class="btn" data-quiz-reset>Reiniciar chequeo</button>
+            </div>
+            <div class="quiz-question" data-quiz-question data-correct="1">
+              <p><strong>1.</strong> Si la IA dañó un script que antes funcionaba y quieres volver al último punto seguro de Git, ¿qué comando ejecutas?</p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: git init reinicia la carpeta vacía, no deshace cambios sobre archivos rastreados.">git init</button>
+                <button type="button" class="btn" data-quiz-option data-why="Exacto: git restore . descarta cambios locales no guardados y vuelve al último commit.">git restore .</button>
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: git status solo consulta qué cambió sin restaurar archivos.">git status</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="quiz-question" data-quiz-question data-correct="0">
+              <p><strong>2.</strong> ¿Por qué incluimos <code>.godot/</code> dentro de <code>.gitignore</code>?</p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="Exacto: .godot/ es caché temporal pesada que el motor vuelve a generar automáticamente.">Es caché local que Godot regenera al abrir</button>
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: tus escenas y scripts viven en scenes/ y scripts/, nunca dentro de .godot/.">Porque guarda el código del jugador</button>
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: las claves jamás van dentro del motor ni del repositorio.">Porque almacena contraseñas de usuario</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="quiz-question" data-quiz-question data-correct="2">
+              <p><strong>3.</strong> En un prompt <strong>CRTT+L</strong> para Godot 4, ¿qué evita que la IA mezcle código viejo de Godot 3?</p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: pedirlo «rápido» sin versión ni límites hace que el modelo adivine.">Escribir «hazlo rápido y sin errores»</button>
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: el idioma es el Tono, pero no fija la versión de la API del motor.">Cambiar únicamente el tono a formal</button>
+                <button type="button" class="btn" data-quiz-option data-why="Exacto: declarar Godot 4.3 en Contexto y prohibir APIs de Godot 3 en Límites.">Fijar Godot 4 en Contexto y prohibir Godot 3 en Límites</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="lab-result" data-quiz-summary data-state="reset" role="status"><p></p></div>
+          </section>
+        </div>
+
+        <div id="m5-fase-2" class="phase-panel" role="tabpanel" hidden>
+          <h2>Comparativa: Prompt ambiguo sin reglas vs. Instrucción CRTT+L con contexto</h2>
+          <div class="grid-two">
+            <article class="card-subtle">
+              <span class="badge badge-err">Enfoque deficiente (antipatrón)</span>
+              <h3>«Hazme el script para mover el personaje en Godot»</h3>
+              <p>Causa del fallo: el modelo inventa nombres de acciones inexistentes, mezcla Godot 3 con Godot 4 y no respeta tus carpetas ni señales.</p>
+              <pre><code># Código mezclado de Godot 3 que falla en Godot 4:
+extends KinematicBody2D
+export var speed = 200
+func _physics_process(delta):
+	move_and_slide(Vector2.RIGHT * speed)</code></pre>
+            </article>
+            <article class="card-subtle">
+              <span class="badge badge-ok">Enfoque profesional recomendado</span>
+              <h3>Instrucción CRTT+L apoyada en <code>PROJECT_CONTEXT.md</code></h3>
+              <p>Resultado observable: entrega GDScript 4 tipado con anotaciones <code>@export</code>, nombres de entrada reales y cero errores de compilación.</p>
+              <pre><code># GDScript 4 válido y limpio:
+extends CharacterBody2D
+@export var velocidad: float = 210.0
+func _physics_process(_delta: float) -&gt; void:
+	velocity = Input.get_vector("mover_izquierda", "mover_derecha", "mover_arriba", "mover_abajo") * velocidad
+	move_and_slide()</code></pre>
+            </article>
+          </div>
+          <figure class="figure-slot">
+            <img src="img/m5-flujo-ia-git.svg" alt="Circuito entre director humano, asistente IA leyendo contexto, editor Godot 4 y línea de tiempo Git con puntos de guardado." />
+            <figcaption>Figura 5.1. Tú diriges la arquitectura y verificas en Godot; la IA redacta los archivos y Git protege cada hito.</figcaption>
+          </figure>
+        </div>
+
+        <div id="m5-fase-3" class="phase-panel" role="tabpanel" hidden>
+          <h2>Taller guiado con IA y Validador CRTT+L</h2>
+          <div class="ia-lanes">
+            <article class="ia-lane-card is-primary-lane">
+              <span class="badge badge-ok">Carril principal · Agente IA en IDE</span>
+              <p>Abre la carpeta <code>centinela-del-faro/</code> en Antigravity, Cursor o VS Code. El agente lee <code>PROJECT_CONTEXT.md</code> automáticamente y crea los archivos <code>.gd</code> y <code>.tscn</code> en la ruta exacta.</p>
+            </article>
+            <article class="ia-lane-card">
+              <span class="badge">Carril alternativo · Chat web</span>
+              <p>Pega el contenido de <code>PROJECT_CONTEXT.md</code> en el primer mensaje de tu chat web y luego envía el prompt CRTT+L de abajo; copia cada bloque en el panel Script de Godot.</p>
+            </article>
+          </div>
+
+          <article class="prompt-box">
+            <div class="prompt-box-header">
+              <strong>Prompt CRTT+L #1 · Generar PROJECT_CONTEXT.md para un nuevo juego</strong>
+              <button type="button" class="btn" data-copy-target="#prompt-m5-1">Copiar prompt</button>
+            </div>
+            <pre><code id="prompt-m5-1">Contexto: Voy a iniciar un proyecto 2D en Godot 4.3 (GL Compatibility) en Windows dentro de una carpeta nueva con Git inicializado.
+Rol: Actúa como ingeniero líder de herramientas en Godot 4.
+Tarea: Redacta un archivo PROJECT_CONTEXT.md con estructura de carpetas, convenciones snake_case, uso obligatorio de señales y lista explícita de sintaxis de Godot 3 prohibidas.
+Tono: Preciso, directo y en español de Colombia (es-CO).
+Límites: No incluyas secretos, rutas personales de disco ni código de ejemplo obsoleto como válido.</code></pre>
+          </article>
+
+          <article class="prompt-box">
+            <div class="prompt-box-header">
+              <strong>Prompt CRTT+L #2 · Crear una mecánica nueva respetando la versión</strong>
+              <button type="button" class="btn" data-copy-target="#prompt-m5-2">Copiar prompt</button>
+            </div>
+            <pre><code id="prompt-m5-2">Contexto: Trabajo en Centinela del Faro con Godot 4.3 siguiendo las reglas de PROJECT_CONTEXT.md y ya tengo mi commit base en Git.
+Rol: Actúa como programador senior de GDScript 4.
+Tarea: Crea el script res://scripts/jugador.gd extendiendo CharacterBody2D para mover en 8 direcciones con las acciones mover_arriba, mover_abajo, mover_izquierda y mover_derecha.
+Tono: Limpio, comentado brevemente y en español de Colombia (es-CO).
+Límites: Prohibido usar KinematicBody2D, export var sin @ o pasar argumentos a move_and_slide().</code></pre>
+          </article>
+
+          <section class="lab-card" data-classification="comprobación estática" aria-labelledby="lab5-titulo">
+            <div class="lab-header">
+              <h3 id="lab5-titulo">Simulador 5 · Validador de prompts CRTT+L para desarrollo en Godot 4</h3>
+              <span class="badge">Clasificación: comprobación estática</span>
+            </div>
+            <p>Verifica que tu prompt declare en orden <strong>Contexto, Rol, Tarea, Tono y Límites</strong>, especifique Godot 4 y evite APIs de Godot 3.</p>
+            <div class="lab-field">
+              <label for="lab5-prompt">Prompt a evaluar</label>
+              <textarea id="lab5-prompt" rows="6">Contexto: Proyecto Centinela del Faro en Godot 4.3 con PROJECT_CONTEXT.md.
+Rol: Actúa como programador senior de GDScript 4.
+Tarea: Crea res://scripts/jugador.gd para mover en 8 direcciones con CharacterBody2D.
+Tono: Claro y en español de Colombia (es-CO).
+Límites: No uses KinematicBody2D ni sintaxis de Godot 3.</textarea>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="lab5-run">Validar prompt CRTT+L (válido)</button>
+              <button type="button" class="btn" id="lab5-bad">Probar prompt incompleto (inválido)</button>
+              <button type="button" class="btn" id="lab5-empty">Probar entrada vacía</button>
+              <button type="button" class="btn" id="lab5-reset" data-lab-reset>Reiniciar</button>
+            </div>
+            <div class="lab-result" data-lab-output data-state="reset" role="status">
+              <strong data-lab-title>Validador listo</strong>
+              <p data-lab-message>Audita tus instrucciones antes de enviarlas al asistente de IA.</p>
+              <pre data-lab-extra hidden></pre>
+            </div>
+          </section>
+
+          <section class="exercise-ladder" aria-labelledby="m5-ejercicios-titulo">
+            <h3 id="m5-ejercicios-titulo">Escalera de práctica en 3 niveles (A → B → C)</h3>
+            <div class="grid-cards">
+              <article class="exercise-step">
+                <span class="badge">Ejercicio A · Desarmar el ejemplo</span>
+                <h4>Lee <code>jugador.tscn</code>, <code>jugador.gd</code> y <code>.gitignore</code></h4>
+                <p>Abre <code>centinela-del-faro/scenes/entidades/jugador.tscn</code> en Godot 4 (y como texto), selecciona el nodo raíz <code>Jugador</code> y cambia temporalmente <code>Velocidad</code> desde el Inspector. Confirma también que <code>.gitignore</code> excluye <code>.godot/</code> y <code>builds/</code>.</p>
+                <details class="solution-details">
+                  <summary>Ver solución explicada (Ejercicio A)</summary>
+                  <p>Al abrir <code>jugador.tscn</code> como texto verás el tipo raíz <code>CharacterBody2D</code>, sus capas <code>collision_layer = 2</code> / <code>collision_mask = 1</code>, y el hijo <code>AnimatedSprite2D</code>. En <code>.gitignore</code> aparecen <code>.godot/</code>, <code>builds/</code> y <code>*.tmp</code>.</p>
+                </details>
+              </article>
+              <article class="exercise-step">
+                <span class="badge">Ejercicio B · Modificar con pistas</span>
+                <h4>Completa este prompt CRTT+L incompleto</h4>
+                <p>Pista: en <strong>Tarea</strong> pide agregar una variable <code>@export var velocidad_sprint: float = 280.0</code> y en <strong>Límites</strong> prohíbe sintaxis de Godot 3 (<code>export var</code> sin arroba y argumentos en <code>move_and_slide()</code>):</p>
+                <pre><code>Contexto: Trabajo en centinela-del-faro/scripts/jugador.gd bajo Godot 4.3 tras guardar un commit previo en Git.
+Rol: Actúa como programador senior de GDScript 4.
+Tarea: [Completa aquí: agrega @export var velocidad_sprint ajustable desde el Inspector al mantener Shift].
+Tono: Limpio y en español de Colombia (es-CO).
+Límites: [Completa aquí: prohíbe export var sin arroba, KinematicBody2D y parámetros dentro de move_and_slide()].</code></pre>
+                <details class="solution-details">
+                  <summary>Ver ejemplo resuelto de prompt CRTT+L (Ejercicio B)</summary>
+                  <p><strong>Tarea:</strong> Agrega <code>@export var velocidad_sprint: float = 280.0</code> y usa esa rapidez mientras <code>Input.is_key_pressed(KEY_SHIFT)</code> esté presionado.<br /><strong>Límites:</strong> Prohibido usar <code>export var</code> sin arroba, <code>KinematicBody2D</code> o pasar argumentos dentro de <code>move_and_slide()</code>.</p>
+                </details>
+              </article>
+              <article class="exercise-step">
+                <span class="badge badge-ok">Ejercicio C · Tu segundo juego paralelo</span>
+                <h4>Prepara el taller limpio de tu proyecto propio</h4>
+                <p>Crea una carpeta aparte para tu segundo juego paralelo desde cero, ejecuta <code>git init</code>, agrega <code>.gitignore</code> para Godot 4, redacta su propio <code>PROJECT_CONTEXT.md</code> y guarda el primer <em>commit</em> antes de generar tu primera escena.</p>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <div id="m5-fase-4" class="phase-panel" role="tabpanel" hidden>
+          <h2>Verificación V.E.R.A. y Estación H05</h2>
+          <ul class="checklist-stack">
+            <li class="checklist-item"><input type="checkbox" id="chk-m5-v" data-vera-check="m5-v" /><label for="chk-m5-v"><strong>V · Verificar:</strong> Confirmaste que Godot 4.3+ importa <code>centinela-del-faro/project.godot</code> sin alertas faltantes.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m5-e" data-vera-check="m5-e" /><label for="chk-m5-e"><strong>E · Examinar:</strong> Probaste los cuatro estados del Simulador 5 (completo, incompleto, vacío y reinicio).</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m5-r" data-vera-check="m5-r" /><label for="chk-m5-r"><strong>R · Revisar:</strong> Confirmaste que <code>.gitignore</code> excluye <code>.godot/</code> y secretos antes de cualquier commit.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m5-a" data-vera-check="m5-a" /><label for="chk-m5-a"><strong>A · Atribuir:</strong> Registraste tu commit base y prompt CRTT+L validado en la estación H05.</label></li>
+          </ul>
+
+          <div class="evidence-station" data-evidence-station="H05">
+            <strong>Estación de evidencia H05 · Entorno preparado y prompt CRTT+L</strong>
+            <div class="lab-field">
+              <label for="note-h05">Registra la versión de Godot instalada, tu flujo (IDE agéntico o chat web) y tu primer prompt validado:</label>
+              <textarea id="note-h05" rows="3" data-evidence-note placeholder="Ejemplo: Godot 4.3 en Windows, proyecto con Git inicializado, PROJECT_CONTEXT.md activo y prompt CRTT+L 5/5."></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" data-evidence-save>Guardar en Portafolio</button>
+              <span data-evidence-status></span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn" data-toggle-complete>Marcar módulo como completado</button>
+            <a class="btn btn-primary" href="modulo-6-construccion-centinela.html">Continuar al Módulo 6 · Construir Centinela →</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="portal-footer">
+        <a class="btn" href="modulo-4-arte-ui-audio.html">← Módulo 4</a>
+        <a class="btn btn-primary" href="modulo-6-construccion-centinela.html">Módulo 6 · Construir Centinela del Faro →</a>
+      </footer>
+    </main>
+  </div>
+
+  <script defer src="devbrain-prose.js" data-devbrain-prose-runtime></script>
+  <script defer src="js/data/guide-catalog.js"></script>
+  <script defer src="js/data/centinela-bundle.js"></script>
+  <script defer src="js/core/zip-bundle.js"></script>
+  <script defer src="js/core/store.js"></script>
+  <script defer src="js/core/simulators-foundation.js"></script>
+  <script defer src="js/core/simulators-production.js"></script>
+  <script defer src="js/core/simulators-scale.js"></script>
+  <script defer src="js/core/quiz-engine.js"></script>
+  <script defer src="js/ui/portal-ui.js"></script>
+  <script defer src="js/ui/labs-ui.js"></script>
+  <script defer src="js/ui/quiz-ui.js"></script>
+</body>
+</html>

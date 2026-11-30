@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 3 · Diseño Mínimo (GDD) y Corte Vertical</title>
+  <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body data-module-id="3">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+  <div class="portal-shell">
+    <header class="portal-topbar">
+      <div class="topbar-brand">
+        <button type="button" class="btn menu-toggle-btn" data-menu-toggle aria-expanded="false" aria-controls="navegacion-lateral">Menú</button>
+        <a class="topbar-title" href="index.html">Videojuegos desde Cero con IA</a>
+      </div>
+      <div class="topbar-actions">
+        <span class="badge">Avance: <strong data-progress-percent>0 %</strong></span>
+        <button type="button" class="btn" data-theme-toggle aria-pressed="false">Tema: Salvia Clara</button>
+      </div>
+    </header>
+
+    <aside id="navegacion-lateral" class="portal-sidebar" data-sidebar aria-label="Navegación de módulos">
+      <div class="card-subtle">
+        <strong>Tu progreso</strong>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" data-progress-bar style="inline-size: 0%"></div></div>
+        <p>Módulos: <strong data-progress-completed>0 / 11</strong> · Labs: <strong data-progress-labs>0 / 11</strong></p>
+      </div>
+      <nav aria-label="Mapa del curso">
+        <ul class="sidebar-nav">
+          <li><a class="sidebar-link" href="index.html"><span>Inicio · Ruta Completa</span></a></li>
+          <li><a class="sidebar-link" href="primeros-pasos-godot.html"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
+          <li><a class="sidebar-link" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link is-active" href="modulo-3-gdd-vertical-slice.html" data-nav-module="3" aria-current="page"><span>3. GDD y Corte Vertical</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-4-arte-ui-audio.html" data-nav-module="4"><span>4. Arte, UI y Audio</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-5-entorno-ia-git.html" data-nav-module="5"><span>5. Godot 4, Git e IA</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-6-construccion-centinela.html" data-nav-module="6"><span>6. Construir Centinela</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-7-gamefeel-depuracion.html" data-nav-module="7"><span>7. Game Feel y Debug</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-8-salto-2d-a-3d.html" data-nav-module="8"><span>8. Salto de 2D a 3D</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-9-publicacion-multimotor.html" data-nav-module="9"><span>9. Publicar y Transferir</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-10-multijugador-red.html" data-nav-module="10"><span>10. Multijugador en Red</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-11-ia-enemigos-navegacion.html" data-nav-module="11"><span>11. IA de Enemigos</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="glosario.html"><span>Glosario y Errores</span></a></li>
+        </ul>
+      </nav>
+      <button type="button" class="btn" data-reset-progress>Reiniciar progreso</button>
+    </aside>
+
+    <main id="contenido-principal" class="portal-main">
+      <section class="hero-banner">
+        <span class="badge">Módulo 3 de 11 · Diseño antes de generar código</span>
+        <h1>Diseño mínimo (GDD de 1 página) y Vertical Slice para no abandonar a mitad</h1>
+        <p>El error número uno al crear videojuegos con inteligencia artificial es pedirle un juego entero en un solo mensaje: «hazme un RPG gigante con 20 armas y multijugador». La IA entregará archivos inconexos imposibles de depurar. Antes de abrir el motor necesitas un <strong>GDD de 1 página</strong> y construir un <strong>corte vertical</strong> pequeño pero 100 % jugable.</p>
+        <div class="summary-strip">
+          <strong>En 30 segundos · Qué dominarás aquí</strong>
+          <p>Aprenderás las 6 partes de un GDD mínimo, cómo descomponer tu idea en micro-hitos de una mecánica a la vez, y auditarás un alcance realista en el Simulador 3.</p>
+        </div>
+      </section>
+
+      <section class="card" data-phase-container>
+        <div class="phase-tabs" role="tablist" aria-label="Fases del Módulo 3" data-phase-tabs>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="true" aria-controls="m3-fase-1">1. Fundamentos y decisión</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m3-fase-2">2. Deficiente vs. Profesional</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m3-fase-3">3. Taller IA + Auditor</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m3-fase-4">4. Verificación V.E.R.A.</button>
+        </div>
+
+        <div id="m3-fase-1" class="phase-panel" role="tabpanel">
+          <div class="concept-plain-box">
+            <strong>En palabras simples (qué es un GDD y un Vertical Slice)</strong>
+            <p>Un <strong>GDD de 1 página</strong> es el plano corto de tu juego antes de pedir código: qué hace el jugador en 30 segundos, cómo gana y cómo pierde. Un <strong>corte vertical (Vertical Slice)</strong> significa terminar <em>un solo nivel completo</em> (movimiento, meta, sonido y pantalla final) antes de construir 10 niveles más; así compruebas rápido que el juego sí es divertido.</p>
+          </div>
+          <div class="phase-jump-bar">
+            <span><strong>Dibuja tu propio mapa en vivo:</strong> arma un nivel 8×5 y comprueba si tiene salida jugable.</span>
+            <button type="button" class="btn btn-primary" data-jump-phase="m3-fase-3">Probar Constructor de Nivel y Simulador 3 →</button>
+          </div>
+          <h2>Las 6 piezas de un GDD de 1 página (aplicado a Centinela del Faro)</h2>
+          <div class="grid-cards">
+            <article class="card-subtle"><h3>1. Bucle central (30 segundos)</h3><p>Moverse por el muelle, esquivar el cono del dron, recoger los cristales y cruzar la baliza encendida.</p></article>
+            <article class="card-subtle"><h3>2. Vista y cámara</h3><p>2D Top-Down con cámara suave (<code>Camera2D</code>) que acompaña a la guardiana.</p></article>
+            <article class="card-subtle"><h3>3. Controles exactos</h3><p><code>WASD</code> o flechas para moverse en 8 direcciones y <code>Esc / P</code> para pausar.</p></article>
+            <article class="card-subtle"><h3>4. Victoria y derrota</h3><p><strong>Victoria:</strong> reunir todos los cristales de las 2 zonas. <strong>Derrota:</strong> quedarse sin las 3 vidas.</p></article>
+            <article class="card-subtle"><h3>5. Regla de corte vertical</h3><p>Un nivel completo (arte, audio, HUD, victoria, derrota) vale más que 15 mapas vacíos.</p></article>
+            <article class="card-subtle"><h3>6. Lista de micro-hitos</h3><p>8 entregas cortas ordenadas; nunca se le pide el siguiente sistema a la IA sin probar el anterior.</p></article>
+          </div>
+
+          <h3>Construcción por corte vertical frente a capas horizontales inacabadas</h3>
+          <figure class="figure-slot">
+            <svg role="img" aria-label="Flujo de diseño desde idea inicial hacia GDD de una página, corte vertical con un nivel completo y expansión progresiva a más niveles" viewBox="0 0 840 165">
+              <rect x="10" y="25" width="185" height="110" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+              <text x="26" y="60" fill="var(--accent-strong)" font-size="13" font-weight="700">1. Idea en 3 líneas</text>
+              <text x="26" y="88" fill="var(--text-main)" font-size="12">Faro costero, cristales</text>
+              <text x="26" y="108" fill="var(--text-main)" font-size="12">y drones patrulleros</text>
+              <line x1="195" y1="80" x2="225" y2="80" stroke="var(--accent)" stroke-width="2.5"></line>
+
+              <rect x="225" y="25" width="190" height="110" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+              <text x="241" y="60" fill="var(--accent-strong)" font-size="13" font-weight="700">2. GDD de 1 página</text>
+              <text x="241" y="88" fill="var(--text-main)" font-size="12">Reglas, victoria, derrota</text>
+              <text x="241" y="108" fill="var(--text-main)" font-size="12">y límite de alcance</text>
+              <line x1="415" y1="80" x2="445" y2="80" stroke="var(--accent)" stroke-width="2.5"></line>
+
+              <rect x="445" y="25" width="185" height="110" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"></rect>
+              <text x="461" y="60" fill="var(--ok)" font-size="13" font-weight="700">3. Vertical Slice</text>
+              <text x="461" y="88" fill="var(--text-main)" font-size="12">1 nivel cerrado con</text>
+              <text x="461" y="108" fill="var(--text-main)" font-size="12">HUD, audio y menú</text>
+              <line x1="630" y1="80" x2="660" y2="80" stroke="var(--ok)" stroke-width="2.5"></line>
+
+              <rect x="660" y="25" width="170" height="110" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+              <text x="676" y="60" fill="var(--accent-strong)" font-size="13" font-weight="700">4. Escalar contenido</text>
+              <text x="676" y="88" fill="var(--text-main)" font-size="12">Agregar Zona 2, más</text>
+              <text x="676" y="108" fill="var(--text-main)" font-size="12">enemigos o salto 3D</text>
+            </svg>
+            <figcaption>Diagrama 3.1. Terminar un nivel completo primero convierte la expansión en un proceso seguro y predecible.</figcaption>
+          </figure>
+
+          <div class="callout callout-warn">
+            <h3>Cuándo NO escribir un documento de 40 páginas ni pedir el juego completo a la IA</h3>
+            <p><strong>No redactes biblias de diseño eternas</strong> ni pidas a la IA generar 20 niveles al tiempo. Un GDD largo se desactualiza el segundo día y un prompt gigante mezcla referencias inexistentes. Trabaja con 1 página viva y divide el desarrollo en micro-hitos pequeños.</p>
+          </div>
+
+          <h2>Esquema MDA ligero y bucle riesgo–recompensa</h2>
+          <p>Para que las mecánicas no queden sueltas, conéctalas con el marco <strong>MDA</strong> (<em>Mecánicas → Dinámicas → Estética</em>): defines reglas exactas que provocan decisiones en vivo y generan una emoción concreta.</p>
+          <div class="grid-cards">
+            <article class="card-subtle">
+              <h3>1. Mecánicas (reglas y verbos)</h3>
+              <p>Moverse en 8 direcciones, recoger cristales de energía, esquivar el radio de patrulla y cruzar la baliza cuando llega a 0 restantes.</p>
+            </article>
+            <article class="card-subtle">
+              <h3>2. Dinámicas (lo que ocurre al jugar)</h3>
+              <p>Leer la ruta del dron detrás de un muro, decidir si arriesgas un rodeo corto por un cristal expuesto y gestionar tu invulnerabilidad de 1,1 s.</p>
+            </article>
+            <article class="card-subtle">
+              <h3>3. Estética (sensación buscada)</h3>
+              <p>Tensión táctica controlada y satisfacción al escuchar el tono ascendente WAV cuando la baliza por fin se ilumina.</p>
+            </article>
+          </div>
+
+          <div class="callout callout-ok">
+            <h3>Diseño del bucle riesgo–recompensa</h3>
+            <p>Si un cristal está en un pasillo vacío, recogerlo es trámite. Si lo ubicas en el borde del recorrido del dron, el jugador evalúa <strong>riesgo</strong> (perder 1 de sus 3 vidas) frente a <strong>recompensa</strong> (acercarse al desbloqueo de la baliza y superar su mejor puntaje).</p>
+          </div>
+
+          <h2>La Regla de los 4 pasos de Diseño de Niveles</h2>
+          <ol class="steps-list">
+            <li><strong>Paso 1 · Zona segura:</strong> el jugador aparece sin enemigos encima para probar <code>WASD</code> y ubicar la salida con calma.</li>
+            <li><strong>Paso 2 · Primer reto aislado:</strong> un primer cristal accesible detrás de un muro sencillo enseña la meta antes del peligro.</li>
+            <li><strong>Paso 3 · Combinación riesgo–recompensa:</strong> los cristales centrales exigen leer el ritmo del dron y elegir ruta por arriba o por abajo.</li>
+            <li><strong>Paso 4 · Clímax y salida:</strong> al recoger el último cristal, la baliza cambia de color e invita a cerrar la zona con sensación de logro.</li>
+          </ol>
+          <figure class="figure-slot">
+            <img src="img/nivel-4-pasos-diseno.svg" alt="Regla de los cuatro pasos de diseño de niveles: zona segura inicial, primer reto aislado, combinación riesgo-recompensa y clímax hacia la salida." />
+            <figcaption>Figura 3.1. Los 4 pasos para construir niveles claros que enseñan sus reglas sin muros de texto.</figcaption>
+          </figure>
+
+          <h2>Elige tu segundo juego propio paralelo (alcance acotado)</h2>
+          <p>Mientras recorres los módulos de <strong>Centinela del Faro</strong>, construirás en paralelo un segundo prototipo 100 % tuyo en el Ejercicio C de cada módulo hasta publicarlo en el Módulo 9. Elige una sola idea acotada (1 a 2 niveles, máximo 3 verbos):</p>
+          <div class="grid-cards">
+            <article class="card-subtle">
+              <h3>Opción A · Recolector Nocturno (Top-Down)</h3>
+              <p>Misma cámara superior: cambia faro por bosque de luciérnagas, cristales por faroles y drones por sombras lentas.</p>
+            </article>
+            <article class="card-subtle">
+              <h3>Opción B · Mensajero del Muelle (Plataformero 2D)</h3>
+              <p>Agrega gravedad y salto con <code>is_on_floor()</code>; entrega 3 paquetes evitando gaviotas patrulleras.</p>
+            </article>
+            <article class="card-subtle">
+              <h3>Opción C · Guardia de la Bóveda (Arena / Oleadas)</h3>
+              <p>Un cuarto cerrado donde recolectas núcleos cada 15 segundos mientras esquivas centinelas que aumentan gradualmente.</p>
+            </article>
+          </div>
+
+          <details class="accordion-card">
+            <summary>Plantilla real de GDD de 1 página (lista para copiar a <code>docs/GDD.md</code>)</summary>
+            <pre><code># GDD Mínimo · [Nombre de tu juego]
+- Bucle de 30 s: Moverse -&gt; Esquivar peligro -&gt; Recoger objetivo -&gt; Cruzar salida.
+- Cámara y vista: 2D Top-Down fija/suave a 960×540.
+- Controles: WASD / Flechas para moverse; Esc / P para pausar.
+- Victoria: Reunir todos los cristales de las zonas definidas.
+- Derrota: Perder las 3 vidas disponibles.
+- Alcance Vertical Slice: 1 nivel completo con HUD, audio y reinicio antes de crear el nivel 2.</code></pre>
+          </details>
+
+          <section class="quiz-card" data-quiz-block aria-labelledby="m3-quiz-titulo">
+            <div class="lab-header">
+              <h3 id="m3-quiz-titulo">Chequeo rápido de comprensión (3 preguntas)</h3>
+              <button type="button" class="btn" data-quiz-reset>Reiniciar chequeo</button>
+            </div>
+            <div class="quiz-question" data-quiz-question data-correct="1">
+              <p><strong>1.</strong> ¿Qué significa construir primero un <em>Vertical Slice</em> (corte vertical)?</p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: diseñar 20 mapas vacíos sin audio ni salida es desarrollo horizontal sin probar el bucle.">Dibujar 20 mapas vacíos antes de programar</button>
+                <button type="button" class="btn" data-quiz-option data-why="Exacto: un nivel completo de principio a fin valida la diversión antes de expandir contenido.">Terminar 1 nivel completo con inicio, reto, HUD, audio y fin</button>
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: un documento de 40 páginas suele quedar obsoleto al segundo día.">Escribir un documento de diseño de 40 páginas</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="quiz-question" data-quiz-question data-correct="0">
+              <p><strong>2.</strong> Según la Regla de los 4 pasos de Diseño de Niveles, ¿cómo debe ser el punto donde aparece el jugador?</p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="Exacto: el jugador necesita probar controles y leer la sala antes de enfrentar peligro.">Una zona segura sin enemigos pegados encima</button>
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: recibir daño en el segundo 0 frustra a quien recién empieza el nivel.">Rodeado de dos drones para subir la tensión</button>
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: si hay muros cerrados alrededor, no existe ruta navegable.">Encerrado detrás de muros sin salida</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="quiz-question" data-quiz-question data-correct="2">
+              <p><strong>3.</strong> En el marco MDA, ¿qué representa la letra <strong>M</strong> (Mecánicas)?</p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: la emoción vivida (tensión, alegría) es la Estética (A).">La emoción que siente el jugador</button>
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: el comportamiento emergente en partida es la Dinámica (D).">La estrategia que improvisa el jugador al esquivar</button>
+                <button type="button" class="btn" data-quiz-option data-why="Exacto: las Mecánicas son las reglas y verbos concretos (moverse, recoger, activar baliza).">Las reglas y verbos exactos del juego</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="lab-result" data-quiz-summary data-state="reset" role="status"><p></p></div>
+          </section>
+        </div>
+
+        <div id="m3-fase-2" class="phase-panel" role="tabpanel" hidden>
+          <h2>Comparativa: Alcance desbordado vs. Vertical Slice acotado</h2>
+          <div class="grid-two">
+            <article class="card-subtle">
+              <span class="badge badge-err">Enfoque deficiente (antipatrón)</span>
+              <h3>«Quiero 30 niveles, inventario RPG, diálogo ramificado y multijugador online»</h3>
+              <p>Causa del fallo: ninguna mecánica se termina ni se prueba jugando; tras 3 horas con la IA el proyecto tiene decenas de errores circulares y frustración total.</p>
+            </article>
+            <article class="card-subtle">
+              <span class="badge badge-ok">Enfoque profesional recomendado</span>
+              <h3>1 nivel completo con ciclo inicio → reto → fin → reinicio</h3>
+              <p>Resultado observable: en pocos micro-hitos tienes un juego real que puedes mostrar y probar, y sobre ese molde funcional añades el segundo nivel o nuevas mecánicas.</p>
+            </article>
+          </div>
+          <figure class="figure-slot">
+            <img src="img/m3-vertical-slice.svg" alt="Comparación entre silueta gigante inacabada con error a la izquierda y un corte vertical pequeño pero terminado y verificado a la derecha." />
+            <figcaption>Figura 3.2. Un corte vertical terminado vale infinitamente más que un mundo gigante sin terminar.</figcaption>
+          </figure>
+        </div>
+
+        <div id="m3-fase-3" class="phase-panel" role="tabpanel" hidden>
+          <h2>Taller guiado con IA y Auditor de Alcance GDD</h2>
+          <div class="ia-lanes">
+            <article class="ia-lane-card is-primary-lane">
+              <span class="badge badge-ok">Carril principal · Agente IA en IDE</span>
+              <p>Guarda el GDD aprobado como <code>docs/GDD.md</code> en la raíz de tu proyecto para que el agente consulte las reglas sin inventar sistemas extra.</p>
+            </article>
+            <article class="ia-lane-card">
+              <span class="badge">Carril alternativo · Chat web</span>
+              <p>Pega el resultado del Simulador 3 en tu chat de IA antes de empezar cualquier código y exige que lo divida en micro-hitos.</p>
+            </article>
+          </div>
+
+          <article class="prompt-box">
+            <div class="prompt-box-header">
+              <strong>Prompt CRTT+L #1 · Convertir una idea libre en GDD de 1 página</strong>
+              <button type="button" class="btn" data-copy-target="#prompt-m3-1">Copiar prompt</button>
+            </div>
+            <pre><code id="prompt-m3-1">Contexto: Tengo esta idea para mi primer videojuego en Godot 4: [escribe tu idea en 3 líneas].
+Rol: Actúa como diseñador de videojuegos especialista en prototipos ágiles.
+Tarea: Entrega un GDD de máximo 1 página con bucle central de 30 segundos, vista de cámara, controles, condición de victoria, condición de derrota y corte vertical de 1 a 2 niveles.
+Tono: Directo, inspirador y en español de Colombia (es-CO).
+Límites: Rechaza cualquier mecánica multijugador en red o mundo abierto masivo en esta primera versión y marca supuestos de dificultad como [POR CONFIRMAR].</code></pre>
+          </article>
+
+          <article class="prompt-box">
+            <div class="prompt-box-header">
+              <strong>Prompt CRTT+L #2 · Planificar los micro-hitos de construcción</strong>
+              <button type="button" class="btn" data-copy-target="#prompt-m3-2">Copiar prompt</button>
+            </div>
+            <pre><code id="prompt-m3-2">Contexto: Ya definí el GDD mínimo de Centinela del Faro (jugador 2D, muros, cristales, drones patrulleros, HUD, audio WAV, 2 niveles y guardado JSON).
+Rol: Actúa como productor técnico de videojuegos.
+Tarea: Divide la construcción en exactamente 8 micro-hitos ordenados donde cada paso indique qué archivo se crea y cómo comprobar con F5 que funciona antes de seguir al siguiente.
+Tono: Ordenado y en español de Colombia (es-CO).
+Límites: No escribas el código todavía; entrega únicamente la hoja de ruta paso a paso.</code></pre>
+          </article>
+
+          <section class="lab-card" data-classification="comprobación estática" aria-labelledby="lab3-titulo">
+            <div class="lab-header">
+              <h3 id="lab3-titulo">Simulador 3 · Auditor de GDD mínimo y detección de Scope Creep</h3>
+              <span class="badge">Clasificación: comprobación estática</span>
+            </div>
+            <p>Comprueba si tu diseño inicial tiene todas las piezas de un juego completo y si su alcance cabe dentro de un primer corte vertical realista.</p>
+            <div class="grid-two">
+              <div class="lab-field">
+                <label for="lab3-title">Título del proyecto</label>
+                <input id="lab3-title" type="text" value="Centinela del Faro" />
+              </div>
+              <div class="lab-field">
+                <label for="lab3-levels">Cantidad de niveles iniciales</label>
+                <input id="lab3-levels" type="number" value="2" min="1" max="50" />
+              </div>
+            </div>
+            <div class="lab-field">
+              <label for="lab3-loop">Bucle central (¿qué hace el jugador cada 30 segundos?)</label>
+              <input id="lab3-loop" type="text" value="Explorar el muelle, recoger cristales evitando drones y activar la baliza." />
+            </div>
+            <div class="grid-two">
+              <div class="lab-field">
+                <label for="lab3-win">Condición de victoria</label>
+                <input id="lab3-win" type="text" value="Recolectar todos los cristales del nivel y alcanzar la baliza de salida." />
+              </div>
+              <div class="lab-field">
+                <label for="lab3-lose">Condición de derrota</label>
+                <input id="lab3-lose" type="text" value="Perder las 3 vidas al chocar con drones sin completar la zona." />
+              </div>
+            </div>
+            <div class="btn-row">
+              <label><input type="checkbox" id="lab3-online" /> Incluir multijugador online desde el día 1</label>
+              <label><input type="checkbox" id="lab3-openworld" /> Incluir mundo abierto gigante</label>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="lab3-run">Auditar GDD (válido)</button>
+              <button type="button" class="btn" id="lab3-bad">Simular desbordamiento (inválido)</button>
+              <button type="button" class="btn" id="lab3-empty">Probar entrada vacía</button>
+              <button type="button" class="btn" id="lab3-reset" data-lab-reset>Reiniciar</button>
+            </div>
+            <div class="lab-result" data-lab-output data-state="reset" role="status">
+              <strong data-lab-title>Auditor listo</strong>
+              <p data-lab-message>Audita tu GDD mínimo antes de iniciar el arte y el motor.</p>
+              <pre data-lab-extra hidden></pre>
+            </div>
+          </section>
+
+          <section class="lab-card" data-classification="simulación" aria-labelledby="lab3-level-titulo">
+            <div class="lab-header">
+              <h3 id="lab3-level-titulo">Constructor visual de nivel · Regla de los 4 pasos sobre rejilla 8×5</h3>
+              <span class="badge">Clasificación: simulación visual</span>
+            </div>
+            <p>Selecciona una herramienta y haz clic sobre las celdas de la rejilla para diseñar un nivel jugable. El analizador verifica zona segura inicial (sin dron pegado al jugador), al menos 1 cristal y ruta alcanzable hasta la meta evitando muros.</p>
+            <div class="btn-row" role="group" aria-label="Herramientas del constructor de nivel">
+              <button type="button" class="btn btn-primary" data-level-tool="muro" aria-pressed="true">Muro</button>
+              <button type="button" class="btn" data-level-tool="cristal" aria-pressed="false">Cristal</button>
+              <button type="button" class="btn" data-level-tool="dron" aria-pressed="false">Dron</button>
+              <button type="button" class="btn" data-level-tool="meta" aria-pressed="false">Meta (Baliza)</button>
+              <button type="button" class="btn" data-level-tool="jugador" aria-pressed="false">Inicio</button>
+              <button type="button" class="btn" data-level-tool="suelo" aria-pressed="false">Borrar (Suelo)</button>
+            </div>
+            <canvas id="lab3-level-canvas" class="visual-lab-canvas" width="560" height="280" aria-label="Constructor visual de nivel 8 por 5 con inicio, muros, cristales, drones y meta"></canvas>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="lab3-level-eval">Evaluar nivel (BFS + zona segura)</button>
+              <button type="button" class="btn" id="lab3-level-reset">Restaurar nivel base</button>
+            </div>
+            <div class="lab-result" id="lab3-level-status" data-level-status data-state="reset" role="status">
+              <strong>Constructor listo</strong>
+              <p>Coloca muros, cristales, drones y meta, y presiona «Evaluar nivel» para comprobar si se puede completar.</p>
+            </div>
+          </section>
+
+          <section class="exercise-ladder" aria-labelledby="m3-ladder-titulo">
+            <h3 id="m3-ladder-titulo">Escalera de 3 ejercicios · De analizar a crear tu juego</h3>
+            <article class="exercise-step card-subtle">
+              <span class="badge">Ejercicio A · Desarmar el ejemplo</span>
+              <p>Abre <code class="tech-value">centinela-del-faro/scenes/niveles/zona_muelle.tscn</code> en tu editor y responde: ¿en qué coordenada aparece el jugador, cuántos cristales hay y cómo los bloques <code>ColMuelle1</code> y <code>ColMuelle2</code> te ofrecen dos caminos para esquivar al dron?</p>
+              <details class="solution-details">
+                <summary>Ver solución explicada (Ejercicio A)</summary>
+                <p>El nodo <code>Jugador</code> inicia en <code>Vector2(120, 270)</code> (zona segura a la izquierda). Hay 3 cristales (<code>Cristal1</code>, <code>Cristal2</code>, <code>Cristal3</code>) y dos muros internos (<code>ColMuelle1</code> en <code>(360, 210)</code> y <code>ColMuelle2</code> en <code>(600, 350)</code>) que dividen el espacio en rutas superior, central e inferior para rodear al dron vertical.</p>
+              </details>
+            </article>
+            <article class="exercise-step card-subtle">
+              <span class="badge badge-warn">Ejercicio B · Modificar con pistas (completa el prompt CRTT+L)</span>
+              <p>Completa la <strong>Tarea</strong> y los <strong>Límites</strong> de este prompt antes de enviarlo a tu asistente para diseñar una variación del muelle:</p>
+              <pre><code id="prompt-m3-exb">Contexto: Ya probé zona_muelle.tscn (960x540, 3 cristales y 1 dron) y quiero añadir una variante con mejor ritmo riesgo-recompensa.
+Rol: Actúa como diseñador de niveles para videojuegos 2D en Godot 4.
+Tarea: [Completa aquí: indica los 4 pasos del nivel, dónde ubicas el cristal de mayor riesgo y qué ruta segura de escape dejas].
+Tono: Concreto y en español de Colombia (es-CO).
+Límites: [Completa aquí: prohíbe añadir enemigos nuevos, mecánicas de disparo o más de 1 pantalla].</code></pre>
+              <details class="solution-details">
+                <summary>Ver ejemplo resuelto de prompt CRTT+L (Ejercicio B)</summary>
+                <p><strong>Tarea:</strong> Propón una variante de <code>zona_muelle.tscn</code> aplicando los 4 pasos de diseño, ubicando el cristal de mayor riesgo en el pasillo central del dron con dos salidas laterales de escape.<br /><strong>Límites:</strong> No agregues nuevos tipos de enemigos, disparos ni mapas mayores a <code>960×540</code>.</p>
+              </details>
+            </article>
+            <article class="exercise-step card-subtle">
+              <span class="badge badge-ok">Ejercicio C · Tu segundo juego paralelo desde cero</span>
+              <p>Crea la carpeta de tu segundo juego propio paralelo y redacta su archivo <code>docs/GDD.md</code> de máximo 1 página incluyendo: esquema MDA ligero (Mecánicas → Dinámicas → Estética), bucle riesgo–recompensa y boceto de tu primer nivel con la Regla de los 4 pasos.</p>
+            </article>
+          </section>
+        </div>
+
+        <div id="m3-fase-4" class="phase-panel" role="tabpanel" hidden>
+          <h2>Verificación V.E.R.A. y Estación H03</h2>
+          <ul class="checklist-stack">
+            <li class="checklist-item"><input type="checkbox" id="chk-m3-v" data-vera-check="m3-v" /><label for="chk-m3-v"><strong>V · Verificar:</strong> Tu GDD define explícitamente cómo se gana, cómo se pierde y cuál es el bucle de 30 segundos.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m3-e" data-vera-check="m3-e" /><label for="chk-m3-e"><strong>E · Examinar:</strong> Probaste los cuatro estados del Simulador 3 (alcance sano, desbordamiento, vacío y reinicio).</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m3-r" data-vera-check="m3-r" /><label for="chk-m3-r"><strong>R · Revisar:</strong> Recortaste el primer prototipo a 1 o 2 niveles cerrados para un jugador.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m3-a" data-vera-check="m3-a" /><label for="chk-m3-a"><strong>A · Atribuir:</strong> Guardaste tu ficha GDD aprobada en la estación H03.</label></li>
+          </ul>
+
+          <div class="evidence-station" data-evidence-station="H03">
+            <strong>Estación de evidencia H03 · Ficha GDD de 1 página</strong>
+            <div class="lab-field">
+              <label for="note-h03">Pega o resume tu GDD acotado (bucle central, victoria, derrota y número de zonas iniciales):</label>
+              <textarea id="note-h03" rows="3" data-evidence-note placeholder="Ejemplo: Centinela del Faro · Top-Down · 2 zonas · Victoria al encender baliza tras reunir cristales · Derrota al perder 3 vidas."></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" data-evidence-save>Guardar en Portafolio</button>
+              <span data-evidence-status></span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn" data-toggle-complete>Marcar módulo como completado</button>
+            <a class="btn btn-primary" href="modulo-4-arte-ui-audio.html">Continuar al Módulo 4 · Arte, UI y Audio →</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="portal-footer">
+        <a class="btn" href="modulo-2-motores-mercado.html">← Módulo 2</a>
+        <a class="btn btn-primary" href="modulo-4-arte-ui-audio.html">Módulo 4 · Arte, UI y Audio →</a>
+      </footer>
+    </main>
+  </div>
+
+  <script defer src="devbrain-prose.js" data-devbrain-prose-runtime></script>
+  <script defer src="js/data/guide-catalog.js"></script>
+  <script defer src="js/core/store.js"></script>
+  <script defer src="js/core/simulators-foundation.js"></script>
+  <script defer src="js/core/simulators-production.js"></script>
+  <script defer src="js/core/simulators-scale.js"></script>
+  <script defer src="js/core/simulators-visual.js"></script>
+  <script defer src="js/core/quiz-engine.js"></script>
+  <script defer src="js/ui/portal-ui.js"></script>
+  <script defer src="js/ui/labs-ui.js"></script>
+  <script defer src="js/ui/visual-labs-ui.js"></script>
+  <script defer src="js/ui/quiz-ui.js"></script>
+</body>
+</html>

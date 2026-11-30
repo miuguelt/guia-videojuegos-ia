@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 4 · Gráficos, Interfaz y Audio Híbrido</title>
+  <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body data-module-id="4">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+  <div class="portal-shell">
+    <header class="portal-topbar">
+      <div class="topbar-brand">
+        <button type="button" class="btn menu-toggle-btn" data-menu-toggle aria-expanded="false" aria-controls="navegacion-lateral">Menú</button>
+        <a class="topbar-title" href="index.html">Videojuegos desde Cero con IA</a>
+      </div>
+      <div class="topbar-actions">
+        <span class="badge">Avance: <strong data-progress-percent>0 %</strong></span>
+        <button type="button" class="btn" data-theme-toggle aria-pressed="false">Tema: Salvia Clara</button>
+      </div>
+    </header>
+
+    <aside id="navegacion-lateral" class="portal-sidebar" data-sidebar aria-label="Navegación de módulos">
+      <div class="card-subtle">
+        <strong>Tu progreso</strong>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" data-progress-bar style="inline-size: 0%"></div></div>
+        <p>Módulos: <strong data-progress-completed>0 / 11</strong> · Labs: <strong data-progress-labs>0 / 11</strong></p>
+      </div>
+      <nav aria-label="Mapa del curso">
+        <ul class="sidebar-nav">
+          <li><a class="sidebar-link" href="index.html"><span>Inicio · Ruta Completa</span></a></li>
+          <li><a class="sidebar-link" href="primeros-pasos-godot.html"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
+          <li><a class="sidebar-link" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-3-gdd-vertical-slice.html" data-nav-module="3"><span>3. GDD y Corte Vertical</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link is-active" href="modulo-4-arte-ui-audio.html" data-nav-module="4" aria-current="page"><span>4. Arte, UI y Audio</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-5-entorno-ia-git.html" data-nav-module="5"><span>5. Godot 4, Git e IA</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-6-construccion-centinela.html" data-nav-module="6"><span>6. Construir Centinela</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-7-gamefeel-depuracion.html" data-nav-module="7"><span>7. Game Feel y Debug</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-8-salto-2d-a-3d.html" data-nav-module="8"><span>8. Salto de 2D a 3D</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-9-publicacion-multimotor.html" data-nav-module="9"><span>9. Publicar y Transferir</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-10-multijugador-red.html" data-nav-module="10"><span>10. Multijugador en Red</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-11-ia-enemigos-navegacion.html" data-nav-module="11"><span>11. IA de Enemigos</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="glosario.html"><span>Glosario y Errores</span></a></li>
+        </ul>
+      </nav>
+      <button type="button" class="btn" data-reset-progress>Reiniciar progreso</button>
+    </aside>
+
+    <main id="contenido-principal" class="portal-main">
+      <section class="hero-banner">
+        <span class="badge">Módulo 4 de 11 · Arte 2D, HUD y Sonido sin saber dibujar ni componer</span>
+        <h1>Cómo producir los gráficos, la interfaz y el audio con coherencia y licencias limpias</h1>
+        <p>Quien viene de desarrollo web suele frenarse aquí: «no sé dibujar personajes ni hacer música». Hoy existen dos caminos que funcionan muy bien juntos: generar piezas concretas guiadas por IA (o scripts generativos) manteniendo paleta y escala fijas, y apoyarse en bibliotecas libres verificadas bajo dominio público (CC0). Aprenderás además a evitar el clásico «efecto Frankenstein».</p>
+        <div class="summary-strip">
+          <strong>En 30 segundos · Qué resolverás en este módulo</strong>
+          <p>Dominarás las medidas estándar de sprites (32x32, 48x48), cómo preparar fondos transparentes y hojas de sprites, de dónde sacar audio WAV/OGG libre de regalías, y auditarás la coherencia de tu paquete visual en el Simulador 4.</p>
+        </div>
+      </section>
+
+      <section class="card" data-phase-container>
+        <div class="phase-tabs" role="tablist" aria-label="Fases del Módulo 4" data-phase-tabs>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="true" aria-controls="m4-fase-1">1. Fundamentos y fuentes</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m4-fase-2">2. Deficiente vs. Profesional</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m4-fase-3">3. Taller IA + Auditor</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m4-fase-4">4. Verificación V.E.R.A.</button>
+        </div>
+
+        <div id="m4-fase-1" class="phase-panel" role="tabpanel">
+          <div class="concept-plain-box">
+            <strong>En palabras simples (sprites, HUD y licencias CC0)</strong>
+            <p>Un <strong>sprite</strong> es la imagen PNG transparente de un personaje u objeto (por ejemplo de <code>32×32</code> o <code>48×48</code> píxeles). El <strong>HUD</strong> es la barra fija encima de la cámara que muestra tus vidas y cristales. Una licencia <strong>CC0</strong> significa «dominio público»: puedes usar y publicar esos dibujos o sonidos gratis y sin líos legales.</p>
+          </div>
+          <div class="phase-jump-bar">
+            <span><strong>Escucha y previsualiza en vivo:</strong> prueba paleta, escala de sprites y sonido Web Audio en el Simulador 4.</span>
+            <button type="button" class="btn btn-primary" data-jump-phase="m4-fase-3">Probar Simulador 4 + Audio →</button>
+          </div>
+          <h2>Estrategia híbrida de activos para tu videojuego</h2>
+          <div class="grid-cards">
+            <article class="card-subtle"><h3>1. Prototipo con bloques claros</h3><p>Primero valida colisiones y jugabilidad con cuadrados o círculos limpios (o activos generados localmente como los PNG de <code>centinela-del-faro/assets/sprites/</code>).</p></article>
+            <article class="card-subtle"><h3>2. Arte 2D con IA controlada</h3><p>Si pides ilustraciones o sprites a un generador de imágenes, fija siempre la misma paleta, vista (<em>top-down</em> o lateral) y fondo sólido para recortar transparencia sin bordes sucios.</p></article>
+            <article class="card-subtle"><h3>3. Bancos libres CC0</h3><p>Para prototipar rápido con calidad profesional y cero problemas legales usa <strong>Kenney.nl</strong> (sprites/UI CC0), <strong>OpenGameArt</strong> y <strong>Freesound / jsfxr</strong> (efectos WAV/OGG).</p></article>
+            <article class="card-subtle"><h3>4. Audio corto e inmediato</h3><p>Los efectos de acción (recoger cristal, golpe, victoria) van en <strong>WAV</strong> sin demora; la música de fondo más larga va en <strong>OGG</strong> para ahorrar espacio.</p></article>
+          </div>
+
+          <h3>Pipeline limpio de producción audiovisual</h3>
+          <figure class="figure-slot">
+            <svg role="img" aria-label="Flujo de activos desde especificación de paleta y escala hacia generación con IA o bancos CC0, limpieza de tamaño y carga en assets" viewBox="0 0 840 175">
+              <rect x="10" y="25" width="185" height="115" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+              <text x="24" y="58" fill="var(--accent-strong)" font-size="13" font-weight="700">1. Fija reglas antes</text>
+              <text x="24" y="84" fill="var(--text-main)" font-size="12">Estilo único, 5 colores</text>
+              <text x="24" y="104" fill="var(--text-main)" font-size="12">y escala 32 / 48 px</text>
+              <line x1="195" y1="82" x2="225" y2="82" stroke="var(--accent)" stroke-width="2.5"></line>
+
+              <rect x="225" y="25" width="195" height="115" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+              <text x="239" y="58" fill="var(--accent-strong)" font-size="13" font-weight="700">2. Genera o descarga</text>
+              <text x="239" y="84" fill="var(--text-main)" font-size="12">IA con mismo estilo o</text>
+              <text x="239" y="104" fill="var(--text-main)" font-size="12">paquete CC0 verificado</text>
+              <line x1="420" y1="82" x2="450" y2="82" stroke="var(--accent)" stroke-width="2.5"></line>
+
+              <rect x="450" y="25" width="185" height="115" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+              <text x="464" y="58" fill="var(--accent-strong)" font-size="13" font-weight="700">3. Normaliza</text>
+              <text x="464" y="84" fill="var(--text-main)" font-size="12">PNG transparente,</text>
+              <text x="464" y="104" fill="var(--text-main)" font-size="12">WAV corto y snake_case</text>
+              <line x1="635" y1="82" x2="665" y2="82" stroke="var(--ok)" stroke-width="2.5"></line>
+
+              <rect x="665" y="25" width="165" height="115" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"></rect>
+              <text x="679" y="58" fill="var(--ok)" font-size="13" font-weight="700">4. Importa a Godot</text>
+              <text x="679" y="84" fill="var(--text-main)" font-size="12">assets/sprites/ y</text>
+              <text x="679" y="104" fill="var(--text-main)" font-size="12">assets/audio/ listos</text>
+            </svg>
+            <figcaption>Diagrama 4.1. En Centinela del Faro nuestro script Node genera los 8 PNG (incluida la hoja animada de 4 fotogramas) y 3 WAV de forma determinista con la misma paleta.</figcaption>
+          </figure>
+
+          <div class="callout callout-warn">
+            <h3>Cuándo NO mezclar estilos ni bajar imágenes de un buscador</h3>
+            <p><strong>No descargues imágenes al azar de Google Imágenes</strong> ni mezcles un personaje pixel art 16x16 con un enemigo ilustrado en alta definición 2048x2048 y música de cine. Además de verse incoherente (<em>efecto Frankenstein</em>), publicar un juego con activos sin licencia te expone a retiros por derechos de autor.</p>
+          </div>
+
+          <details class="accordion-card">
+            <summary>Spritesheets animados (<code>AnimatedSprite2D</code>), mapas por baldosas (<code>TileMapLayer</code>) y partículas (<code>CPUParticles2D</code>)</summary>
+            <ul class="steps-list">
+              <li><strong>Hoja de animación (Spritesheet):</strong> es una sola imagen horizontal dividida en cuadros iguales (ej. <code>centinela-del-faro/assets/sprites/guardiana_sheet.png</code> de 128×32 con 4 cuadros de 32×32). En <code>jugador.tscn</code>, el nodo <code>AnimatedSprite2D</code> reproduce <em>reposo</em> o <em>caminar</em> según tu movimiento.</li>
+              <li><strong>Mapa por baldosas (<code>TileMapLayer</code>):</strong> en vez de estirar una sola foto gigante de fondo, pintas suelo y muros con bloques reutilizables de 48×48 (<code>TileSet</code>). La Zona 3 (<code>zona_faro_tactico.tscn</code>) ya usa <code>CapaSueloTileMap</code> y <code>CapaMurosTileMap</code> con colisión automática por baldosa.</li>
+              <li><strong>Partículas (<code>CPUParticles2D</code>):</strong> emiten chispas livianas sin crear decenas de archivos de imagen. En <code>cristal_energia.tscn</code>, el nodo hijo <code>Destello</code> dispara 14 partículas celestes cuando recoges cada cristal.</li>
+            </ul>
+          </details>
+
+          <section class="quiz-card" data-quiz-block aria-labelledby="m4-quiz-titulo">
+            <div class="lab-header">
+              <h3 id="m4-quiz-titulo">Chequeo rápido de comprensión (3 preguntas)</h3>
+              <button type="button" class="btn" data-quiz-reset>Reiniciar chequeo</button>
+            </div>
+            <div class="quiz-question" data-quiz-question data-correct="0">
+              <p><strong>1.</strong> ¿Por qué los efectos cortos (recoger cristal, golpe) se guardan en <strong>WAV</strong> o <strong>OGG</strong> en vez de MP3?</p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="Exacto: WAV suena al instante sin micro-silencios al inicio ni demoras de decodificación.">Suenan al instante sin silencio inicial ni demoras</button>
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: WAV suele pesar más que MP3, pero es ideal para efectos cortos de milisegundos.">Porque WAV pesa mucho menos que MP3</button>
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: los formatos de audio no dependen de si tienen licencia o no.">Porque MP3 no funciona en Windows</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="quiz-question" data-quiz-question data-correct="2">
+              <p><strong>2.</strong> ¿Para qué sirve una hoja de sprites (<em>spritesheet</em>) como <code>guardiana_sheet.png</code>?</p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: las fuentes de texto no van dentro del spritesheet del personaje.">Para guardar las tipografías del HUD</button>
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: para música se usa AudioStreamPlayer con archivos OGG.">Para comprimir efectos de sonido</button>
+                <button type="button" class="btn" data-quiz-option data-why="Exacto: agrupa en una sola imagen los cuadros de reposo y caminata para AnimatedSprite2D.">Para animar cuadro a cuadro en AnimatedSprite2D</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="quiz-question" data-quiz-question data-correct="1">
+              <p><strong>3.</strong> ¿Qué ventaja tiene armar un mapa con <code>TileMapLayer</code> en lugar de poner 40 muros sueltos?</p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: TileMapLayer es 2D, no convierte modelos 3D.">Convierte automáticamente 2D en 3D</button>
+                <button type="button" class="btn" data-quiz-option data-why="Exacto: reutilizas baldosas de 48×48 con su colisión física integrada en una sola capa ordenada.">Pintas niveles por cuadrícula con colisión incluida</button>
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: las licencias de los sprites siguen siendo importantes igual.">Elimina la necesidad de respetar licencias</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="lab-result" data-quiz-summary data-state="reset" role="status"><p></p></div>
+          </section>
+        </div>
+
+        <div id="m4-fase-2" class="phase-panel" role="tabpanel" hidden>
+          <h2>Comparativa: Activos mezclados sin criterio vs. Dirección coherente</h2>
+          <div class="grid-two">
+            <article class="card-subtle">
+              <span class="badge badge-err">Enfoque deficiente (antipatrón)</span>
+              <h3>Cada sprite con tamaño, perspectiva y licencia distinta</h3>
+              <p>Causa del fallo: personaje visto desde arriba en 2000 px, muro en pixel art de 16 px con borde blanco sin recortar y sonido saturado con derechos comerciales restringidos.</p>
+            </article>
+            <article class="card-subtle">
+              <span class="badge badge-ok">Enfoque profesional recomendado</span>
+              <h3>Cuadrícula común (32/48 px), paleta compartida y origen CC0/propio</h3>
+              <p>Resultado observable: en <code>centinela-del-faro/assets/</code> cada sprite tiene fondo transparente RGBA exacto, escala nítida (<code>default_texture_filter=0</code>) y audio WAV normalizado.</p>
+            </article>
+          </div>
+          <figure class="figure-slot">
+            <img src="img/m4-arte-audio-coherencia.svg" alt="Cuadrícula uniforme de sprites con paleta fija de cinco colores, ondas de audio WAV y barra superior HUD." />
+            <figcaption>Figura 4.1. Unidad visual y sonora: misma cuadrícula, misma paleta y mismo lenguaje de interfaz.</figcaption>
+          </figure>
+        </div>
+
+        <div id="m4-fase-3" class="phase-panel" role="tabpanel" hidden>
+          <h2>Taller guiado con IA y Auditor de Coherencia Audiovisual</h2>
+          <div class="ia-lanes">
+            <article class="ia-lane-card is-primary-lane">
+              <span class="badge badge-ok">Carril principal · Agente IA en IDE</span>
+              <p>Pide al agente crear un pequeño generador local (como <code>tools/godot-asset-lib.cjs</code>) o revisar qué resoluciones faltan en <code>assets/sprites/</code>.</p>
+            </article>
+            <article class="ia-lane-card">
+              <span class="badge">Carril alternativo · Chat web + Generador visual</span>
+              <p>Usa este prompt CRTT+L para que la IA redacte primero tu hoja de estilo uniforme antes de generar o descargar cualquier recurso.</p>
+            </article>
+          </div>
+
+          <article class="prompt-box">
+            <div class="prompt-box-header">
+              <strong>Prompt CRTT+L #1 · Definir hoja de estilo visual y audio para la IA</strong>
+              <button type="button" class="btn" data-copy-target="#prompt-m4-1">Copiar prompt</button>
+            </div>
+            <pre><code id="prompt-m4-1">Contexto: Necesito crear o reunir los gráficos 2D y efectos de sonido de Centinela del Faro (aventura Top-Down en Godot 4.3, resolución 960x540).
+Rol: Actúa como director de arte y diseño sonoro para videojuegos independientes.
+Tarea: Entrega una guía de estilo con paleta exacta de 5 códigos hexadecimales, tamaños fijos en píxeles (personaje, enemigos, baldosas) y descripción de 3 prompts consistentes para generar los sprites más 3 efectos de sonido WAV.
+Tono: Práctico y en español de Colombia (es-CO).
+Límites: Prohíbe mezclar estilos 3D realistas con pixel art y exige que todos los nombres de archivo vayan en snake_case minúsculas.</code></pre>
+          </article>
+
+          <article class="prompt-box">
+            <div class="prompt-box-header">
+              <strong>Prompt CRTT+L #2 · Diseñar un HUD legible sin tapar la acción</strong>
+              <button type="button" class="btn" data-copy-target="#prompt-m4-2">Copiar prompt</button>
+            </div>
+            <pre><code id="prompt-m4-2">Contexto: En Centinela del Faro el jugador necesita ver vidas restantes, cristales reunidos, zona actual y objetivo sin distraerse mientras esquiva drones.
+Rol: Actúa como diseñador de interfaz (UI/UX) para videojuegos 2D.
+Tarea: Propón la distribución exacta de una barra superior fija (CanvasLayer) y un menú de pausa centrado con contraste accesible y jerarquía clara.
+Tono: Claro y en español de Colombia (es-CO).
+Límites: Ocupa menos del 10 % superior de la pantalla y no ocultes botones detrás de menús complejos.</code></pre>
+          </article>
+
+          <section class="lab-card" data-classification="comprobación estática" aria-labelledby="lab4-titulo">
+            <div class="lab-header">
+              <h3 id="lab4-titulo">Simulador 4 · Auditor de consistencia de arte, audio y licencias</h3>
+              <span class="badge">Clasificación: comprobación estática</span>
+            </div>
+            <p>Evalúa tu plan de activos antes de importarlos para detectar mezclas incompatibles o problemas legales.</p>
+            <div id="lab4-sprite-preview" class="visual-preview-box"></div>
+            <div class="grid-two">
+              <div class="lab-field">
+                <label for="lab4-style">Estilo visual elegido</label>
+                <select id="lab4-style">
+                  <option value="plano-costero-uniforme" selected>Estilo plano / pixel art uniforme</option>
+                  <option value="mezcla-ia-realista-pixel">Mezcla pixel art + 3D realista sin criterio</option>
+                </select>
+              </div>
+              <div class="lab-field">
+                <label for="lab4-grid">Cuadrícula de tamaños</label>
+                <select id="lab4-grid">
+                  <option value="32x32-y-48x48" selected>Múltiplos fijos (32x32 entidades, 48x48 baldosas)</option>
+                  <option value="mixta-sin-escala">Tamaños aleatorios sin escala común</option>
+                </select>
+              </div>
+              <div class="lab-field">
+                <label for="lab4-audio">Formato de efectos cortos</label>
+                <select id="lab4-audio">
+                  <option value="wav" selected>WAV / OGG normalizado</option>
+                  <option value="mp3">MP3 con silencio al inicio</option>
+                </select>
+              </div>
+              <div class="lab-field">
+                <label for="lab4-license">Fuente y licencia</label>
+                <select id="lab4-license">
+                  <option value="propio-y-cc0" selected>Propios (generados) o bancos libres CC0</option>
+                  <option value="buscador-sin-licencia">Descargados de buscador sin revisar derechos</option>
+                </select>
+              </div>
+            </div>
+            <div class="lab-field">
+              <label for="lab4-palette">Paleta de colores fijada (hexadecimales)</label>
+              <input id="lab4-palette" type="text" value="#407156, #F6F8F5, #F59E0B, #38BDF8, #1B2A22" />
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="lab4-run">Auditar activos (válido)</button>
+              <button type="button" class="btn" id="lab4-bad">Simular Frankenstein / riesgo legal (inválido)</button>
+              <button type="button" class="btn" id="lab4-empty">Probar paleta vacía</button>
+              <button type="button" class="btn" id="lab4-reset" data-lab-reset>Reiniciar</button>
+              <button type="button" class="btn" id="lab4-audio-demo">Escuchar tono cristal (Web Audio)</button>
+            </div>
+            <div class="lab-result" data-lab-output data-state="reset" role="status">
+              <strong data-lab-title>Auditor audiovisual listo</strong>
+              <p data-lab-message>Comprueba coherencia estética y legalidad antes de importar.</p>
+              <pre data-lab-extra hidden></pre>
+            </div>
+          </section>
+
+          <section class="exercise-ladder" aria-labelledby="m4-ejercicios-titulo">
+            <h3 id="m4-ejercicios-titulo">Escalera de práctica en 3 niveles (A → B → C)</h3>
+            <div class="grid-cards">
+              <article class="exercise-step">
+                <span class="badge">Ejercicio A · Desarmar el ejemplo</span>
+                <h4>Audita activos reales en <code>centinela-del-faro/assets/</code></h4>
+                <p>Revisa <code>assets/sprites/</code> (<code>guardiana_sheet.png</code>, <code>cristal.png</code>, <code>dron.png</code>, <code>muro_piedra.png</code>), <code>assets/audio/</code> (<code>cristal.wav</code>, <code>dano.wav</code>, <code>victoria.wav</code>) y <code>scenes/ui/hud.tscn</code> para confirmar paleta compartida, fondo transparente y nombres <code>snake_case</code>.</p>
+                <details class="solution-details">
+                  <summary>Ver solución explicada (Ejercicio A)</summary>
+                  <p>Todos los sprites de entidades miden 32×32 (y <code>guardiana_sheet.png</code> 128×32 para 4 cuadros de 32×32), las baldosas miden 48×48, tienen canal alfa transparente, comparten la paleta Verde Salvia y van en minúsculas <code>snake_case</code>. Los 3 audios están en <code>.wav</code> corto.</p>
+                </details>
+              </article>
+              <article class="exercise-step">
+                <span class="badge">Ejercicio B · Modificar con pistas</span>
+                <h4>Completa este prompt CRTT+L incompleto</h4>
+                <p>Pista: especifica en <strong>Tarea</strong> un nuevo sprite de cristal dorado de <code>32x32</code> y en <strong>Límites</strong> prohíbe mezclar estilos 3D o usar mayúsculas en el nombre de archivo:</p>
+                <pre><code>Contexto: Trabajo en los activos 2D de Centinela del Faro usando paleta Verde Salvia (#407156, #F6F8F5, #F59E0B).
+Rol: Actúa como director de arte 2D para juegos independientes.
+Tarea: [Completa aquí: define un prompt visual y especificaciones para cristal_dorado.png en 32x32 vista superior con fondo transparente].
+Tono: Práctico y en español de Colombia (es-CO).
+Límites: [Completa aquí: prohíbe renderizado 3D fotorrealista, bordes blancos sin recortar o nombres fuera de snake_case].</code></pre>
+                <details class="solution-details">
+                  <summary>Ver ejemplo resuelto de prompt CRTT+L (Ejercicio B)</summary>
+                  <p><strong>Tarea:</strong> Redacta un prompt para generar <code>cristal_dorado.png</code> (32×32 px, vista superior plana, color ámbar <code>#F59E0B</code> y borde oscuro <code>#1B2A22</code> sobre fondo transparente RGBA).<br /><strong>Límites:</strong> Prohibido estilo 3D fotorrealista, fondos blancos sin transparencia o nombres con mayúsculas.</p>
+                </details>
+              </article>
+              <article class="exercise-step">
+                <span class="badge badge-ok">Ejercicio C · Tu segundo juego paralelo</span>
+                <h4>Define la dirección audiovisual de tu proyecto propio</h4>
+                <p>Elige 5 colores hexadecimales para tu segundo juego paralelo desde cero, fija la cuadrícula única de sprites (32x32 o 48x48) y anota qué 3 efectos cortos WAV y fuentes CC0 usarás sin mezclar estilos.</p>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <div id="m4-fase-4" class="phase-panel" role="tabpanel" hidden>
+          <h2>Verificación V.E.R.A. y Estación H04</h2>
+          <ul class="checklist-stack">
+            <li class="checklist-item"><input type="checkbox" id="chk-m4-v" data-vera-check="m4-v" /><label for="chk-m4-v"><strong>V · Verificar:</strong> Confirmaste la licencia libre (CC0 / propia) de cada imagen y sonido.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m4-e" data-vera-check="m4-e" /><label for="chk-m4-e"><strong>E · Examinar:</strong> Probaste los cuatro estados del Simulador 4 (coherente, inconsistente, vacío y reinicio).</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m4-r" data-vera-check="m4-r" /><label for="chk-m4-r"><strong>R · Revisar:</strong> Revisaste que todos los archivos tengan nombres en minúsculas <code>snake_case</code> y fondo transparente.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m4-a" data-vera-check="m4-a" /><label for="chk-m4-a"><strong>A · Atribuir:</strong> Documentaste tu paleta y origen de activos en la estación H04.</label></li>
+          </ul>
+
+          <div class="evidence-station" data-evidence-station="H04">
+            <strong>Estación de evidencia H04 · Dirección audiovisual y licencias</strong>
+            <div class="lab-field">
+              <label for="note-h04">Registra la paleta, dimensiones estándar y fuentes de arte/audio que usarás en tu juego:</label>
+              <textarea id="note-h04" rows="3" data-evidence-note placeholder="Ejemplo: Sprites 32x32 y muros 48x48 generados localmente en PNG + sonidos WAV cortos y bancos Kenney CC0."></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" data-evidence-save>Guardar en Portafolio</button>
+              <span data-evidence-status></span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn" data-toggle-complete>Marcar módulo como completado</button>
+            <a class="btn btn-primary" href="modulo-5-entorno-ia-git.html">Continuar al Módulo 5 · Entorno Godot 4, Git e IA →</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="portal-footer">
+        <a class="btn" href="modulo-3-gdd-vertical-slice.html">← Módulo 3</a>
+        <a class="btn btn-primary" href="modulo-5-entorno-ia-git.html">Módulo 5 · Godot 4, Git e IA →</a>
+      </footer>
+    </main>
+  </div>
+
+  <script defer src="devbrain-prose.js" data-devbrain-prose-runtime></script>
+  <script defer src="js/data/guide-catalog.js"></script>
+  <script defer src="js/core/store.js"></script>
+  <script defer src="js/core/simulators-foundation.js"></script>
+  <script defer src="js/core/simulators-production.js"></script>
+  <script defer src="js/core/simulators-scale.js"></script>
+  <script defer src="js/core/quiz-engine.js"></script>
+  <script defer src="js/ui/portal-ui.js"></script>
+  <script defer src="js/ui/labs-ui.js"></script>
+  <script defer src="js/core/simulators-visual.js"></script>
+  <script defer src="js/ui/visual-labs-ui.js"></script>
+  <script defer src="js/ui/quiz-ui.js"></script>
+</body>
+</html>

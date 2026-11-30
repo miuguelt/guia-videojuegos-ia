@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/cristal_energia.gd" id="1_cris"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cristal.png" id="2_tex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cris"]
+radius = 14.0
+
+[node name="CristalEnergia" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_cris")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_cris")
+
+[node name="Destello" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 14
+one_shot = true
+explosiveness = 0.95
+lifetime = 0.28
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 45.0
+initial_velocity_max = 115.0
+scale_amount_min = 2.5
+scale_amount_max = 4.5
+color = Color(0.22, 0.74, 0.97, 1)

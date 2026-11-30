@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 8 · El Salto de 2D a 3D Paso a Paso</title>
+  <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body data-module-id="8">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+  <div class="portal-shell">
+    <header class="portal-topbar">
+      <div class="topbar-brand">
+        <button type="button" class="btn menu-toggle-btn" data-menu-toggle aria-expanded="false" aria-controls="navegacion-lateral">Menú</button>
+        <a class="topbar-title" href="index.html">Videojuegos desde Cero con IA</a>
+      </div>
+      <div class="topbar-actions">
+        <span class="badge">Avance: <strong data-progress-percent>0 %</strong></span>
+        <button type="button" class="btn" data-theme-toggle aria-pressed="false">Tema: Salvia Clara</button>
+      </div>
+    </header>
+
+    <aside id="navegacion-lateral" class="portal-sidebar" data-sidebar aria-label="Navegación de módulos">
+      <div class="card-subtle">
+        <strong>Tu progreso</strong>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" data-progress-bar style="inline-size: 0%"></div></div>
+        <p>Módulos: <strong data-progress-completed>0 / 11</strong> · Labs: <strong data-progress-labs>0 / 11</strong></p>
+      </div>
+      <nav aria-label="Mapa del curso">
+        <ul class="sidebar-nav">
+          <li><a class="sidebar-link" href="index.html"><span>Inicio · Ruta Completa</span></a></li>
+          <li><a class="sidebar-link" href="primeros-pasos-godot.html"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
+          <li><a class="sidebar-link" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-3-gdd-vertical-slice.html" data-nav-module="3"><span>3. GDD y Corte Vertical</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-4-arte-ui-audio.html" data-nav-module="4"><span>4. Arte, UI y Audio</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-5-entorno-ia-git.html" data-nav-module="5"><span>5. Godot 4, Git e IA</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-6-construccion-centinela.html" data-nav-module="6"><span>6. Construir Centinela</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-7-gamefeel-depuracion.html" data-nav-module="7"><span>7. Game Feel y Debug</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link is-active" href="modulo-8-salto-2d-a-3d.html" data-nav-module="8" aria-current="page"><span>8. Salto de 2D a 3D</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-9-publicacion-multimotor.html" data-nav-module="9"><span>9. Publicar y Transferir</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-10-multijugador-red.html" data-nav-module="10"><span>10. Multijugador en Red</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-11-ia-enemigos-navegacion.html" data-nav-module="11"><span>11. IA de Enemigos</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="glosario.html"><span>Glosario y Errores</span></a></li>
+        </ul>
+      </nav>
+      <button type="button" class="btn" data-reset-progress>Reiniciar progreso</button>
+    </aside>
+
+    <main id="contenido-principal" class="portal-main">
+      <section class="hero-banner">
+        <span class="badge">Módulo 8 de 11 · De plano 2D al espacio tridimensional</span>
+        <h1>Cómo dar el salto de 2D a 3D sin perder todo lo que ya aprendiste</h1>
+        <p>Pasar a 3D no significa desechar tu arquitectura de escenas, señales ni tu guardado JSON. Tu lógica de <code>EstadoJuego</code>, HUD y máquina de estados sigue siendo prácticamente idéntica. Lo que cambia es añadir un tercer eje (<code>Z</code> para profundidad), sustituir sprites planos por mallas 3D en formato estándar <code>.glb</code>, cuidar la iluminación y controlar el presupuesto de polígonos para que el juego corra fluido en cualquier equipo.</p>
+        <div class="summary-strip">
+          <strong>En 30 segundos · Qué dominarás aquí</strong>
+          <p>Aprenderás la tabla exacta de equivalencias 2D→3D en Godot 4, cómo generar o exportar modelos 3D con Blender + IA en formato abierto glTF 2.0 (<code>.glb</code>), cómo evitar que la cámara atraviese muros con <code>SpringArm3D</code> y validarás tu presupuesto 3D en el Simulador 8.</p>
+        </div>
+      </section>
+
+      <section class="card" data-phase-container>
+        <div class="phase-tabs" role="tablist" aria-label="Fases del Módulo 8" data-phase-tabs>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="true" aria-controls="m8-fase-1">1. Equivalencias y Blender/IA</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m8-fase-2">2. Deficiente vs. Profesional</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m8-fase-3">3. Taller IA + Traductor 3D</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m8-fase-4">4. Verificación V.E.R.A.</button>
+        </div>
+
+        <div id="m8-fase-1" class="phase-panel" role="tabpanel">
+          <div class="concept-plain-box">
+            <strong>En palabras simples (qué cambia en 3D y qué es un <code>.glb</code>)</strong>
+            <p>En 2D te mueves en un plano (izquierda/derecha en <code>X</code>, arriba/abajo en <code>Y</code>). En 3D añades profundidad (<code>Z</code>) y altura real (<code>Y</code>). Un archivo <code>.glb</code> es como el «PNG del mundo 3D»: empaqueta la figura tridimensional y sus colores en un solo archivo ligero que Godot 4 abre directo sin conversiones pesadas.</p>
+          </div>
+          <div class="phase-jump-bar">
+            <span><strong>Experimenta con la cámara 3D:</strong> mueve ángulo y muros en el simulador de <code>SpringArm3D</code>.</span>
+            <button type="button" class="btn btn-primary" data-jump-phase="m8-fase-3">Probar Simulador 3D y SpringArm3D →</button>
+          </div>
+          <h2>Tu arquitectura de Centinela del Faro traducida al mundo 3D</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pieza en 2D (Centinela)</th>
+                  <th>Equivalente exacto en 3D (Godot 4)</th>
+                  <th>Qué cambia en la práctica</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>CharacterBody2D</code></td><td><code>CharacterBody3D</code></td><td>El movimiento usa <code>Vector3(x, y, z)</code> y gravedad en el eje vertical <code>Y</code>.</td></tr>
+                <tr><td><code>Sprite2D</code> (PNG)</td><td><code>MeshInstance3D</code> (<code>.glb</code>)</td><td>Malla poligonal + materiales PBR exportados desde Blender o bancos 3D CC0 (Kenney / Quaternius).</td></tr>
+                <tr><td><code>CollisionShape2D</code></td><td><code>CollisionShape3D</code></td><td>Cajas, cápsulas (<code>CapsuleShape3D</code>) o cilindros envolviendo el modelo.</td></tr>
+                <tr><td><code>Area2D</code></td><td><code>Area3D</code></td><td>Detecta cristales, baliza o radio del dron exactamente con la misma señal <code>body_entered</code>.</td></tr>
+                <tr><td><code>Camera2D</code></td><td><code>SpringArm3D</code> + <code>Camera3D</code></td><td>El brazo elástico evita que la cámara quede detrás de una pared al girar.</td></tr>
+                <tr><td>Luz implícita plana</td><td><code>DirectionalLight3D</code> + <code>WorldEnvironment</code></td><td>Iluminación del sol y ambiente cielo para dar profundidad sin saturar la GPU.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Flujo limpio de activos 3D con Blender, IA y formato glTF 2.0 (.glb)</h3>
+          <figure class="figure-slot">
+            <svg role="img" aria-label="Pipeline de activos 3D desde generación con IA o bancos CC0 hacia limpieza en Blender, exportación glTF .glb e importación directa en Godot 4" viewBox="0 0 840 165">
+              <rect x="10" y="25" width="190" height="110" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+              <text x="24" y="56" fill="var(--accent-strong)" font-size="13" font-weight="700">1. Modelo inicial</text>
+              <text x="24" y="84" fill="var(--text-main)" font-size="12">Banco CC0 (Kenney)</text>
+              <text x="24" y="104" fill="var(--text-main)" font-size="12">o malla IA / Blender</text>
+              <line x1="200" y1="80" x2="230" y2="80" stroke="var(--accent)" stroke-width="2.5"></line>
+
+              <rect x="230" y="25" width="195" height="110" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+              <text x="244" y="56" fill="var(--accent-strong)" font-size="13" font-weight="700">2. Limpiar en Blender</text>
+              <text x="244" y="84" fill="var(--text-main)" font-size="12">Reducir triángulos,</text>
+              <text x="244" y="104" fill="var(--text-main)" font-size="12">origen al suelo y escala 1</text>
+              <line x1="425" y1="80" x2="455" y2="80" stroke="var(--accent)" stroke-width="2.5"></line>
+
+              <rect x="455" y="25" width="185" height="110" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+              <text x="469" y="56" fill="var(--accent-strong)" font-size="13" font-weight="700">3. Exportar .glb</text>
+              <text x="469" y="84" fill="var(--text-main)" font-size="12">Formato abierto glTF 2.0</text>
+              <text x="469" y="104" fill="var(--text-main)" font-size="12">con texturas incluidas</text>
+              <line x1="640" y1="80" x2="670" y2="80" stroke="var(--ok)" stroke-width="2.5"></line>
+
+              <rect x="670" y="25" width="160" height="110" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"></rect>
+              <text x="684" y="56" fill="var(--ok)" font-size="13" font-weight="700">4. Escena Godot 3D</text>
+              <text x="684" y="84" fill="var(--text-main)" font-size="12">Arrastrar a escena con</text>
+              <text x="684" y="104" fill="var(--text-main)" font-size="12">CollisionShape3D</text>
+            </svg>
+            <figcaption>Diagrama 8.1. La IA puede escribir scripts Python para Blender que crean muebles, faros o islas estilizadas en segundos.</figcaption>
+          </figure>
+
+          <div class="callout callout-ok">
+            <h3>Prototipo 3D real ya incluido en tu repositorio (Blender 5.3 + Godot 4)</h3>
+            <p>En este proyecto ya tienes el pipeline 3D funcionando de extremo a extremo:</p>
+            <ul class="steps-list">
+              <li><code class="tech-value">tools/generar_faro_blender.py</code> modela el faro costero <em>low-poly</em> (292 triángulos, paleta Verde Salvia) y exporta <code class="tech-value">centinela-del-faro/assets/models/faro_estilizado.glb</code> usando Blender en segundo plano.</li>
+              <li><code class="tech-value">centinela-del-faro/scripts/jugador_3d.gd</code> y <code class="tech-value">centinela-del-faro/scenes/niveles/prototipo_3d.tscn</code> conectan <code>CharacterBody3D</code>, <code>SpringArm3D</code>, <code>Camera3D</code>, iluminación y el mismo <code>HUD</code> 2D.</li>
+            </ul>
+            <pre><code>blender --background --python tools/generar_faro_blender.py
+.\abrir-en-godot.ps1 -Scene3D</code></pre>
+          </div>
+
+          <div class="callout callout-warn">
+            <h3>Cuándo NO importar mallas crudas de millones de polígonos generadas por IA</h3>
+            <p><strong>No metas directo a tu escena un modelo 3D de 800 mil triángulos salido sin optimizar de una herramienta IA</strong> ni cargues 15 luces con sombras dinámicas al mismo tiempo. En portátiles normales el juego caerá a 10 FPS. Pasa siempre por Blender (modificador <em>Decimate</em>), aplica escala (<code>Ctrl+A</code>) y exporta en <code>.glb</code>.</p>
+          </div>
+
+          <details class="accordion-card">
+            <summary>Ejes 3D (<code>+Y</code> arriba, <code>-Z</code> adelante), materiales PBR básicos y colisiones en <code>.glb</code></summary>
+            <ul class="steps-list">
+              <li><strong>Cambio de ejes 2D → 3D:</strong> en 2D caminabas en <code>(X, Y)</code>; en 3D el suelo es el plano horizontal <code>(X, Z)</code>, <strong><code>+Y</code> apunta hacia arriba</strong> (para altura y saltos) y <strong><code>-Z</code> es el frente</strong> hacia donde mira la cámara en Godot.</li>
+              <li><strong>Materiales PBR simples:</strong> con 2 propiedades basta para empezar limpio: <em>Albedo</em> (color base) y <em>Roughness</em> (0 = brillante como espejo, 1 = mate como piedra).</li>
+              <li><strong>Colisión automática desde Blender:</strong> si nombras un objeto en Blender con el sufijo <code>-col</code> (por ejemplo <code>Faro-col</code>) o usas <em>Malla → Crear cuerpo estático</em> al seleccionar el <code>.glb</code> en Godot, generas la física al instante.</li>
+            </ul>
+          </details>
+
+          <section class="quiz-card" data-quiz-block aria-labelledby="m8-quiz-titulo">
+            <div class="lab-header">
+              <h3 id="m8-quiz-titulo">Chequeo rápido de comprensión (3 preguntas)</h3>
+              <button type="button" class="btn" data-quiz-reset>Reiniciar chequeo</button>
+            </div>
+            <div class="quiz-question" data-quiz-question data-correct="2">
+              <p><strong>1.</strong> ¿Cuál es el formato abierto recomendado para llevar modelos de Blender hacia Godot 4?</p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: .blend es el archivo de trabajo interno pesado de Blender.">Archivo .blend crudo</button>
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: .psd es de imágenes 2D por capas, no modelos 3D.">Archivo .psd</button>
+                <button type="button" class="btn" data-quiz-option data-why="Exacto: glTF 2.0 binario (.glb) empaqueta malla, materiales y escala en un solo archivo estándar.">glTF 2.0 binario (.glb)</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="quiz-question" data-quiz-question data-correct="0">
+              <p><strong>2.</strong> ¿Para qué sirve el nodo <code>SpringArm3D</code> encima de <code>Camera3D</code>?</p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="Exacto: el brazo elástico se acorta automáticamente si hay una pared detrás del personaje.">Evita que la cámara atraviese paredes y tape al jugador</button>
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: la iluminación la aportan DirectionalLight3D y WorldEnvironment.">Ilumina todo el mapa como un sol</button>
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: reducir triángulos se hace en Blender con Decimate.">Reduce polígonos de los modelos 3D</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="quiz-question" data-quiz-question data-correct="1">
+              <p><strong>3.</strong> En 3D dentro de Godot 4, ¿qué eje controla la altura vertical y la gravedad?</p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: X es izquierda/derecha en el plano horizontal.">El eje X</button>
+                <button type="button" class="btn" data-quiz-option data-why="Exacto: en 3D +Y es arriba/altura, mientras X y Z forman el suelo.">El eje Y (+Y hacia arriba)</button>
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: Z es profundidad adelante/atrás en el plano del suelo.">El eje Z</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="lab-result" data-quiz-summary data-state="reset" role="status"><p></p></div>
+          </section>
+        </div>
+
+        <div id="m8-fase-2" class="phase-panel" role="tabpanel" hidden>
+          <h2>Comparativa: Modelo pesado sin optimizar vs. Escena 3D estilizada en .glb</h2>
+          <div class="grid-two">
+            <article class="card-subtle">
+              <span class="badge badge-err">Enfoque deficiente (antipatrón)</span>
+              <h3>Archivo <code>.blend</code> pesado o malla IA de 900k triángulos</h3>
+              <p>Causa del fallo: tiempos largos de importación, cámaras atascadas dentro de paredes y caída de FPS al activar demasiadas luces.</p>
+            </article>
+            <article class="card-subtle">
+              <span class="badge badge-ok">Enfoque profesional recomendado</span>
+              <h3>Estilo Low-Poly limpio en <code>.glb</code> + <code>SpringArm3D</code></h3>
+              <p>Resultado observable: escena bajo 150k triángulos totales, luces medidas (1 sol + 1 o 2 puntuales) y cámara suave que nunca atraviesa muros.</p>
+              <pre><code># Movimiento 3D sobre el plano X/Z manteniendo la gravedad en Y:
+var dir_2d := Input.get_vector("mover_izquierda", "mover_derecha", "mover_arriba", "mover_abajo")
+var dir_3d := Vector3(dir_2d.x, 0.0, dir_2d.y).normalized()
+velocity.x = dir_3d.x * velocidad
+velocity.z = dir_3d.z * velocidad
+move_and_slide()</code></pre>
+            </article>
+          </div>
+          <figure class="figure-slot">
+            <img src="img/m8-salto-2d-a-3d.svg" alt="Transformación de un faro plano 2D a la izquierda en un faro poligonal 3D con ejes X, Y y Z e iluminación a la derecha." />
+            <figcaption>Figura 8.1. Misma lógica de juego y estado global; solo cambian los nodos de representación y cámara al eje tridimensional.</figcaption>
+          </figure>
+        </div>
+
+        <div id="m8-fase-3" class="phase-panel" role="tabpanel" hidden>
+          <h2>Taller guiado con IA y Simulador 2D → 3D</h2>
+          <div class="ia-lanes">
+            <article class="ia-lane-card is-primary-lane">
+              <span class="badge badge-ok">Carril principal · Agente IA en IDE</span>
+              <p>Pide al agente crear una escena de prueba <code>scenes/niveles/prototipo_3d.tscn</code> reutilizando tu mismo Autoload <code>EstadoJuego</code> y tu <code>HUD</code>.</p>
+            </article>
+            <article class="ia-lane-card">
+              <span class="badge">Carril alternativo · Chat web + Blender</span>
+              <p>Usa el Prompt #2 para pedirle a ChatGPT/Claude un script Python ejecutable dentro de Blender (pestaña <em>Scripting</em>) que modele un faro o cristal low-poly y lo exporte a <code>.glb</code>.</p>
+            </article>
+          </div>
+
+          <article class="prompt-box">
+            <div class="prompt-box-header">
+              <strong>Prompt CRTT+L #1 · Traducir jugador 2D a CharacterBody3D en Godot 4</strong>
+              <button type="button" class="btn" data-copy-target="#prompt-m8-1">Copiar prompt</button>
+            </div>
+            <pre><code id="prompt-m8-1">Contexto: Ya construí Centinela del Faro en 2D usando Godot 4.3 y quiero crear un prototipo 3D tercera persona conservando las mismas acciones de entrada y EstadoJuego.
+Rol: Actúa como programador senior de videojuegos 3D en Godot 4.
+Tarea: Escribe res://scripts/jugador_3d.gd extendiendo CharacterBody3D con gravedad, movimiento en plano X/Z y orientación suave hacia la dirección caminada, además de la jerarquía recomendada con SpringArm3D y Camera3D.
+Tono: Didáctico y en español de Colombia (es-CO).
+Límites: Usa exclusivamente sintaxis Godot 4.3 y no modifiques el Autoload EstadoJuego existente.</code></pre>
+          </article>
+
+          <article class="prompt-box">
+            <div class="prompt-box-header">
+              <strong>Prompt CRTT+L #2 · Generar un modelo low-poly en Blender por script</strong>
+              <button type="button" class="btn" data-copy-target="#prompt-m8-2">Copiar prompt</button>
+            </div>
+            <pre><code id="prompt-m8-2">Contexto: No sé modelar manualmente en 3D y tengo instalado Blender 4.x para exportar activos hacia Godot 4.
+Rol: Actúa como artista técnico 3D especialista en automatización con bpy (Python de Blender).
+Tarea: Entrega un script corto de Blender que genere una torre de faro estilizada low-poly con origen en la base (Z=0), máximo 1.500 triángulos y material básico en tonos verde salvia y amarillo.
+Tono: Claro, paso a paso y en español de Colombia (es-CO).
+Límites: Indica cómo exportarlo en formato .glb (glTF 2.0) y no uses complementos externos de pago.</code></pre>
+          </article>
+
+          <section class="lab-card" data-classification="comprobación estática" aria-labelledby="lab8-titulo">
+            <div class="lab-header">
+              <h3 id="lab8-titulo">Simulador 8 · Validador de transición 2D → 3D y presupuesto gráfico</h3>
+              <span class="badge">Clasificación: comprobación estática</span>
+            </div>
+            <p>Comprueba tu equivalencia de nodos y verifica que tus modelos 3D no saturen computadores estándar.</p>
+            <div class="grid-two">
+              <div class="lab-field">
+                <label for="lab8-format">Formato de exportación desde Blender</label>
+                <select id="lab8-format">
+                  <option value="glb" selected>glTF 2.0 binario (.glb) recomendado</option>
+                  <option value="blend">Archivo .blend crudo sin exportar</option>
+                  <option value="fbx">FBX propietario</option>
+                </select>
+              </div>
+              <div class="lab-field">
+                <label for="lab8-poly">Miles de triángulos por escena (k)</label>
+                <input id="lab8-poly" type="number" value="42" />
+              </div>
+              <div class="lab-field">
+                <label for="lab8-lights">Luces dinámicas con sombra activada</label>
+                <input id="lab8-lights" type="number" value="2" />
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="lab8-run">Validar escena 3D (válido)</button>
+              <button type="button" class="btn" id="lab8-bad">Simular exceso de polígonos (inválido)</button>
+              <button type="button" class="btn" id="lab8-empty">Probar entrada vacía</button>
+              <button type="button" class="btn" id="lab8-reset" data-lab-reset>Reiniciar</button>
+            </div>
+            <div class="lab-result" data-lab-output data-state="reset" role="status">
+              <strong data-lab-title>Traductor 2D → 3D listo</strong>
+              <p data-lab-message>Evalúa formato y presupuesto antes de importar tus modelos 3D.</p>
+              <pre data-lab-extra hidden></pre>
+            </div>
+          </section>
+
+          <section class="lab-card" data-classification="simulación" aria-labelledby="lab8-springarm-titulo">
+            <div class="lab-header">
+              <h3 id="lab8-springarm-titulo">Visor interactivo · <code>SpringArm3D</code> y ejes X / Y / Z frente a un muro</h3>
+              <span class="badge">Clasificación: simulación visual</span>
+            </div>
+            <p>Mueve el ángulo de cámara, la distancia del muro detrás de la guardiana y el largo máximo del brazo para comparar cómo <code>SpringArm3D</code> recorta la cámara antes de atravesar la pared.</p>
+            <div class="grid-cards">
+              <div class="lab-field">
+                <label for="lab8-arm-angle">Ángulo de elevación (grados)</label>
+                <input id="lab8-arm-angle" type="range" min="10" max="60" value="28" />
+              </div>
+              <div class="lab-field">
+                <label for="lab8-arm-wall">Distancia al muro (m)</label>
+                <input id="lab8-arm-wall" type="range" min="1.5" max="8" step="0.5" value="4.0" />
+              </div>
+              <div class="lab-field">
+                <label for="lab8-arm-len">Longitud máxima SpringArm3D (m)</label>
+                <input id="lab8-arm-len" type="range" min="2" max="8" step="0.5" value="6.0" />
+              </div>
+            </div>
+            <canvas id="lab8-springarm-canvas" class="visual-lab-canvas" width="600" height="200" aria-label="Visor comparativo de SpringArm3D y ejes X, Y, Z frente a un muro"></canvas>
+            <div class="lab-result" id="lab8-springarm-status" data-state="reset" role="status">
+              <strong>Visor 3D listo</strong>
+              <p>Ajusta los deslizadores para comprobar cuándo el brazo elástico protege la visibilidad del personaje.</p>
+            </div>
+          </section>
+
+          <section class="exercise-ladder" aria-labelledby="m8-ladder-titulo">
+            <h3 id="m8-ladder-titulo">Escalera de 3 ejercicios · Transición controlada a 3D</h3>
+            <article class="exercise-step card-subtle">
+              <span class="badge">Ejercicio A · Desarmar el ejemplo</span>
+              <p>Inspecciona <code class="tech-value">centinela-del-faro/scripts/jugador_3d.gd</code> y <code class="tech-value">scenes/niveles/prototipo_3d.tscn</code>: explica cómo convierte <code>Input.get_vector(...)</code> de 2D a <code>Vector3(entrada_2d.x, 0.0, entrada_2d.y)</code> y por qué aplica la gravedad sobre <code>velocity.y</code>.</p>
+              <details class="solution-details">
+                <summary>Ver solución explicada (Ejercicio A)</summary>
+                <p>En 3D, mover arriba/abajo en teclado corresponde a avanzar o retroceder en profundidad (<code>Z</code>), por eso el segundo componente de <code>entrada_2d</code> pasa a <code>Vector3.z</code>, dejando <code>Y</code> libre para la gravedad vertical (<code>velocity.y -= gravedad * delta</code>).</p>
+              </details>
+            </article>
+            <article class="exercise-step card-subtle">
+              <span class="badge badge-warn">Ejercicio B · Modificar con pistas (completa el prompt CRTT+L)</span>
+              <p>Completa la <strong>Tarea</strong> y los <strong>Límites</strong> para agregar rotación suave o ajuste de cámara en <code>jugador_3d.gd</code>:</p>
+              <pre><code id="prompt-m8-exb">Contexto: En prototipo_3d.tscn (Godot 4.3) jugador_3d.gd gira instantáneamente con _malla_visual.look_at(global_position + direccion, Vector3.UP).
+Rol: Actúa como programador de jugabilidad 3D en Godot 4.
+Tarea: [Completa aquí: pide añadir giro interpolado suave con lerp_angle y exponer la altura de SpringArm3D con @export].
+Tono: Didáctico y en español de Colombia (es-CO).
+Límites: [Completa aquí: exige mantener el eje Y como vertical, usar únicamente .glb para modelos y no tocar EstadoJuego].</code></pre>
+              <details class="solution-details">
+                <summary>Ver ejemplo resuelto de prompt CRTT+L (Ejercicio B)</summary>
+                <p><strong>Tarea:</strong> Interpola el giro de <code>_malla_visual.rotation.y</code> usando <code>lerp_angle()</code> con <code>delta * 10.0</code> y expón <code>@export var altura_camara: float = 2.2</code> para el brazo <code>SpringArm3D</code>.<br /><strong>Límites:</strong> Conserva <code>Y</code> como eje vertical, usa únicamente mallas <code>.glb</code> y no edites <code>estado_juego.gd</code>.</p>
+              </details>
+            </article>
+            <article class="exercise-step card-subtle">
+              <span class="badge badge-ok">Ejercicio C · Decidir la dimensión de tu segundo juego paralelo</span>
+              <p>Si tu segundo juego propio será 3D, genera su primer elemento low-poly en <code>.glb</code> bajo 150k triángulos y prueba la cámara con <code>SpringArm3D</code>; si seguirá en 2D puro para llegar más rápido a publicación en el Módulo 9, documenta la decisión técnica en la estación H08.</p>
+            </article>
+          </section>
+        </div>
+
+        <div id="m8-fase-4" class="phase-panel" role="tabpanel" hidden>
+          <h2>Verificación V.E.R.A. y Estación H08</h2>
+          <ul class="checklist-stack">
+            <li class="checklist-item"><input type="checkbox" id="chk-m8-v" data-vera-check="m8-v" /><label for="chk-m8-v"><strong>V · Verificar:</strong> Confirmaste cada equivalencia oficial de nodos 2D → 3D en la documentación de Godot 4.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m8-e" data-vera-check="m8-e" /><label for="chk-m8-e"><strong>E · Examinar:</strong> Probaste los cuatro estados del Simulador 8 verificando el mapa completo de nodos 3D.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m8-r" data-vera-check="m8-r" /><label for="chk-m8-r"><strong>R · Revisar:</strong> Cuidaste que el presupuesto no supere 150k triángulos ni abuse de luces con sombra dinámica.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m8-a" data-vera-check="m8-a" /><label for="chk-m8-a"><strong>A · Atribuir:</strong> Registraste tu plano de evolución a 3D en la estación H08.</label></li>
+          </ul>
+
+          <div class="evidence-station" data-evidence-station="H08">
+            <strong>Estación de evidencia H08 · Plano de transición 2D → 3D</strong>
+            <div class="lab-field">
+              <label for="note-h08">Resume cómo adaptarías tu juego (o Centinela del Faro) a 3D y qué origen usarías para las mallas:</label>
+              <textarea id="note-h08" rows="3" data-evidence-note placeholder="Ejemplo: CharacterBody3D + SpringArm3D + modelos low-poly exportados en .glb desde Blender (42k triángulos, 2 luces)."></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" data-evidence-save>Guardar en Portafolio</button>
+              <span data-evidence-status></span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn" data-toggle-complete>Marcar módulo como completado</button>
+            <a class="btn btn-primary" href="modulo-10-multijugador-red.html">Ruta recomendada: Módulo 10 · Multijugador en Red →</a>
+            <a class="btn" href="modulo-9-publicacion-multimotor.html">O ir directo al cierre: Módulo 9 · Publicación →</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="portal-footer">
+        <a class="btn" href="modulo-7-gamefeel-depuracion.html">← Módulo 7</a>
+        <span class="badge">Flujo recomendado: M8 → M10 → M11 → cierre M9</span>
+        <a class="btn btn-primary" href="modulo-10-multijugador-red.html">Módulo 10 · Multijugador en Red →</a>
+      </footer>
+    </main>
+  </div>
+
+  <script defer src="devbrain-prose.js" data-devbrain-prose-runtime></script>
+  <script defer src="js/data/guide-catalog.js"></script>
+  <script defer src="js/core/store.js"></script>
+  <script defer src="js/core/simulators-foundation.js"></script>
+  <script defer src="js/core/simulators-production.js"></script>
+  <script defer src="js/core/simulators-scale.js"></script>
+  <script defer src="js/core/simulators-visual.js"></script>
+  <script defer src="js/core/quiz-engine.js"></script>
+  <script defer src="js/ui/portal-ui.js"></script>
+  <script defer src="js/ui/labs-ui.js"></script>
+  <script defer src="js/ui/visual-labs-ui.js"></script>
+  <script defer src="js/ui/quiz-ui.js"></script>
+</body>
+</html>

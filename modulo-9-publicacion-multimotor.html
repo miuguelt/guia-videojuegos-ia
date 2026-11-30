@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 9 · Publicación Real y Transferencia Multimotor</title>
+  <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body data-module-id="9">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+  <div class="portal-shell">
+    <header class="portal-topbar">
+      <div class="topbar-brand">
+        <button type="button" class="btn menu-toggle-btn" data-menu-toggle aria-expanded="false" aria-controls="navegacion-lateral">Menú</button>
+        <a class="topbar-title" href="index.html">Videojuegos desde Cero con IA</a>
+      </div>
+      <div class="topbar-actions">
+        <span class="badge">Avance: <strong data-progress-percent>0 %</strong></span>
+        <button type="button" class="btn" data-theme-toggle aria-pressed="false">Tema: Salvia Clara</button>
+      </div>
+    </header>
+
+    <aside id="navegacion-lateral" class="portal-sidebar" data-sidebar aria-label="Navegación de módulos">
+      <div class="card-subtle">
+        <strong>Tu progreso</strong>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" data-progress-bar style="inline-size: 0%"></div></div>
+        <p>Módulos: <strong data-progress-completed>0 / 11</strong> · Labs: <strong data-progress-labs>0 / 11</strong></p>
+      </div>
+      <nav aria-label="Mapa del curso">
+        <ul class="sidebar-nav">
+          <li><a class="sidebar-link" href="index.html"><span>Inicio · Ruta Completa</span></a></li>
+          <li><a class="sidebar-link" href="primeros-pasos-godot.html"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
+          <li><a class="sidebar-link" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-3-gdd-vertical-slice.html" data-nav-module="3"><span>3. GDD y Corte Vertical</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-4-arte-ui-audio.html" data-nav-module="4"><span>4. Arte, UI y Audio</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-5-entorno-ia-git.html" data-nav-module="5"><span>5. Godot 4, Git e IA</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-6-construccion-centinela.html" data-nav-module="6"><span>6. Construir Centinela</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-7-gamefeel-depuracion.html" data-nav-module="7"><span>7. Game Feel y Debug</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-8-salto-2d-a-3d.html" data-nav-module="8"><span>8. Salto de 2D a 3D</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link is-active" href="modulo-9-publicacion-multimotor.html" data-nav-module="9" aria-current="page"><span>9. Publicar y Transferir</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-10-multijugador-red.html" data-nav-module="10"><span>10. Multijugador en Red</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-11-ia-enemigos-navegacion.html" data-nav-module="11"><span>11. IA de Enemigos</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="glosario.html"><span>Glosario y Errores</span></a></li>
+        </ul>
+      </nav>
+      <button type="button" class="btn" data-reset-progress>Reiniciar progreso</button>
+    </aside>
+
+    <main id="contenido-principal" class="portal-main">
+      <section class="hero-banner">
+        <span class="badge">Módulo 9 de 11 · Cierre, empaquetado y transferencia universal</span>
+        <h1>Publica tu juego y traslada esta arquitectura a cualquier género o motor</h1>
+        <p>Un proyecto en tu carpeta local cobra vida cuando otra persona lo juega desde su navegador o su computador. En este cierre aprendes a exportar <strong>Centinela del Faro</strong> para Windows o Web (publicable gratis en <strong>itch.io</strong>) y obtienes el plano exacto para transformar este molde base hacia otros géneros (plataformas, RPG, roguelite) o recrearlo en <strong>Unity, Unreal Engine 5 o Phaser 3</strong> dirigiendo a la IA.</p>
+        <div class="summary-strip">
+          <strong>En 30 segundos · Qué lograrás al cerrar la ruta</strong>
+          <p>Dominarás los pasos de exportación segura, tendrás la matriz de traducción hacia otros motores y géneros, y descargarás tu <strong>Portafolio de Evidencias</strong> completo en Markdown.</p>
+        </div>
+      </section>
+
+      <section class="card" data-phase-container>
+        <div class="phase-tabs" role="tablist" aria-label="Fases del Módulo 9" data-phase-tabs>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="true" aria-controls="m9-fase-1">1. Publicación y transferencia</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m9-fase-2">2. Deficiente vs. Profesional</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m9-fase-3">3. Taller IA + Generador</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m9-fase-4">4. V.E.R.A. + Portafolio</button>
+        </div>
+
+        <div id="m9-fase-1" class="phase-panel" role="tabpanel">
+          <div class="concept-plain-box">
+            <strong>En palabras simples (qué significa «exportar» tu juego)</strong>
+            <p>Tu carpeta de trabajo solo corre cuando tienes Godot instalado. <strong>Exportar</strong> significa empaquetar el juego en un archivo ejecutable (<code>.exe</code> en Windows) o en una página web jugable (<code>index.html</code> + <code>.wasm</code>) para que cualquier persona juegue con un doble clic o desde un enlace en itch.io, sin instalar Godot.</p>
+          </div>
+          <div class="phase-jump-bar">
+            <span><strong>Prepara tu lanzamiento y próximo motor:</strong> verifica requisitos y genera tu prompt de transferencia en el Simulador 9.</span>
+            <button type="button" class="btn btn-primary" data-jump-phase="m9-fase-3">Probar Generador de Publicación →</button>
+          </div>
+          <h2>Cómo exportar sin fallos y publicar gratis en itch.io</h2>
+          <ol class="steps-list">
+            <li><strong>Instala plantillas oficiales:</strong> dentro de Godot 4 entra en <em>Editor → Administrar plantillas de exportación → Descargar e instalar</em>.</li>
+            <li><strong>Elige destino:</strong> añade <strong>Web</strong> (genera <code>index.html</code> + <code>.wasm</code> + <code>.pck</code> para jugar directo en navegador) o <strong>Windows Desktop</strong> (<code>.exe</code> + <code>.pck</code>).</li>
+            <li><strong>Prueba en carpeta limpia:</strong> antes de subir el <code>.zip</code> a itch.io, ábrelo en una carpeta separada fuera de tu proyecto para comprobar que ninguna ruta falte y todo el texto se lea bien en <code>960x540</code>.</li>
+          </ol>
+
+          <h3>Tabla de traducción de Centinela del Faro a otros motores y géneros</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Concepto en nuestro molde (Godot 4)</th>
+                  <th>Unity (C#)</th>
+                  <th>Unreal Engine 5</th>
+                  <th>Phaser 3 (TypeScript)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>_physics_process(delta)</code></td><td><code>FixedUpdate()</code> + <code>Rigidbody2D</code></td><td><code>Tick(DeltaTime)</code> + <code>CharacterMovement</code></td><td><code>update(time, delta)</code></td></tr>
+                <tr><td>Escena <code>.tscn</code> reutilizable</td><td><strong>Prefab</strong> (<code>.prefab</code>)</td><td><strong>Blueprint Actor</strong></td><td>Clase <code>Phaser.GameObjects.Container</code></td></tr>
+                <tr><td>Señal (<code>signal recolectado</code>)</td><td><code>event Action</code> o <code>UnityEvent</code></td><td><em>Event Dispatcher</em></td><td><code>this.events.emit(...)</code></td></tr>
+                <tr><td>Autoload <code>EstadoJuego</code></td><td>Singleton persistente (<code>DontDestroyOnLoad</code>)</td><td><code>UGameInstance</code></td><td><code>Registry</code> o módulo store compartido</td></tr>
+                <tr><td>Guardado <code>user://save.json</code></td><td><code>Application.persistentDataPath</code> + JSON</td><td><code>USaveGame</code> / JSON</td><td><code>localStorage</code> del navegador</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Del molde base a cuatro géneros distintos</h3>
+          <div class="grid-cards">
+            <article class="card-subtle"><h3>Plataformero 2D</h3><p>Añade gravedad vertical y salto cuando <code>is_on_floor()</code>; conservas HUD, monedas, enemigos y JSON.</p></article>
+            <article class="card-subtle"><h3>RPG por turnos</h3><p>Sustituye la persecución en tiempo real por máquina de estados de turno y tabla JSON de habilidades.</p></article>
+            <article class="card-subtle"><h3>Roguelite Arena</h3><p>Agrega un <code>Timer</code> que genere oleadas de drones y una ventana de elección de mejoras.</p></article>
+            <article class="card-subtle"><h3>Aventura Top-Down ampliada</h3><p>Multiplica zonas, añade llaves de colores y diálogos cortos reutilizando el mismo coordinador <code>nivel_base.gd</code>.</p></article>
+          </div>
+
+          <figure class="figure-slot">
+            <svg role="img" aria-label="Flujo de salida desde el proyecto probado hacia exportación Web o Escritorio, pruebas en carpeta limpia y publicación en itch.io" viewBox="0 0 840 160">
+              <rect x="10" y="25" width="185" height="105" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+              <text x="26" y="56" fill="var(--accent-strong)" font-size="13" font-weight="700">1. Commit final</text>
+              <text x="26" y="84" fill="var(--text-main)" font-size="12">Versión estable y</text>
+              <text x="26" y="104" fill="var(--text-main)" font-size="12">snake_case revisado</text>
+              <line x1="195" y1="78" x2="225" y2="78" stroke="var(--accent)" stroke-width="2.5"></line>
+
+              <rect x="225" y="25" width="195" height="105" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+              <text x="241" y="56" fill="var(--accent-strong)" font-size="13" font-weight="700">2. Exportar Web / PC</text>
+              <text x="241" y="84" fill="var(--text-main)" font-size="12">Plantilla oficial en</text>
+              <text x="241" y="104" fill="var(--text-main)" font-size="12">builds/ comprimida .zip</text>
+              <line x1="420" y1="78" x2="450" y2="78" stroke="var(--accent)" stroke-width="2.5"></line>
+
+              <rect x="450" y="25" width="185" height="105" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+              <text x="466" y="56" fill="var(--accent-strong)" font-size="13" font-weight="700">3. Probar aparte</text>
+              <text x="466" y="84" fill="var(--text-main)" font-size="12">Verificar inicio, pausa</text>
+              <text x="466" y="104" fill="var(--text-main)" font-size="12">y sonido fuera del IDE</text>
+              <line x1="635" y1="78" x2="665" y2="78" stroke="var(--ok)" stroke-width="2.5"></line>
+
+              <rect x="665" y="25" width="165" height="105" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"></rect>
+              <text x="681" y="56" fill="var(--ok)" font-size="13" font-weight="700">4. Publicar itch.io</text>
+              <text x="681" y="84" fill="var(--text-main)" font-size="12">Subir HTML5 jugable</text>
+              <text x="681" y="104" fill="var(--text-main)" font-size="12">en navegador gratis</text>
+            </svg>
+            <figcaption>Diagrama 9.1. Publicar en web (HTML5) logra que cualquiera pruebe tu juego con un clic sin instalar nada.</figcaption>
+          </figure>
+
+          <div class="callout callout-warn">
+            <h3>Cuándo NO publicar el proyecto crudo sin exportarlo ni revisar mayúsculas</h3>
+            <p><strong>No subas tu carpeta de código fuente sin exportar ni envíes archivos <code>.exe</code> sueltos sin el archivo <code>.pck</code> al lado.</strong> Además, en exportaciones web (Linux/itch.io), una ruta como <code>Guardiana.png</code> en disco frente a <code>guardiana.png</code> en código falla al instante aunque en Windows funcionara.</p>
+          </div>
+
+          <details class="accordion-card">
+            <summary>Paso a paso · Exportar para Windows (.exe) y Web (HTML5 en itch.io)</summary>
+            <ol>
+              <li><strong>Instala las plantillas de exportación:</strong> en Godot abre <code>Editor → Administrar plantillas de exportación</code> y descarga el paquete oficial de tu versión una sola vez.</li>
+              <li><strong>Exportar para Windows:</strong> en <code>Proyecto → Exportar → Añadir → Windows Desktop</code>, marca <strong>Embed PCK</strong> (o entrega siempre el <code>.exe</code> y el <code>.pck</code> juntos dentro de una carpeta <code>builds/windows/</code>).</li>
+              <li><strong>Exportar para Web (HTML5):</strong> añade el preset <code>Web</code>, deja <strong>Thread Support</strong> desactivado para evitar el error de <code>SharedArrayBuffer</code> en servidores sin cabeceras especiales, y exporta hacia <code>builds/web/index.html</code> con resolución <code>960×540</code>.</li>
+              <li><strong>Subir a itch.io:</strong> comprime el contenido de <code>builds/web/</code> en un <code>.zip</code> donde <code>index.html</code> quede en la raíz del archivo comprimido, marca <em>"This file will be played in the browser"</em> y comprueba el juego completo antes de hacerlo público.</li>
+            </ol>
+          </details>
+
+          <section class="quiz-card" data-quiz-block aria-labelledby="m9-quiz-titulo">
+            <h3 id="m9-quiz-titulo">Comprobación rápida · 3 preguntas antes de pasar a la comparación</h3>
+            <div class="quiz-question" data-quiz-question data-correct="1">
+              <p><strong>1. ¿Por qué un juego exportado a HTML5 puede cargar perfecto en Windows dentro de Godot, pero fallar en itch.io con un sprite faltante?</strong></p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="Los archivos WAV pequeños funcionan en exportación Web si están bien importados.">Porque HTML5 no soporta archivos de sonido WAV.</button>
+                <button type="button" class="btn" data-quiz-option data-why="Correcto: Windows ignora diferencias entre Guardiana.png y guardiana.png, pero los servidores web Linux exigen coincidencia exacta en minúsculas.">Porque los servidores web distinguen mayúsculas y minúsculas en los nombres de archivo.</button>
+                <button type="button" class="btn" data-quiz-option data-why="itch.io permite proyectos HTML5 gratuitos sin activar hilos especiales si dejas Thread Support desactivado.">Porque itch.io exige comprar una licencia comercial antes de probar.</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="quiz-question" data-quiz-question data-correct="0">
+              <p><strong>2. ¿Qué ajuste conviene desactivar en el preset Web de Godot para evitar el bloqueo por <code>SharedArrayBuffer</code> en itch.io si tu juego 2D no usa hilos paralelos?</strong></p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="Correcto: sin Thread Support, Godot exporta en modo de un solo hilo compatible con cualquier navegador e iframe de itch.io.">Desactivar <em>Thread Support</em> (soporte de hilos).</button>
+                <button type="button" class="btn" data-quiz-option data-why="La resolución del proyecto no controla las cabeceras de seguridad COOP/COEP del navegador.">Cambiar la resolución a 1920×1080.</button>
+                <button type="button" class="btn" data-quiz-option data-why="El archivo project.godot no se incluye suelto en itch.io; va compilado dentro del paquete web.">Eliminar el archivo <code>project.godot</code>.</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="quiz-question" data-quiz-question data-correct="2">
+              <p><strong>3. ¿Qué archivo debe quedar en la raíz exacta del <code>.zip</code> cuando subes una versión HTML5 a itch.io?</strong></p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="Los scripts .gd sueltos no los ejecuta directamente el navegador."><code>scripts/jugador.gd</code></button>
+                <button type="button" class="btn" data-quiz-option data-why="La carpeta completa de código fuente no es una build exportada para navegador.">La carpeta raíz con <code>.godot/</code>.</button>
+                <button type="button" class="btn" data-quiz-option data-why="Correcto: itch.io busca index.html junto a los archivos .wasm, .pck y .js exportados por Godot."><code>index.html</code> junto al <code>.pck</code> y <code>.wasm</code> exportados.</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="lab-result" data-quiz-summary data-state="reset" role="status"><p>Responde las 3 preguntas para verificar tu comprensión del módulo.</p></div>
+          </section>
+        </div>
+
+        <div id="m9-fase-2" class="phase-panel" role="tabpanel" hidden>
+          <h2>Comparativa: Subida improvisada vs. Entrega multiplataforma probada</h2>
+          <div class="grid-two">
+            <article class="card-subtle">
+              <span class="badge badge-err">Enfoque deficiente (antipatrón)</span>
+              <h3>Comprimir la carpeta del editor o mezclar mayúsculas en rutas</h3>
+              <p>Causa del fallo: quien descarga recibe errores por rutas faltantes, licencias sin acreditar o no puede salir desde el menú final.</p>
+            </article>
+            <article class="card-subtle">
+              <span class="badge badge-ok">Enfoque profesional recomendado</span>
+              <h3>Exportación limpia probada en carpeta aislada + molde documentado</h3>
+              <p>Resultado observable: paquete autocontenido en <code>builds/web/</code> o <code>builds/windows/</code> con botones de menú/reinicio funcionales y arquitectura lista para reutilizar.</p>
+            </article>
+          </div>
+          <figure class="figure-slot">
+            <img src="img/m9-publicacion-multimotor.svg" alt="Plano central del faro conectado a ventanas de escritorio Windows, navegador web itch.io y dispositivo móvil." />
+            <figcaption>Figura 9.1. Una sola arquitectura clara se proyecta hacia múltiples plataformas y motores.</figcaption>
+          </figure>
+        </div>
+
+        <div id="m9-fase-3" class="phase-panel" role="tabpanel" hidden>
+          <h2>Taller guiado con IA y Generador de Transferencia Multimotor</h2>
+          <div class="ia-lanes">
+            <article class="ia-lane-card is-primary-lane">
+              <span class="badge badge-ok">Carril principal · Agente IA en IDE</span>
+              <p>Pide al agente crear un proyecto paralelo en otro género o motor usando el prompt que genera el Simulador 9 a tu medida.</p>
+            </article>
+            <article class="ia-lane-card">
+              <span class="badge">Carril alternativo · Chat web</span>
+              <p>Copia el prompt de transferencia para diseñar el GDD y los primeros 3 micro-hitos de tu próximo videojuego propio.</p>
+            </article>
+          </div>
+
+          <article class="prompt-box">
+            <div class="prompt-box-header">
+              <strong>Prompt CRTT+L #1 · Traducir Centinela del Faro a otro género en Godot 4</strong>
+              <button type="button" class="btn" data-copy-target="#prompt-m9-1">Copiar prompt</button>
+            </div>
+            <pre><code id="prompt-m9-1">Contexto: Ya domino la arquitectura modular de Centinela del Faro en Godot 4.3 (EstadoJuego, HUD, señales, audio WAV y guardado JSON).
+Rol: Actúa como arquitecto senior de videojuegos en Godot 4.
+Tarea: Transforma ese molde base en un juego de [plataformas 2D / RPG por turnos / roguelite arena], detallando qué archivos se reutilizan intactos, qué cambia en jugador.gd y los primeros 3 micro-hitos.
+Tono: Claro, estructurado y en español de Colombia (es-CO).
+Límites: No generes todo el juego en una sola respuesta; entrega pasos verificables uno por uno con F5.</code></pre>
+          </article>
+
+          <article class="prompt-box">
+            <div class="prompt-box-header">
+              <strong>Prompt CRTT+L #2 · Migrar el molde hacia Unity (C#) o Phaser 3 (TS)</strong>
+              <button type="button" class="btn" data-copy-target="#prompt-m9-2">Copiar prompt</button>
+            </div>
+            <pre><code id="prompt-m9-2">Contexto: Quiero reconstruir la arquitectura de Centinela del Faro ahora en [Unity C# / Phaser 3 TypeScript] manteniendo separación de estado global, entidades, UI y guardado local.
+Rol: Actúa como ingeniero multiplataforma de videojuegos.
+Tarea: Entrega la estructura exacta de carpetas, la equivalencia de nuestros 11 scripts GDScript del juego en el lenguaje destino y el primer micro-hito ejecutable.
+Tono: Práctico y en español de Colombia (es-CO).
+Límites: No inventes librerías externas de pago ni omitas la verificación de entrada de teclado.</code></pre>
+          </article>
+
+          <section class="lab-card" data-classification="comprobación estática" aria-labelledby="lab9-titulo">
+            <div class="lab-header">
+              <h3 id="lab9-titulo">Simulador 9 · Lista de publicación y generador de prompt multimotor</h3>
+              <span class="badge">Clasificación: comprobación estática</span>
+            </div>
+            <p>Comprueba los requisitos previos de salida a producción y genera el prompt CRTT+L exacto para tu siguiente proyecto.</p>
+            <div class="grid-two">
+              <div class="lab-field">
+                <label for="lab9-engine">Motor destino para tu próximo proyecto</label>
+                <select id="lab9-engine">
+                  <option value="">-- Selecciona --</option>
+                  <option value="godot">Godot 4 (nuevo género)</option>
+                  <option value="unity" selected>Unity (C#)</option>
+                  <option value="unreal">Unreal Engine 5</option>
+                  <option value="phaser">Phaser 3 (TypeScript Web)</option>
+                </select>
+              </div>
+              <div class="lab-field">
+                <label for="lab9-genre">Género objetivo</label>
+                <select id="lab9-genre">
+                  <option value="">-- Selecciona --</option>
+                  <option value="plataformas" selected>Plataformero 2D lateral</option>
+                  <option value="topdown">Aventura Top-Down ampliada</option>
+                  <option value="rpg">RPG táctico por turnos</option>
+                  <option value="roguelite">Arena Roguelite por oleadas</option>
+                </select>
+              </div>
+            </div>
+            <div class="btn-row">
+              <label><input type="checkbox" id="lab9-licenses" checked /> Licencias de sprites y audio verificadas</label>
+              <label><input type="checkbox" id="lab9-export" checked /> Exportación probada en carpeta limpia</label>
+              <label><input type="checkbox" id="lab9-pause" checked /> Pausa, victoria, derrota y reinicio probados</label>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="lab9-run">Generar plan y prompt (válido)</button>
+              <button type="button" class="btn" id="lab9-bad">Simular publicación incompleta (inválido)</button>
+              <button type="button" class="btn" id="lab9-empty">Probar entrada vacía</button>
+              <button type="button" class="btn" id="lab9-reset" data-lab-reset>Reiniciar</button>
+            </div>
+            <div class="lab-result" data-lab-output data-state="reset" role="status">
+              <strong data-lab-title>Generador listo</strong>
+              <p data-lab-message>Completa la lista de salida y elige tu próximo destino creativo.</p>
+              <pre data-lab-extra hidden></pre>
+            </div>
+          </section>
+
+          <section class="exercise-ladder" aria-labelledby="m9-ladder-titulo">
+            <h3 id="m9-ladder-titulo">Escalera de 3 ejercicios · Cierre, publicación real y transferencia</h3>
+            <article class="exercise-step card-subtle">
+              <span class="badge">Ejercicio A · Desarmar el ejemplo</span>
+              <p>Audita <code class="tech-value">centinela-del-faro/project.godot</code> y las carpetas <code>assets/</code>, <code>scenes/</code> y <code>scripts/</code>: verifica que <code>run/main_scene</code> apunte a <code>res://scenes/menu_principal.tscn</code> y confirma que todos los nombres de archivo usen <code>snake_case</code> en minúsculas para evitar fallos en Web/HTML5.</p>
+              <details class="solution-details">
+                <summary>Ver solución explicada (Ejercicio A)</summary>
+                <p>En <code>centinela-del-faro/project.godot</code> aparece <code>run/main_scene="res://scenes/menu_principal.tscn"</code> y cada carpeta (<code>assets/sprites/</code>, <code>assets/audio/</code>, <code>scenes/</code>, <code>scripts/</code>) mantiene nombres en minúsculas con guion bajo como <code>guardiana_sheet.png</code> y <code>zona_faro_tactico.tscn</code>. Esto garantiza que la versión Web no falle por rutas sensibles a mayúsculas.</p>
+              </details>
+            </article>
+            <article class="exercise-step card-subtle">
+              <span class="badge badge-warn">Ejercicio B · Modificar con pistas (completa el prompt CRTT+L)</span>
+              <p>Completa la <strong>Tarea</strong> y los <strong>Límites</strong> para preparar la exportación Web de tu juego hacia itch.io:</p>
+              <pre><code id="prompt-m9-exb">Contexto: Mi proyecto en Godot 4.3 funciona con F5 en Windows (960x540) y quiero publicarlo en HTML5 (itch.io) dentro de builds/web/.
+Rol: Actúa como ingeniero de lanzamiento para videojuegos independientes.
+Tarea: [Completa aquí: pide la lista exacta de verificación de preset Web, tamaño de ventana, prueba en carpeta limpia y archivo index.html dentro del .zip].
+Tono: Directo, accionable y en español de Colombia (es-CO).
+Límites: [Completa aquí: exige mantener SharedArrayBuffer desactivado si no usas hilos y no subir carpetas fuente sin exportar].</code></pre>
+              <details class="solution-details">
+                <summary>Ver solución modelo del prompt CRTT+L (Ejercicio B)</summary>
+                <p><strong>Tarea modelo:</strong> Entrega un paso a paso numerado para configurar el preset Web en Godot 4 hacia <code>builds/web/index.html</code> con ventana de 960×540, probar la carpeta resultante con un servidor HTTP local y empacar el <code>.zip</code> de itch.io. <strong>Límites modelo:</strong> Mantén Thread Support desactivado (sin exigir <code>SharedArrayBuffer</code>), no incluyas la carpeta <code>.godot/</code> ni scripts sin compilar y verifica mayúsculas en todas las rutas.</p>
+              </details>
+            </article>
+            <article class="exercise-step card-subtle">
+              <span class="badge badge-ok">Ejercicio C · Publicar tu segundo juego paralelo en itch.io</span>
+              <p>Exporta tu segundo juego propio paralelo a Web (HTML5) o Windows, pruébalo en una carpeta limpia fuera del editor, publícalo en <strong>itch.io</strong> (puede ser como borrador privado o público) y descarga tu <strong>Portafolio de Evidencias</strong> completo en la Fase 4.</p>
+            </article>
+          </section>
+        </div>
+
+        <div id="m9-fase-4" class="phase-panel" role="tabpanel" hidden>
+          <h2>Verificación V.E.R.A., Estación H09 y Portafolio de Evidencias Final</h2>
+          <ul class="checklist-stack">
+            <li class="checklist-item"><input type="checkbox" id="chk-m9-v" data-vera-check="m9-v" /><label for="chk-m9-v"><strong>V · Verificar:</strong> Revisaste licencias y rutas en minúsculas antes de empaquetar.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m9-e" data-vera-check="m9-e" /><label for="chk-m9-e"><strong>E · Examinar:</strong> Validaste los cuatro estados del Simulador 9 y exportaste o planeaste tu build Web/PC.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m9-r" data-vera-check="m9-r" /><label for="chk-m9-r"><strong>R · Revisar:</strong> Confirmaste que tu nuevo proyecto propio nace con GDD acotado, Git y <code>PROJECT_CONTEXT.md</code>.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m9-a" data-vera-check="m9-a" /><label for="chk-m9-a"><strong>A · Atribuir:</strong> Consolidaste y descargaste tu Portafolio de Evidencias en Markdown.</label></li>
+          </ul>
+
+          <div class="evidence-station" data-evidence-station="H09">
+            <strong>Estación de evidencia H09 · Plan de publicación y próximo videojuego</strong>
+            <div class="lab-field">
+              <label for="note-h09">Describe cuál será tu primer videojuego 100 % propio a partir de esta arquitectura y en qué motor:</label>
+              <textarea id="note-h09" rows="3" data-evidence-note placeholder="Ejemplo: Crearé un plataformero 2D en Godot 4 publicado en HTML5 en itch.io reutilizando EstadoJuego, HUD y guardado JSON."></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" data-evidence-save>Guardar en Portafolio</button>
+              <span data-evidence-status></span>
+            </div>
+          </div>
+
+          <section class="portfolio-card" aria-labelledby="portafolio-final-titulo">
+            <h3 id="portafolio-final-titulo">Consolidado de tu Portafolio de Evidencias (H01–H11)</h3>
+            <pre><code data-portfolio-preview>Cargando consolidado...</code></pre>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" data-portfolio-download>Descargar Portafolio de Evidencias (.md)</button>
+            </div>
+          </section>
+
+          <div class="btn-row">
+            <button type="button" class="btn" data-toggle-complete>Marcar módulo como completado</button>
+            <a class="btn btn-primary" href="glosario.html">Consultar Glosario y Solución de Errores →</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" data-phase-container aria-labelledby="comparador-codigo-titulo">
+        <h2 id="comparador-codigo-titulo">Comparativa de código equivalente lado a lado en 4 motores</h2>
+        <p>Observa cómo exactamente la misma idea (mover al jugador con <code>deltaTime</code> y emitir una señal al recoger un cristal) se escribe en cuatro motores distintos:</p>
+        <div class="phase-tabs" role="tablist" aria-label="Código equivalente por motor" data-phase-tabs>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="true" aria-controls="code-godot">Godot 4 (GDScript 4)</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="code-unity">Unity (C#)</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="code-phaser">Phaser 3 (TypeScript)</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="code-unreal">Unreal Engine 5 (C++)</button>
+        </div>
+
+        <div id="code-godot" class="phase-panel" role="tabpanel">
+          <div class="prompt-box-header">
+            <strong>Godot 4 · CharacterBody2D y señal tipada</strong>
+            <button type="button" class="btn" data-copy-target="#snippet-godot">Copiar código</button>
+          </div>
+          <pre><code id="snippet-godot">extends CharacterBody2D
+signal cristal_recolectado(valor: int)
+@export var velocidad: float = 210.0
+
+func _physics_process(_delta: float) -&gt; void:
+	var dir := Input.get_vector("mover_izquierda", "mover_derecha", "mover_arriba", "mover_abajo")
+	velocity = dir * velocidad
+	move_and_slide()
+
+func recoger_cristal() -&gt; void:
+	cristal_recolectado.emit(1)</code></pre>
+        </div>
+
+        <div id="code-unity" class="phase-panel" role="tabpanel" hidden>
+          <div class="prompt-box-header">
+            <strong>Unity · MonoBehaviour, FixedUpdate y evento C#</strong>
+            <button type="button" class="btn" data-copy-target="#snippet-unity">Copiar código</button>
+          </div>
+          <pre><code id="snippet-unity">using System;
+using UnityEngine;
+
+public class JugadorTopDown : MonoBehaviour {
+	public event Action&lt;int&gt; CristalRecolectado;
+	public float velocidad = 5.5f;
+	private Rigidbody2D rb;
+
+	void Awake() =&gt; rb = GetComponent&lt;Rigidbody2D&gt;();
+
+	void FixedUpdate() {
+		var dir = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized;
+		rb.MovePosition(rb.position + dir * (velocidad * Time.fixedDeltaTime));
+	}
+
+	public void RecogerCristal() =&gt; CristalRecolectado?.Invoke(1);
+}</code></pre>
+        </div>
+
+        <div id="code-phaser" class="phase-panel" role="tabpanel" hidden>
+          <div class="prompt-box-header">
+            <strong>Phaser 3 · Scene update(time, delta) y EventEmitter</strong>
+            <button type="button" class="btn" data-copy-target="#snippet-phaser">Copiar código</button>
+          </div>
+          <pre><code id="snippet-phaser">update(_time: number, delta: number): void {
+	const dt = delta / 1000;
+	const vx = (this.cursors.right.isDown ? 1 : 0) - (this.cursors.left.isDown ? 1 : 0);
+	const vy = (this.cursors.down.isDown ? 1 : 0) - (this.cursors.up.isDown ? 1 : 0);
+	const len = Math.hypot(vx, vy) || 1;
+	this.player.x += (vx / len) * 210 * dt;
+	this.player.y += (vy / len) * 210 * dt;
+}
+
+recogerCristal(): void {
+	this.events.emit("cristal_recolectado", 1);
+}</code></pre>
+        </div>
+
+        <div id="code-unreal" class="phase-panel" role="tabpanel" hidden>
+          <div class="prompt-box-header">
+            <strong>Unreal Engine 5 · Tick(DeltaTime) y Dynamic Multicast Delegate</strong>
+            <button type="button" class="btn" data-copy-target="#snippet-unreal">Copiar código</button>
+          </div>
+          <pre><code id="snippet-unreal">DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnCristalRecolectado, int32, Valor);
+
+void AJugadorCentinela::Tick(float DeltaTime) {
+	Super::Tick(DeltaTime);
+	const FVector Dir = EntradaMovimiento.GetSafeNormal();
+	AddActorWorldOffset(Dir * Velocidad * DeltaTime, true);
+}
+
+void AJugadorCentinela::RecogerCristal() {
+	OnCristalRecolectado.Broadcast(1);
+}</code></pre>
+        </div>
+      </section>
+
+      <footer class="portal-footer">
+        <a class="btn" href="modulo-11-ia-enemigos-navegacion.html">← Módulo 11 · IA de Enemigos</a>
+        <span class="badge">Cierre tras ruta recomendada: M8 → M10 → M11 → M9</span>
+        <a class="btn" href="modulo-8-salto-2d-a-3d.html">← Módulo 8</a>
+        <a class="btn btn-primary" href="index.html">Volver al Hub Principal →</a>
+      </footer>
+    </main>
+  </div>
+
+  <script defer src="devbrain-prose.js" data-devbrain-prose-runtime></script>
+  <script defer src="js/data/guide-catalog.js"></script>
+  <script defer src="js/core/store.js"></script>
+  <script defer src="js/core/simulators-foundation.js"></script>
+  <script defer src="js/core/simulators-production.js"></script>
+  <script defer src="js/core/simulators-scale.js"></script>
+  <script defer src="js/core/quiz-engine.js"></script>
+  <script defer src="js/ui/portal-ui.js"></script>
+  <script defer src="js/ui/labs-ui.js"></script>
+  <script defer src="js/ui/quiz-ui.js"></script>
+</body>
+</html>

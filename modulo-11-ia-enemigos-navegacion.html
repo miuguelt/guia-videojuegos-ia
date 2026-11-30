@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 11 · IA Táctica de Enemigos y Navegación A*</title>
+  <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body data-module-id="11">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+  <div class="portal-shell">
+    <header class="portal-topbar">
+      <div class="topbar-brand">
+        <button type="button" class="btn menu-toggle-btn" data-menu-toggle aria-expanded="false" aria-controls="navegacion-lateral">Menú</button>
+        <a class="topbar-title" href="index.html">Videojuegos desde Cero con IA</a>
+      </div>
+      <div class="topbar-actions">
+        <span class="badge">Avance: <strong data-progress-percent>0 %</strong></span>
+        <button type="button" class="btn" data-theme-toggle aria-pressed="false">Tema: Salvia Clara</button>
+      </div>
+    </header>
+
+    <aside id="navegacion-lateral" class="portal-sidebar" data-sidebar aria-label="Navegación de módulos">
+      <div class="card-subtle">
+        <strong>Tu progreso</strong>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" data-progress-bar style="inline-size: 0%"></div></div>
+        <p>Módulos: <strong data-progress-completed>0 / 11</strong> · Labs: <strong data-progress-labs>0 / 11</strong></p>
+      </div>
+      <nav aria-label="Mapa del curso">
+        <ul class="sidebar-nav">
+          <li><a class="sidebar-link" href="index.html"><span>Inicio · Ruta Completa</span></a></li>
+          <li><a class="sidebar-link" href="primeros-pasos-godot.html"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
+          <li><a class="sidebar-link" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-3-gdd-vertical-slice.html" data-nav-module="3"><span>3. GDD y Corte Vertical</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-4-arte-ui-audio.html" data-nav-module="4"><span>4. Arte, UI y Audio</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-5-entorno-ia-git.html" data-nav-module="5"><span>5. Godot 4, Git e IA</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-6-construccion-centinela.html" data-nav-module="6"><span>6. Construir Centinela</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-7-gamefeel-depuracion.html" data-nav-module="7"><span>7. Game Feel y Debug</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-8-salto-2d-a-3d.html" data-nav-module="8"><span>8. Salto de 2D a 3D</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-9-publicacion-multimotor.html" data-nav-module="9"><span>9. Publicar y Transferir</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-10-multijugador-red.html" data-nav-module="10"><span>10. Multijugador en Red</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link is-active" href="modulo-11-ia-enemigos-navegacion.html" data-nav-module="11" aria-current="page"><span>11. IA de Enemigos</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="glosario.html"><span>Glosario y Errores</span></a></li>
+        </ul>
+      </nav>
+      <button type="button" class="btn" data-reset-progress>Reiniciar progreso</button>
+    </aside>
+
+    <main id="contenido-principal" class="portal-main">
+      <section class="hero-banner">
+        <span class="badge">Módulo 11 de 11 · Inteligencia artificial clásica dentro del juego</span>
+        <h1>IA de enemigos: navegación A*, línea de visión y estados tácticos</h1>
+        <p>En el Módulo 6 creaste un dron con tres estados simples que camina en línea recta hacia la guardiana. Cuando agregas muros interiores o laberintos, caminar en línea recta hace que el enemigo quede atrapado contra una pared. Aquí aprendes a combinar <strong>NavigationRegion2D</strong>, <strong>NavigationAgent2D</strong> (algoritmo A*), sensores <strong>RayCast2D</strong> y una máquina de cinco estados justa y legible para el jugador.</p>
+        <div class="summary-strip">
+          <strong>En 30 segundos · Qué dominarás en este módulo</strong>
+          <p>Separarás la percepción real (ver sin atravesar muros) de la navegación con rodeos inteligentes y diseñarás enemigos que avisan antes de atacar para que el desafío sea justo.</p>
+        </div>
+      </section>
+
+      <section class="card" data-phase-container>
+        <div class="phase-tabs" role="tablist" aria-label="Fases del Módulo 11" data-phase-tabs>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="true" aria-controls="m11-fase-1">1. Navegación y percepción</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m11-fase-2">2. Deficiente vs. Profesional</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m11-fase-3">3. Taller IA + Simulador 11</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m11-fase-4">4. V.E.R.A. + Portafolio Final</button>
+        </div>
+
+        <div id="m11-fase-1" class="phase-panel" role="tabpanel">
+          <div class="concept-plain-box">
+            <strong>En palabras simples (cómo «piensa» un enemigo para no chocarse con paredes)</strong>
+            <p>Para que un dron rodee columnas y no parezca que tiene ojos de rayos X, usa dos sensores distintos: un <strong>rayo visual (<code>RayCast2D</code>)</strong> —como una linterna recta que se detiene si choca con un muro— para saber si realmente te ve, y un <strong>GPS de rutas (<code>NavigationAgent2D</code> con algoritmo A*)</strong> que calcula el camino más corto por los pasillos libres.</p>
+          </div>
+          <div class="phase-jump-bar">
+            <span><strong>Mueve muros en vivo:</strong> coloca o quita paredes en el tablero táctico y observa cambiar la ruta A* al instante.</span>
+            <button type="button" class="btn btn-primary" data-jump-phase="m11-fase-3">Probar Tablero IA y Simulador 11 →</button>
+          </div>
+          <h2>Tres piezas para un enemigo inteligente y justo</h2>
+          <ol class="steps-list">
+            <li><strong>Malla navegable (<code>NavigationRegion2D</code>):</strong> define por dónde sí puede caminar el enemigo y excluye muros o agua.</li>
+            <li><strong>Agente de rutas (<code>NavigationAgent2D</code>):</strong> calcula el camino más corto (A*) alrededor de esquinas y te entrega el siguiente punto seguro con <code>get_next_path_position()</code>.</li>
+            <li><strong>Línea de visión (<code>RayCast2D</code>):</strong> lanza un rayo hacia el jugador para comprobar si hay una pared sólida en medio antes de pasar a estado de alerta.</li>
+          </ol>
+
+          <figure class="figure-slot">
+            <svg role="img" aria-label="Flujo de cinco estados del dron: Patrulla, Alerta con pausa de aviso, Persecución por NavigationAgent2D, Búsqueda en última posición vista y Retorno" viewBox="0 0 840 165">
+              <rect x="10" y="30" width="140" height="100" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+              <text x="24" y="65" fill="var(--accent-strong)" font-size="13" font-weight="700">1. PATRULLA</text>
+              <text x="24" y="92" fill="var(--text-main)" font-size="11">Ruta fija suave</text>
+              <line x1="150" y1="80" x2="175" y2="80" stroke="var(--accent)" stroke-width="2.5"></line>
+
+              <rect x="175" y="30" width="145" height="100" rx="10" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2"></rect>
+              <text x="189" y="65" fill="var(--warn)" font-size="13" font-weight="700">2. ALERTA</text>
+              <text x="189" y="92" fill="var(--text-main)" font-size="11">RayCast2D + 0,5 s</text>
+              <line x1="320" y1="80" x2="345" y2="80" stroke="var(--accent)" stroke-width="2.5"></line>
+
+              <rect x="345" y="30" width="160" height="100" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+              <text x="359" y="65" fill="var(--accent-strong)" font-size="13" font-weight="700">3. PERSECUCION</text>
+              <text x="359" y="92" fill="var(--text-main)" font-size="11">Ruta A* rodeando muros</text>
+              <line x1="505" y1="80" x2="530" y2="80" stroke="var(--accent)" stroke-width="2.5"></line>
+
+              <rect x="530" y="30" width="150" height="100" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+              <text x="544" y="65" fill="var(--accent-strong)" font-size="13" font-weight="700">4. BUSQUEDA</text>
+              <text x="544" y="92" fill="var(--text-main)" font-size="11">Último punto visto</text>
+              <line x1="680" y1="80" x2="705" y2="80" stroke="var(--ok)" stroke-width="2.5"></line>
+
+              <rect x="705" y="30" width="125" height="100" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"></rect>
+              <text x="719" y="65" fill="var(--ok)" font-size="13" font-weight="700">5. RETORNO</text>
+              <text x="719" y="92" fill="var(--text-main)" font-size="11">Vuelve a su base</text>
+            </svg>
+            <figcaption>Diagrama 11.1. La fase de Alerta avisa al jugador; la fase de Búsqueda evita que el enemigo sea omnisciente.</figcaption>
+          </figure>
+
+          <div class="callout callout-warn">
+            <h3>Cuándo NO recalcular rutas en cada fotograma sin pausa</h3>
+            <p><strong>No llames a <code>target_position = jugador.global_position</code> 60 veces por segundo para 40 enemigos simultáneos.</strong> Actualiza el destino con un <code>Timer</code> cada <code>0,15 s</code> a <code>0,25 s</code> para mantener 60 FPS fluidos en cualquier portátil.</p>
+          </div>
+
+          <details class="accordion-card">
+            <summary>Explora la Zona 3 real en Godot: <code>zona_faro_tactico.tscn</code> y <code>DronTactico</code></summary>
+            <p>El proyecto incluido <code>centinela-del-faro/</code> ya implementa todo este módulo en una tercera zona jugable después de superar la Zona 2:</p>
+            <ul>
+              <li><strong>Mapa con <code>TileMapLayer</code> y <code>NavigationRegion2D</code>:</strong> <code class="tech-value">scenes/niveles/zona_faro_tactico.tscn</code> usa dos capas modernas de baldosas (<code>CapaSueloTileMap</code> y <code>CapaMurosTileMap</code>) y una malla de navegación horneada alrededor de las columnas.</li>
+              <li><strong>Enemigo con percepción y 5 estados:</strong> <code class="tech-value">scripts/dron_tactico.gd</code> combina un <code>RayCast2D</code> (<code>$VistaRayo</code>, <code>collision_mask = 3</code> para chocar con muros y jugador) con un <code>NavigationAgent2D</code> (<code>$AgenteRuta</code>) y recorre los 5 estados: <code>PATRULLA</code>, <code>ALERTA</code> (0,5 s de aviso previo), <code>PERSECUCION</code> (recalculando ruta cada 0,2 s), <code>BUSQUEDA</code> del último punto visto y <code>RETORNO</code>.</li>
+            </ul>
+          </details>
+
+          <section class="quiz-card" data-quiz-block aria-labelledby="m11-quiz-titulo">
+            <h3 id="m11-quiz-titulo">Comprobación rápida · 3 preguntas antes de pasar a la comparación</h3>
+            <div class="quiz-question" data-quiz-question data-correct="1">
+              <p><strong>1. ¿Por qué <code>DronTactico</code> combina <code>RayCast2D</code> con <code>NavigationAgent2D</code> en vez de solo medir la distancia en línea recta al jugador?</strong></p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="RayCast2D también detecta colisiones contra los muros; justamente para eso evita que el enemigo vea a través de paredes.">Porque <code>RayCast2D</code> acelera al jugador.</button>
+                <button type="button" class="btn" data-quiz-option data-why="Correcto: RayCast2D verifica si una pared bloquea la línea de visión y NavigationAgent2D calcula rutas A* para rodear obstáculos sin atascarse.">Para que no vea a través de paredes y pueda rodear esquinas por la malla navegable.</button>
+                <button type="button" class="btn" data-quiz-option data-why="Las rutas de AudioStreamPlayer gestionan sonido, no navegación espacial.">Para reproducir música en estéreo.</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="quiz-question" data-quiz-question data-correct="0">
+              <p><strong>2. ¿Qué función cumple el estado <code>ALERTA</code> (0,5 s) antes de que el dron pase a <code>PERSECUCION</code>?</strong></p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="Correcto: telegrafía el peligro visual y sonoramente para que el jugador tenga un margen justo de reacción o cobertura.">Dar al jugador una señal justa de advertencia para esconderse o reaccionar.</button>
+                <button type="button" class="btn" data-quiz-option data-why="Los archivos WAV ya se encuentran cargados en memoria desde el inicio de la escena.">Descargar los archivos WAV desde internet.</button>
+                <button type="button" class="btn" data-quiz-option data-why="El guardado de progreso ocurre en EstadoJuego al recoger cristales o completar el nivel.">Guardar automáticamente la partida en JSON.</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="quiz-question" data-quiz-question data-correct="2">
+              <p><strong>3. Con 30 enemigos activos, ¿cada cuánto conviene actualizar <code>target_position</code> en <code>NavigationAgent2D</code>?</strong></p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="Recalcular en cada _physics_process para decenas de agentes desperdicia CPU innecesariamente.">En cada fotograma sin descanso.</button>
+                <button type="button" class="btn" data-quiz-option data-why="Esperar 30 segundos dejaría al enemigo caminando hacia donde estabas hace medio minuto.">Una sola vez cada 30 segundos.</button>
+                <button type="button" class="btn" data-quiz-option data-why="Correcto: intervalos entre 0,15 s y 0,25 s mantienen persecución fluida con mínimo costo de cálculo.">Cada <code>0,15 s</code> a <code>0,25 s</code> usando un <code>Timer</code> o acumulador.</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="lab-result" data-quiz-summary data-state="reset" role="status"><p>Responde las 3 preguntas para verificar tu comprensión del módulo.</p></div>
+          </section>
+        </div>
+
+        <div id="m11-fase-2" class="phase-panel" role="tabpanel" hidden>
+          <h2>Comparativa: Enemigo omnisciente en línea recta vs. IA táctica creíble</h2>
+          <div class="grid-two">
+            <article class="card-subtle">
+              <span class="badge badge-err">Enfoque deficiente (antipatrón)</span>
+              <h3>Calcular distancia pura sin muros y perseguir al instante</h3>
+              <p>Causa del fallo: el dron ve al jugador detrás de una pared gruesa, choca contra el muro sin rodearlo y reacciona sin señal visual o sonora previa.</p>
+            </article>
+            <article class="card-subtle">
+              <span class="badge badge-ok">Enfoque profesional recomendado</span>
+              <h3><code>NavigationAgent2D</code> + <code>RayCast2D</code> + estado de alerta</h3>
+              <p>Resultado observable: el jugador puede esconderse detrás de columnas, escucha el pitido de alerta de 0,5 s y observa al dron rodear esquinas de forma natural.</p>
+            </article>
+          </div>
+          <figure class="figure-slot">
+            <img src="img/m11-ia-enemigos.svg" alt="Dron usando NavigationAgent2D para rodear muros mientras RayCast2D detecta que la línea directa está bloqueada." />
+            <figcaption>Figura 11.1. Percepción realista con RayCast2D combinada con rutas A* sobre NavigationRegion2D.</figcaption>
+          </figure>
+        </div>
+
+        <div id="m11-fase-3" class="phase-panel" role="tabpanel" hidden>
+          <h2>Taller guiado con IA y Simulador 11 de IA de Enemigos</h2>
+          <article class="prompt-box">
+            <div class="prompt-box-header">
+              <strong>Prompt CRTT+L · Mejorar DronPatrulla con NavigationAgent2D y RayCast2D</strong>
+              <button type="button" class="btn" data-copy-target="#prompt-m11-1">Copiar prompt</button>
+            </div>
+            <pre><code id="prompt-m11-1">Contexto: En Centinela del Faro (Godot 4.3) el archivo dron_patrulla.gd tiene 3 estados básicos y se mueve en línea recta hacia el jugador.
+Rol: Actúa como especialista en IA de videojuegos en Godot 4.
+Tarea: Actualiza el dron para añadir un NavigationAgent2D con actualización de ruta cada 0.2 s, un RayCast2D que verifique línea de visión sin atravesar StaticBody2D y los estados PATRULLA, ALERTA (0.5 s de aviso), PERSECUCION, BUSQUEDA (en la última posición vista) y RETORNO.
+Tono: Claro, modular y en español de Colombia (es-CO).
+Límites: Usa exclusivamente nodos de Godot 4.3 (NavigationAgent2D y NavigationRegion2D) y conserva la señal jugador_tocado existente.</code></pre>
+          </article>
+
+          <section class="lab-card" data-classification="simulación" aria-labelledby="lab11-titulo">
+            <div class="lab-header">
+              <h3 id="lab11-titulo">Simulador 11 · Calibrador de navegación A* y percepción enemiga</h3>
+              <span class="badge">Clasificación: simulación</span>
+            </div>
+            <p>Prueba parámetros de rutas, alcance visual, tiempo de alerta y oclusión por muros para evitar enemigos atascados o injustos.</p>
+            <div class="grid-two">
+              <div class="lab-field">
+                <label for="lab11-pathfinding">Sistema de movimiento hacia el objetivo</label>
+                <select id="lab11-pathfinding">
+                  <option value="">-- Selecciona --</option>
+                  <option value="navagent" selected>NavigationAgent2D + NavigationRegion2D (A*)</option>
+                  <option value="directo">Vector directo ignorando obstáculos</option>
+                </select>
+              </div>
+              <div class="lab-field">
+                <label for="lab11-vision">Radio de visión (px)</label>
+                <input id="lab11-vision" type="number" min="40" max="800" value="210" />
+              </div>
+              <div class="lab-field">
+                <label for="lab11-delay">Pausa de alerta antes de perseguir (segundos)</label>
+                <input id="lab11-delay" type="number" step="0.05" min="0" max="5" value="0.5" />
+              </div>
+              <div class="lab-field">
+                <label><input type="checkbox" id="lab11-raycast" checked /> Comprobar obstáculos con <code>RayCast2D</code> antes de detectar</label>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="lab11-run">Validar IA táctica (válido)</button>
+              <button type="button" class="btn" id="lab11-bad">Simular IA injusta (inválido)</button>
+              <button type="button" class="btn" id="lab11-empty">Probar campos vacíos</button>
+              <button type="button" class="btn" id="lab11-reset" data-lab-reset>Reiniciar</button>
+            </div>
+            <div class="lab-result" data-lab-output data-state="reset" role="status">
+              <strong data-lab-title>Laboratorio de IA listo</strong>
+              <p data-lab-message>Configura navegación, radio de visión y pausa de alerta para validar tu enemigo.</p>
+              <pre data-lab-extra hidden></pre>
+            </div>
+          </section>
+
+          <section class="lab-card" data-classification="simulación" aria-labelledby="lab11-ai-titulo">
+            <div class="lab-header">
+              <h3 id="lab11-ai-titulo">Tablero táctico interactivo · Ruta A* y línea de visión <code>RayCast2D</code></h3>
+              <span class="badge">Clasificación: simulación visual</span>
+            </div>
+            <p>Haz clic sobre las celdas o usa los botones para colocar muros entre el dron y la guardiana. Comprueba cómo el <code>RayCast2D</code> detecta bloqueo visual y cómo la ruta A* rodea esquinas sin atascarse.</p>
+            <canvas id="lab11-ai-canvas" class="visual-lab-canvas" width="600" height="240" aria-label="Tablero táctico interactivo de navegación A asterisco y línea de visión RayCast2D"></canvas>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="lab11-ai-step">Avanzar dron por ruta A*</button>
+              <button type="button" class="btn" id="lab11-ai-wall">Alternar muro central</button>
+              <button type="button" class="btn" id="lab11-ai-reset">Reiniciar tablero</button>
+            </div>
+            <div class="lab-result" id="lab11-ai-status" data-state="reset" role="status">
+              <strong>Tablero A* listo</strong>
+              <p>Haz clic en celdas para abrir o cerrar muros y observa si el <code>RayCast2D</code> ve al jugador.</p>
+            </div>
+          </section>
+
+          <section class="exercise-ladder" aria-labelledby="m11-ladder-titulo">
+            <h3 id="m11-ladder-titulo">Escalera de 3 ejercicios · IA táctica justa sin rodeos rotos</h3>
+            <article class="exercise-step card-subtle">
+              <span class="badge">Ejercicio A · Desarmar el ejemplo</span>
+              <p>Abre <code class="tech-value">centinela-del-faro/scripts/dron_patrulla.gd</code> y compáralo con <code class="tech-value">scripts/dron_tactico.gd</code>: ubica dónde <code>dron_patrulla.gd</code> calcula <code>(objetivo_jugador.global_position - global_position).normalized()</code> y explica por qué se frena contra un muro en L mientras <code>dron_tactico.gd</code> sí lo rodea con <code>NavigationAgent2D</code>.</p>
+              <details class="solution-details">
+                <summary>Ver solución explicada (Ejercicio A)</summary>
+                <p>En <code>dron_patrulla.gd</code>, el vector directo <code>(objetivo - origen).normalized()</code> apunta siempre en línea recta hacia el jugador ignorando obstáculos intermedios, por eso choca contra paredes en L. En contraste, <code>scripts/dron_tactico.gd</code> primero verifica línea de vista real con <code>$VistaRayo</code> (<code>RayCast2D</code>) y delega el movimiento a <code>$AgenteRuta.get_next_path_position()</code> sobre la malla <code>NavigationRegion2D</code> de <code>zona_faro_tactico.tscn</code>, rodeando columnas de manera natural.</p>
+              </details>
+            </article>
+            <article class="exercise-step card-subtle">
+              <span class="badge badge-warn">Ejercicio B · Modificar con pistas (completa el prompt CRTT+L)</span>
+              <p>Completa la <strong>Tarea</strong> y los <strong>Límites</strong> para evolucionar <code>dron_patrulla.gd</code> con percepción y ruta inteligente:</p>
+              <pre><code id="prompt-m11-exb">Contexto: En centinela-del-faro/scripts/dron_patrulla.gd (Godot 4.3) el dron ya tiene enum Estado { PATRULLA, PERSECUCION, RETORNO }.
+Rol: Actúa como desarrollador de IA para videojuegos 2D en Godot 4.
+Tarea: [Completa aquí: pide incorporar RayCast2D para validar visión sin muros y un Timer de 0.2 s que actualice target_position en NavigationAgent2D].
+Tono: Claro, modular y en español de Colombia (es-CO).
+Límites: [Completa aquí: exige añadir estado ALERTA de 0.5 s antes de perseguir y no recalcular rutas en cada fotograma].</code></pre>
+              <details class="solution-details">
+                <summary>Ver solución modelo del prompt CRTT+L (Ejercicio B)</summary>
+                <p><strong>Tarea modelo:</strong> Evoluciona la máquina de estados incorporando <code>$VistaRayo</code> (<code>RayCast2D</code> con máscara muros + jugador) y <code>$AgenteRuta</code> (<code>NavigationAgent2D</code>) actualizando <code>target_position</code> cada 0,2 s para rodear esquinas y buscar la última posición vista antes de volver a patrulla. <strong>Límites modelo:</strong> Incluye un estado obligatorio <code>ALERTA</code> de 0,5 s con retroalimentación clara antes de perseguir y prohíbe recalcular rutas en cada llamada de <code>_physics_process</code>.</p>
+              </details>
+            </article>
+            <article class="exercise-step card-subtle">
+              <span class="badge badge-ok">Ejercicio C · IA táctica en tu segundo juego paralelo antes del cierre</span>
+              <p>Incorpora en el enemigo o reto principal de tu segundo juego propio una señal clara de aviso previo (0,4–0,5 s) o rodeo de obstáculos, documenta su máquina de estados en H11 y continúa al <strong>Módulo 9</strong> para publicar la versión final.</p>
+            </article>
+          </section>
+        </div>
+
+        <div id="m11-fase-4" class="phase-panel" role="tabpanel" hidden>
+          <h2>Verificación V.E.R.A., Estación H11 y Portafolio de Evidencias</h2>
+          <ul class="checklist-stack">
+            <li class="checklist-item"><input type="checkbox" id="chk-m11-v" data-vera-check="m11-v" /><label for="chk-m11-v"><strong>V · Verificar:</strong> Confirmaste la sintaxis de <code>NavigationAgent2D</code> y <code>RayCast2D</code> en Godot 4.3+.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m11-e" data-vera-check="m11-e" /><label for="chk-m11-e"><strong>E · Examinar:</strong> Validaste los cuatro estados del Simulador 11 y probaste el rodeo de esquinas en escena.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m11-r" data-vera-check="m11-r" /><label for="chk-m11-r"><strong>R · Revisar:</strong> Confirmaste que el enemigo avisa en estado <code>ALERTA</code> y no atraviesa muros con la vista.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m11-a" data-vera-check="m11-a" /><label for="chk-m11-a"><strong>A · Atribuir:</strong> Guardaste tu diseño táctico en H11 y descargaste el Portafolio de Evidencias actualizado.</label></li>
+          </ul>
+
+          <div class="evidence-station" data-evidence-station="H11">
+            <strong>Estación de evidencia H11 · Arquitectura de IA táctica para enemigos</strong>
+            <div class="lab-field">
+              <label for="note-h11">Describe cómo percibe, avisa y navega tu enemigo sin atascarse ni volverse injusto:</label>
+              <textarea id="note-h11" rows="3" data-evidence-note placeholder="Ejemplo: Usa RayCast2D hasta 210 px, avisa 0,5 s en ALERTA y rodea columnas con NavigationAgent2D recalculando cada 0,2 s."></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" data-evidence-save>Guardar en Portafolio</button>
+              <span data-evidence-status></span>
+            </div>
+          </div>
+
+          <section class="portfolio-card" aria-labelledby="portafolio-m11-titulo">
+            <h3 id="portafolio-m11-titulo">Consolidado de tu Portafolio de Evidencias (H01–H11)</h3>
+            <pre><code data-portfolio-preview>Cargando consolidado...</code></pre>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" data-portfolio-download>Descargar Portafolio de Evidencias (.md)</button>
+            </div>
+          </section>
+
+          <div class="btn-row">
+            <button type="button" class="btn" data-toggle-complete>Marcar módulo como completado</button>
+            <a class="btn btn-primary" href="modulo-9-publicacion-multimotor.html">Continuar al cierre: Módulo 9 · Publicación y Portafolio →</a>
+            <a class="btn" href="glosario.html">Consultar Glosario y Solución de Errores →</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="portal-footer">
+        <a class="btn" href="modulo-10-multijugador-red.html">← Módulo 10 · Multijugador en Red</a>
+        <span class="badge">Flujo recomendado: M8 → M10 → M11 → cierre M9</span>
+        <a class="btn btn-primary" href="modulo-9-publicacion-multimotor.html">Cierre: Módulo 9 · Publicación →</a>
+      </footer>
+    </main>
+  </div>
+
+  <script defer src="devbrain-prose.js" data-devbrain-prose-runtime></script>
+  <script defer src="js/data/guide-catalog.js"></script>
+  <script defer src="js/core/store.js"></script>
+  <script defer src="js/core/simulators-foundation.js"></script>
+  <script defer src="js/core/simulators-production.js"></script>
+  <script defer src="js/core/simulators-scale.js"></script>
+  <script defer src="js/core/simulators-visual.js"></script>
+  <script defer src="js/core/quiz-engine.js"></script>
+  <script defer src="js/ui/portal-ui.js"></script>
+  <script defer src="js/ui/labs-ui.js"></script>
+  <script defer src="js/ui/visual-labs-ui.js"></script>
+  <script defer src="js/ui/quiz-ui.js"></script>
+</body>
+</html>

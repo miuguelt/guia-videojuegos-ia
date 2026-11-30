@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/dron_tactico.gd" id="1_dtac"]
+[ext_resource type="Texture2D" path="res://assets/sprites/dron.png" id="2_tex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cuerpo_tac"]
+radius = 12.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_imp_tac"]
+radius = 16.0
+
+[node name="DronTactico" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("1_dtac")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_cuerpo_tac")
+
+[node name="AgenteRuta" type="NavigationAgent2D" parent="."]
+path_desired_distance = 12.0
+target_desired_distance = 12.0
+
+[node name="VistaRayo" type="RayCast2D" parent="."]
+target_position = Vector2(200, 0)
+collision_mask = 3
+
+[node name="ZonaImpacto" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaImpacto"]
+shape = SubResource("CircleShape2D_imp_tac")

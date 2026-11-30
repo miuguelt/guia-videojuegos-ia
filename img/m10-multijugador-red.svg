@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Arquitectura cliente-servidor autoritativa con anfitrión validando cristales y sincronizando dos jugadores">
+  <rect width="960" height="540" rx="20" fill="#f6f8f5"/>
+
+  <text x="480" y="34" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="19" font-weight="700" fill="#1b2a22">Multijugador en red: autoridad del servidor contra trampas</text>
+  <text x="480" y="56" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#4a5f53">Los clientes envían intenciones (RPC); solo el anfitrión decide puntos, colisiones y estado oficial</text>
+
+  <!-- Líneas de red entre clientes y servidor -->
+  <line x1="255" y1="265" x2="368" y2="265" stroke="#407156" stroke-width="4" stroke-dasharray="8 5"/>
+  <polygon points="362,258 375,265 362,272" fill="#407156"/>
+  <line x1="585" y1="265" x2="698" y2="265" stroke="#407156" stroke-width="4" stroke-dasharray="8 5"/>
+  <polygon points="592,258 579,265 592,272" fill="#407156"/>
+  <text x="312" y="248" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#256445">RPC entrada</text>
+  <text x="642" y="248" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#256445">RPC entrada</text>
+
+  <text x="312" y="294" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11.5" fill="#4a5f53">Estado oficial</text>
+  <text x="642" y="294" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11.5" fill="#4a5f53">Estado oficial</text>
+
+  <!-- Cliente 1 -->
+  <rect x="55" y="132" width="200" height="270" rx="18" fill="#ffffff" stroke="#4a5f53" stroke-width="3"/>
+  <rect x="55" y="132" width="200" height="40" rx="12" fill="#e3efe7"/>
+  <text x="155" y="158" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b2a22">Jugador 1 (Cliente)</text>
+  <circle cx="155" cy="224" r="28" fill="#407156"/>
+  <text x="155" y="230" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">J1</text>
+  <rect x="77" y="276" width="156" height="44" rx="8" fill="#ebf1ec"/>
+  <text x="155" y="296" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b2a22">Envía entrada local</text>
+  <text x="155" y="313" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" fill="#4a5f53">Teclas + posición</text>
+  <rect x="77" y="334" width="156" height="44" rx="8" fill="#f6f8f5" stroke="#d0ddd4" stroke-width="1.5"/>
+  <text x="155" y="354" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#256445">No decide puntaje</text>
+  <text x="155" y="371" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" fill="#4a5f53">Solo dibuja la escena</text>
+
+  <!-- Servidor / Anfitrión Autoritativo -->
+  <rect x="372" y="84" width="216" height="366" rx="20" fill="#e3efe7" stroke="#256445" stroke-width="4"/>
+  <rect x="372" y="84" width="216" height="48" rx="14" fill="#256445"/>
+  <text x="480" y="108" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Anfitrión / Servidor</text>
+  <text x="480" y="125" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" fill="#e6f4ec">Autoridad única (ENet)</text>
+
+  <rect x="394" y="152" width="172" height="58" rx="10" fill="#ffffff" stroke="#407156" stroke-width="2"/>
+  <text x="480" y="176" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b2a22">1. Valida movimiento</text>
+  <text x="480" y="196" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" fill="#4a5f53">Rechaza saltos imposibles</text>
+
+  <rect x="394" y="226" width="172" height="66" rx="10" fill="#ffffff" stroke="#407156" stroke-width="2"/>
+  <polygon points="480,236 492,248 480,260 468,248" fill="#38bdf8" stroke="#1b2a22" stroke-width="1.5"/>
+  <text x="480" y="278" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#0369a1">2. Verifica cada cristal</text>
+
+  <rect x="394" y="308" width="172" height="58" rx="10" fill="#ffffff" stroke="#407156" stroke-width="2"/>
+  <text x="480" y="332" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b2a22">3. Sincroniza estado</text>
+  <text x="480" y="352" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" fill="#4a5f53">Envía verdad a J1 y J2</text>
+
+  <rect x="394" y="382" width="172" height="44" rx="10" fill="#256445"/>
+  <text x="480" y="409" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">MultiplayerSynchronizer</text>
+
+  <!-- Cliente 2 -->
+  <rect x="705" y="132" width="200" height="270" rx="18" fill="#ffffff" stroke="#4a5f53" stroke-width="3"/>
+  <rect x="705" y="132" width="200" height="40" rx="12" fill="#e3efe7"/>
+  <text x="805" y="158" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b2a22">Jugador 2 (Cliente)</text>
+  <circle cx="805" cy="224" r="28" fill="#2d533e"/>
+  <text x="805" y="230" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">J2</text>
+  <rect x="727" y="276" width="156" height="44" rx="8" fill="#ebf1ec"/>
+  <text x="805" y="296" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b2a22">Envía entrada local</text>
+  <text x="805" y="313" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" fill="#4a5f53">Teclas + posición</text>
+  <rect x="727" y="334" width="156" height="44" rx="8" fill="#f6f8f5" stroke="#d0ddd4" stroke-width="1.5"/>
+  <text x="805" y="354" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#256445">Recibe marcador</text>
+  <text x="805" y="371" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" fill="#4a5f53">Sin desincronización</text>
+
+  <!-- Pie -->
+  <rect x="55" y="468" width="850" height="44" rx="10" fill="#ffffff" stroke="#d0ddd4" stroke-width="2"/>
+  <text x="480" y="495" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b2a22">Regla de oro en red: nunca confíes en el cliente para sumar puntos ni validar impactos</text>
+</svg>

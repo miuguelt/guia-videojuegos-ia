@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glosario CRUD → Videojuegos y Errores Frecuentes</title>
+  <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+  <div class="portal-shell">
+    <header class="portal-topbar">
+      <div class="topbar-brand">
+        <button type="button" class="btn menu-toggle-btn" data-menu-toggle aria-expanded="false" aria-controls="navegacion-lateral">Menú</button>
+        <a class="topbar-title" href="index.html">Videojuegos desde Cero con IA</a>
+      </div>
+      <div class="topbar-actions">
+        <span class="badge">Avance: <strong data-progress-percent>0 %</strong></span>
+        <button type="button" class="btn" data-theme-toggle aria-pressed="false">Tema: Salvia Clara</button>
+      </div>
+    </header>
+
+    <aside id="navegacion-lateral" class="portal-sidebar" data-sidebar aria-label="Navegación de módulos">
+      <div class="card-subtle">
+        <strong>Tu progreso</strong>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" data-progress-bar style="inline-size: 0%"></div></div>
+        <p>Módulos: <strong data-progress-completed>0 / 11</strong> · Labs: <strong data-progress-labs>0 / 11</strong></p>
+      </div>
+      <nav aria-label="Mapa del curso">
+        <ul class="sidebar-nav">
+          <li><a class="sidebar-link" href="index.html"><span>Inicio · Ruta Completa</span></a></li>
+          <li><a class="sidebar-link" href="primeros-pasos-godot.html"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
+          <li><a class="sidebar-link" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-3-gdd-vertical-slice.html" data-nav-module="3"><span>3. GDD y Corte Vertical</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-4-arte-ui-audio.html" data-nav-module="4"><span>4. Arte, UI y Audio</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-5-entorno-ia-git.html" data-nav-module="5"><span>5. Godot 4, Git e IA</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-6-construccion-centinela.html" data-nav-module="6"><span>6. Construir Centinela</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-7-gamefeel-depuracion.html" data-nav-module="7"><span>7. Game Feel y Debug</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-8-salto-2d-a-3d.html" data-nav-module="8"><span>8. Salto de 2D a 3D</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-9-publicacion-multimotor.html" data-nav-module="9"><span>9. Publicar y Transferir</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-10-multijugador-red.html" data-nav-module="10"><span>10. Multijugador en Red</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-11-ia-enemigos-navegacion.html" data-nav-module="11"><span>11. IA de Enemigos</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link is-active" href="glosario.html" aria-current="page"><span>Glosario y Errores</span></a></li>
+        </ul>
+      </nav>
+      <button type="button" class="btn" data-reset-progress>Reiniciar progreso</button>
+    </aside>
+
+    <main id="contenido-principal" class="portal-main">
+      <section class="hero-banner">
+        <span class="badge">Referencia rápida · Traductor Web/CRUD → Videojuegos</span>
+        <h1>Glosario práctico y solución rápida a los errores más frecuentes</h1>
+        <p>Consulta al instante cualquier término del mundo de los videojuegos traducido desde tu experiencia previa en desarrollo web y bases de datos, o abre el solucionador de errores cuando algo falle en Godot 4.</p>
+      </section>
+
+      <section class="card" aria-labelledby="glosario-buscador-titulo">
+        <h2 id="glosario-buscador-titulo">Buscador filtrable de 26 términos clave</h2>
+        <div class="glossary-controls">
+          <div class="lab-field">
+            <label for="glossary-search">Buscar término o equivalente web</label>
+            <input id="glossary-search" type="search" data-glossary-search placeholder="Ejemplo: signal, delta, JSON, glb, FSM, CRTT+L..." />
+          </div>
+          <div class="lab-field">
+            <label for="glossary-category">Filtrar por categoría</label>
+            <select id="glossary-category" data-glossary-category>
+              <option value="todas">Todas las categorías</option>
+              <option value="paradigma">Paradigma y física</option>
+              <option value="godot">Nodos y escenas Godot 4</option>
+              <option value="motores">Motores y licencias</option>
+              <option value="arte-audio">Arte, UI y audio</option>
+              <option value="ia-flujo">Flujo con IA y diseño</option>
+              <option value="3d-publicacion">3D y publicación</option>
+            </select>
+          </div>
+          <button type="button" class="btn" data-glossary-reset>Limpiar filtros</button>
+        </div>
+        <p data-glossary-status role="status">Cargando glosario...</p>
+        <div class="glossary-grid" data-glossary-list></div>
+      </section>
+
+      <section class="card" aria-labelledby="glosario-diseno-editor-titulo">
+        <h2 id="glosario-diseno-editor-titulo">Términos de Game Design y Editor Godot 4</h2>
+        <p>Referencia complementaria sobre diseño de juegos, lectura de escenas en Godot 4 e inteligencia artificial táctica usada en los módulos:</p>
+        <div class="grid-cards">
+          <article class="card-subtle">
+            <h3>Marco MDA (Mecánicas → Dinámicas → Estética)</h3>
+            <p>Modelo para diseñar de atrás hacia adelante o validar en orden: reglas exactas del juego (Mecánicas), comportamiento emergente durante la partida (Dinámicas) y emoción que vive quien juega (Estética).</p>
+          </article>
+          <article class="card-subtle">
+            <h3>Bucle riesgo-recompensa</h3>
+            <p>Decisión táctica donde obtener un premio mayor (como un cristal cerca de un dron) exige asumir un peligro calculado y ofrece una ruta de escape justa.</p>
+          </article>
+          <article class="card-subtle">
+            <h3>Regla de los 4 pasos de Diseño de Niveles</h3>
+            <p>Secuencia segura para cualquier mapa: 1) zona segura para aprender controles, 2) primer reto aislado sin peligro letal, 3) combinación con riesgo-recompensa y 4) clímax y baliza de salida.</p>
+          </article>
+          <article class="card-subtle">
+            <h3>Inspector y anotación <code>@export</code></h3>
+            <p>Panel derecho de Godot 4 donde ajustas propiedades sin editar código. Toda variable declarada con <code>@export var</code> en un script <code>.gd</code> aparece editable allí por escena.</p>
+          </article>
+          <article class="card-subtle">
+            <h3>Árbol de Escenas y FileSystem (<code>res://</code>)</h3>
+            <p>El Árbol de Escenas muestra la jerarquía de nodos de la escena abierta (equivalente al DOM de un componente), mientras FileSystem lista archivos reales del proyecto bajo la raíz <code>res://</code>.</p>
+          </article>
+          <article class="card-subtle">
+            <h3><code>NavigationAgent2D</code> y <code>RayCast2D</code></h3>
+            <p>Nodos de Godot 4 para IA de enemigos: el primero calcula rutas <code>A*</code> rodeando muros dentro de un mapa navegable; el segundo lanza un rayo de línea de visión para detectar obstáculos.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="errores-frecuentes-titulo">
+        <h2 id="errores-frecuentes-titulo">Los 8 bloqueos más comunes al trabajar con Godot 4 e IA (y cómo resolverlos)</h2>
+        <details class="accordion-card" open>
+          <summary>ERR-01 · Error: Invalid call. Nonexistent function 'move_and_slide' o demasiados argumentos</summary>
+          <p><strong>Causa:</strong> La IA generó código de Godot 3 pasando la velocidad como argumento o sobre un nodo <code>Node2D</code> en vez de <code>CharacterBody2D</code>.</p>
+          <p><strong>Solución:</strong> Verifica que la raíz de la escena sea <code>CharacterBody2D</code>, asigna <code>velocity = ...</code> y llama <code>move_and_slide()</code> sin paréntesis con parámetros.</p>
+        </details>
+        <details class="accordion-card">
+          <summary>ERR-02 · El jugador atraviesa muros o los cristales no se recogen</summary>
+          <p><strong>Causa:</strong> Falta asignar una forma (<code>RectangleShape2D</code> o <code>CircleShape2D</code>) dentro del nodo <code>CollisionShape2D</code> hijo, o falta conectar <code>body_entered</code>.</p>
+          <p><strong>Solución:</strong> Revisa en el árbol de escena que no aparezca ningún triángulo amarillo de advertencia en los cuerpos físicos.</p>
+        </details>
+        <details class="accordion-card">
+          <summary>ERR-03 · El menú de pausa se congela y no deja presionar «Reanudar»</summary>
+          <p><strong>Causa:</strong> Al activar <code>get_tree().paused = true</code>, el propio HUD heredó la pausa.</p>
+          <p><strong>Solución:</strong> Fija <code>process_mode = Node.PROCESS_MODE_ALWAYS</code> dentro de <code>hud.gd</code>.</p>
+        </details>
+        <details class="accordion-card">
+          <summary>ERR-04 · Error de sintaxis en 'export var' o 'onready var'</summary>
+          <p><strong>Causa:</strong> Anotaciones obsoletas de Godot 3 escritas por un modelo sin contexto.</p>
+          <p><strong>Solución:</strong> Cambia a <code>@export var</code> y <code>@onready var</code> e incluye <code>PROJECT_CONTEXT.md</code> en tus mensajes.</p>
+        </details>
+        <details class="accordion-card">
+          <summary>ERR-05 · Falla la carga de user://save.json en la primera partida</summary>
+          <p><strong>Causa:</strong> El juego intenta abrir un archivo que todavía no se ha creado en el disco del jugador.</p>
+          <p><strong>Solución:</strong> Comprueba siempre <code>FileAccess.file_exists(RUTA_GUARDADO)</code> y valida con <code>typeof(res) == TYPE_DICTIONARY</code>.</p>
+        </details>
+        <details class="accordion-card">
+          <summary>ERR-06 · Un único toque del dron quita las 3 vidas de golpe</summary>
+          <p><strong>Causa:</strong> Falta una ventana temporal de invulnerabilidad tras el impacto.</p>
+          <p><strong>Solución:</strong> Usa un temporizador de ~1,1 s en <code>jugador.gd</code> que ignore golpes mientras el sprite parpadea.</p>
+        </details>
+        <details class="accordion-card">
+          <summary>ERR-07 · El personaje corre el doble de rápido en monitores de 144 Hz</summary>
+          <p><strong>Causa:</strong> Se sumó desplazamiento fijo por fotograma sin multiplicar por <code>delta</code>.</p>
+          <p><strong>Solución:</strong> Usa <code>_physics_process(delta)</code> con <code>velocity</code> y <code>move_and_slide()</code>.</p>
+        </details>
+        <details class="accordion-card">
+          <summary>ERR-08 · El juego funciona en Windows pero falla al subirlo a itch.io / Web</summary>
+          <p><strong>Causa:</strong> Diferencias entre mayúsculas y minúsculas en rutas <code>res://</code> (Windows las ignora, pero la web y Linux distinguen <code>Guardiana.png</code> de <code>guardiana.png</code>).</p>
+          <p><strong>Solución:</strong> Usa exclusivamente minúsculas y guiones bajos (<code>snake_case</code>) en todos los archivos y carpetas.</p>
+        </details>
+      </section>
+
+      <footer class="portal-footer">
+        <a class="btn" href="modulo-9-publicacion-multimotor.html">← Módulo 9</a>
+        <a class="btn btn-primary" href="index.html">Volver al Hub Principal →</a>
+      </footer>
+    </main>
+  </div>
+
+  <script defer src="devbrain-prose.js" data-devbrain-prose-runtime></script>
+  <script defer src="js/data/guide-catalog.js"></script>
+  <script defer src="js/core/store.js"></script>
+  <script defer src="js/core/simulators-foundation.js"></script>
+  <script defer src="js/core/simulators-production.js"></script>
+  <script defer src="js/core/simulators-scale.js"></script>
+  <script defer src="js/ui/portal-ui.js"></script>
+  <script defer src="js/ui/labs-ui.js"></script>
+</body>
+</html>

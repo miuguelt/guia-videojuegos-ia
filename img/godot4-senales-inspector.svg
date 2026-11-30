@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Dos formas seguras de conectar señales en Godot 4: desde la pestaña Nodo y Señales body_entered en el editor, o mediante .connect y @export en GDScript sin rutas get_node frágiles">
+  <rect width="960" height="540" rx="20" fill="#f6f8f5"/>
+
+  <text x="480" y="34" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="19" font-weight="700" fill="#1b2a22">Conectar señales en Godot 4 sin rutas get_node frágiles</text>
+  <text x="480" y="56" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#4a5f53">El nodo emisor avisa un evento; el receptor responde sin depender de rutas fijas del árbol</text>
+
+  <!-- Opción A: Pestaña Nodo -> Señales -->
+  <rect x="36" y="76" width="432" height="352" rx="16" fill="#ffffff" stroke="#407156" stroke-width="3"/>
+  <rect x="54" y="92" width="236" height="28" rx="8" fill="#e3efe7" stroke="#407156" stroke-width="1.5"/>
+  <text x="172" y="111" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" font-weight="700" fill="#256445">Opción A · Pestaña Nodo (visual)</text>
+
+  <!-- Paso 1 -->
+  <rect x="54" y="132" width="396" height="56" rx="10" fill="#f6f8f5" stroke="#d0ddd4" stroke-width="2"/>
+  <circle cx="78" cy="160" r="13" fill="#407156"/>
+  <text x="78" y="165" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+  <text x="102" y="154" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" font-weight="700" fill="#1b2a22">Selecciona el nodo emisor en Escena</text>
+  <text x="102" y="174" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#4a5f53">Ejemplo: Cristal (Area2D) o Baliza (Area2D)</text>
+
+  <line x1="252" y1="188" x2="252" y2="206" stroke="#407156" stroke-width="3"/>
+  <polygon points="246,202 252,212 258,202" fill="#407156"/>
+
+  <!-- Paso 2 -->
+  <rect x="54" y="212" width="396" height="82" rx="10" fill="#ebf1ec" stroke="#407156" stroke-width="2"/>
+  <circle cx="78" cy="240" r="13" fill="#407156"/>
+  <text x="78" y="245" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2</text>
+  <text x="102" y="236" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" font-weight="700" fill="#1b2a22">Abre pestaña Nodo → Señales → Area2D</text>
+  <rect x="102" y="248" width="328" height="32" rx="6" fill="#ffffff" stroke="#256445" stroke-width="2"/>
+  <text x="116" y="269" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="700" fill="#256445">body_entered(body: Node2D)</text>
+  <rect x="342" y="253" width="78" height="22" rx="5" fill="#356048"/>
+  <text x="381" y="268" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Conectar</text>
+
+  <line x1="252" y1="294" x2="252" y2="312" stroke="#407156" stroke-width="3"/>
+  <polygon points="246,308 252,318 258,308" fill="#407156"/>
+
+  <!-- Paso 3 -->
+  <rect x="54" y="318" width="396" height="92" rx="10" fill="#1b2a22"/>
+  <circle cx="78" cy="342" r="13" fill="#6ec498"/>
+  <text x="78" y="347" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b2a22">3</text>
+  <text x="102" y="346" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Godot crea la función en el receptor:</text>
+  <text x="70" y="372" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#6ee7b7">func _on_cristal_body_entered(body: Node2D) -&gt; void:</text>
+  <text x="70" y="392" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#e6efe9">    if body.is_in_group("jugador"): sumar_cristal()</text>
+
+  <!-- Opción B: Por código .connect() -->
+  <rect x="492" y="76" width="432" height="352" rx="16" fill="#e3efe7" stroke="#2d533e" stroke-width="3"/>
+  <rect x="510" y="92" width="280" height="28" rx="8" fill="#ffffff" stroke="#256445" stroke-width="1.5"/>
+  <text x="650" y="111" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" font-weight="700" fill="#256445">Opción B · Por código con .connect()</text>
+
+  <rect x="510" y="132" width="396" height="202" rx="10" fill="#1b2a22"/>
+  <text x="526" y="158" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#a6bbb0"># Referencia segura desde el Inspector:</text>
+  <text x="526" y="180" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="700" fill="#fcd34d">@export var baliza: Area2D</text>
+  <text x="526" y="210" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#6ee7b7">func _ready() -&gt; void:</text>
+  <text x="526" y="232" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#ffffff">    baliza.body_entered.connect(_al_tocar_baliza)</text>
+  <text x="526" y="264" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#6ee7b7">func _al_tocar_baliza(body: Node2D) -&gt; void:</text>
+  <text x="526" y="286" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#e6efe9">    if body.is_in_group("jugador"):</text>
+  <text x="526" y="308" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#e6efe9">        EstadoJuego.completar_nivel()</text>
+
+  <rect x="510" y="348" width="396" height="62" rx="10" fill="#ffffff" stroke="#256445" stroke-width="2"/>
+  <text x="526" y="372" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" font-weight="700" fill="#256445">Ventaja clave en proyectos con IA</text>
+  <text x="526" y="393" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#1b2a22">Si mueves o renombras un nodo, @export se actualiza solo.</text>
+
+  <!-- Contraste inferior: Evita vs Prefiere -->
+  <rect x="36" y="444" width="432" height="74" rx="12" fill="#fbeaea" stroke="#9e2a2b" stroke-width="2.5"/>
+  <text x="56" y="470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#9e2a2b">Evita rutas frágiles con get_node():</text>
+  <text x="56" y="492" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#1b2a22">get_node("../../UI/HUD/Puntos")</text>
+  <text x="56" y="508" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" fill="#4a5f53">Falla con error nulo en cuanto reorganizas la escena</text>
+
+  <rect x="492" y="444" width="432" height="74" rx="12" fill="#e6f4ec" stroke="#256445" stroke-width="2.5"/>
+  <text x="512" y="470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#256445">Prefiere señal + @export o Autoload:</text>
+  <text x="512" y="492" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#1b2a22">EstadoJuego.cristal_recogido.emit(total)</text>
+  <text x="512" y="508" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" fill="#4a5f53">Cada escena funciona aislada al probar con F6</text>
+</svg>

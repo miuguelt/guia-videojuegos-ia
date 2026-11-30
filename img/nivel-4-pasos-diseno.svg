@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Regla de los 4 pasos de diseño de niveles: 1 Zona segura, 2 Primer reto aislado, 3 Combinación riesgo-recompensa y 4 Clímax y salida">
+  <rect width="960" height="540" rx="20" fill="#f6f8f5"/>
+
+  <text x="480" y="34" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="19" font-weight="700" fill="#1b2a22">Regla de los 4 pasos en Diseño de Niveles (Level Design)</text>
+  <text x="480" y="56" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#4a5f53">Enseñar sin tutoriales largos: cada tramo presenta una idea antes de exigirla bajo presión</text>
+
+  <!-- Paso 1: Zona segura -->
+  <rect x="36" y="76" width="210" height="366" rx="14" fill="#ffffff" stroke="#407156" stroke-width="2.5"/>
+  <rect x="36" y="76" width="210" height="40" rx="12" fill="#e6f4ec"/>
+  <text x="141" y="102" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#256445">1. Zona segura</text>
+
+  <!-- Mini mapa Paso 1 -->
+  <rect x="52" y="130" width="178" height="128" rx="10" fill="#f6f8f5" stroke="#d0ddd4" stroke-width="2"/>
+  <line x1="64" y1="226" x2="218" y2="226" stroke="#407156" stroke-width="4"/>
+  <polygon points="88,226 102,188 116,226" fill="#407156" stroke="#1b2a22" stroke-width="2"/>
+  <circle cx="102" cy="182" r="7" fill="#ffffff" stroke="#1b2a22" stroke-width="2"/>
+  <polygon points="178,194 190,208 178,222 166,208" fill="#38bdf8" stroke="#1b2a22" stroke-width="2"/>
+  <text x="141" y="246" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" font-weight="700" fill="#256445">0 enemigos · camino libre</text>
+
+  <text x="52" y="284" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b2a22">Propósito:</text>
+  <text x="52" y="304" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4a5f53">Probar controles y recoger</text>
+  <text x="52" y="322" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4a5f53">el primer cristal sin riesgo</text>
+  <text x="52" y="340" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4a5f53">ni daño inmediato.</text>
+
+  <rect x="52" y="390" width="178" height="36" rx="8" fill="#ebf1ec"/>
+  <text x="141" y="413" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1b2a22">Inicio en zona_muelle</text>
+
+  <!-- Flecha 1 -> 2 -->
+  <line x1="246" y1="194" x2="256" y2="194" stroke="#407156" stroke-width="3"/>
+  <polygon points="254,188 263,194 254,200" fill="#407156"/>
+
+  <!-- Paso 2: Primer reto aislado -->
+  <rect x="262" y="76" width="210" height="366" rx="14" fill="#ffffff" stroke="#407156" stroke-width="2.5"/>
+  <rect x="262" y="76" width="210" height="40" rx="12" fill="#e3efe7"/>
+  <text x="367" y="102" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b2a22">2. Primer reto aislado</text>
+
+  <!-- Mini mapa Paso 2 -->
+  <rect x="278" y="130" width="178" height="128" rx="10" fill="#f6f8f5" stroke="#d0ddd4" stroke-width="2"/>
+  <line x1="290" y1="226" x2="444" y2="226" stroke="#407156" stroke-width="4"/>
+  <rect x="352" y="188" width="28" height="38" rx="4" fill="#2d533e"/>
+  <circle cx="406" cy="204" r="12" fill="#f59e0b" stroke="#1b2a22" stroke-width="2"/>
+  <line x1="386" y1="176" x2="426" y2="176" stroke="#8a5a19" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <text x="367" y="246" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" font-weight="700" fill="#8a5a19">1 muro o 1 dron lento</text>
+
+  <text x="278" y="284" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b2a22">Propósito:</text>
+  <text x="278" y="304" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4a5f53">Introducir una sola regla</text>
+  <text x="278" y="322" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4a5f53">nueva (cubrirse tras muro</text>
+  <text x="278" y="340" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4a5f53">o esquivar una patrulla).</text>
+
+  <rect x="278" y="390" width="178" height="36" rx="8" fill="#ebf1ec"/>
+  <text x="367" y="413" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1b2a22">Un concepto por tramo</text>
+
+  <!-- Flecha 2 -> 3 -->
+  <line x1="472" y1="194" x2="482" y2="194" stroke="#407156" stroke-width="3"/>
+  <polygon points="480,188 489,194 480,200" fill="#407156"/>
+
+  <!-- Paso 3: Combinación riesgo-recompensa -->
+  <rect x="488" y="76" width="210" height="366" rx="14" fill="#ffffff" stroke="#8a5a19" stroke-width="2.5"/>
+  <rect x="488" y="76" width="210" height="40" rx="12" fill="#fdf4e4"/>
+  <text x="593" y="102" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#8a5a19">3. Riesgo-recompensa</text>
+
+  <!-- Mini mapa Paso 3 -->
+  <rect x="504" y="130" width="178" height="128" rx="10" fill="#f6f8f5" stroke="#d0ddd4" stroke-width="2"/>
+  <line x1="516" y1="226" x2="670" y2="226" stroke="#407156" stroke-width="4"/>
+  <rect x="526" y="178" width="24" height="48" rx="4" fill="#2d533e"/>
+  <circle cx="592" cy="184" r="12" fill="#f59e0b" stroke="#1b2a22" stroke-width="2"/>
+  <polygon points="632,196 644,210 632,224 620,210" fill="#38bdf8" stroke="#1b2a22" stroke-width="2"/>
+  <path d="M556 218 Q592 152 624 198" fill="none" stroke="#256445" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <text x="593" y="246" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" font-weight="700" fill="#0369a1">Cristal en zona vigilada</text>
+
+  <text x="504" y="284" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b2a22">Propósito:</text>
+  <text x="504" y="304" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4a5f53">Combinar muros, ruta del</text>
+  <text x="504" y="322" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4a5f53">dron y premio opcional</text>
+  <text x="504" y="340" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4a5f53">para crear tensión justa.</text>
+
+  <rect x="504" y="390" width="178" height="36" rx="8" fill="#fdf4e4"/>
+  <text x="593" y="413" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#8a5a19">Decisión táctica clara</text>
+
+  <!-- Flecha 3 -> 4 -->
+  <line x1="698" y1="194" x2="708" y2="194" stroke="#407156" stroke-width="3"/>
+  <polygon points="706,188 715,194 706,200" fill="#407156"/>
+
+  <!-- Paso 4: Clímax y salida -->
+  <rect x="714" y="76" width="210" height="366" rx="14" fill="#ffffff" stroke="#256445" stroke-width="2.5"/>
+  <rect x="714" y="76" width="210" height="40" rx="12" fill="#256445"/>
+  <text x="819" y="102" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">4. Clímax y salida</text>
+
+  <!-- Mini mapa Paso 4 -->
+  <rect x="730" y="130" width="178" height="128" rx="10" fill="#f6f8f5" stroke="#d0ddd4" stroke-width="2"/>
+  <line x1="742" y1="226" x2="896" y2="226" stroke="#407156" stroke-width="4"/>
+  <circle cx="774" cy="184" r="11" fill="#f59e0b" stroke="#1b2a22" stroke-width="2"/>
+  <circle cx="814" cy="206" r="11" fill="#9e2a2b" stroke="#1b2a22" stroke-width="2"/>
+  <circle cx="868" cy="196" r="18" fill="#256445" stroke="#1b2a22" stroke-width="2.5"/>
+  <circle cx="868" cy="196" r="7" fill="#facc15"/>
+  <text x="819" y="246" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" font-weight="700" fill="#256445">Baliza final desbloqueada</text>
+
+  <text x="730" y="284" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b2a22">Propósito:</text>
+  <text x="730" y="304" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4a5f53">Poner a prueba todo lo</text>
+  <text x="730" y="322" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4a5f53">aprendido antes de cruzar</text>
+  <text x="730" y="340" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4a5f53">la meta del nivel.</text>
+
+  <rect x="730" y="390" width="178" height="36" rx="8" fill="#e6f4ec"/>
+  <text x="819" y="413" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#256445">Cierre en zona_torre</text>
+
+  <!-- Barra inferior de curva de ritmo -->
+  <rect x="36" y="458" width="888" height="60" rx="12" fill="#ebf1ec" stroke="#407156" stroke-width="2"/>
+  <text x="56" y="484" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" font-weight="700" fill="#1b2a22">Curva de ritmo:</text>
+  <text x="174" y="484" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#256445">Calma (explorar)</text>
+  <text x="310" y="484" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#4a5f53">→</text>
+  <text x="336" y="484" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1b2a22">Dominio (practicar)</text>
+  <text x="482" y="484" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#4a5f53">→</text>
+  <text x="508" y="484" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#8a5a19">Tensión justa (decidir)</text>
+  <text x="676" y="484" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#4a5f53">→</text>
+  <text x="702" y="484" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#256445">Recompensa (superar)</text>
+  <text x="56" y="505" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11.5" fill="#4a5f53">Si el jugador falla en el paso 1, el nivel está mal calibrado; si nunca siente riesgo en el paso 3, el nivel aburre.</text>
+</svg>

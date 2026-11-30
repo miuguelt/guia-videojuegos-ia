@@ -1,0 +1,15 @@
+# Caché interna generada por Godot 4
+.godot/
+*.translation
+
+# Configuraciones locales de exportación y binarios compilados
+export_presets.cfg
+builds/
+*.exe
+*.pck
+*.zip
+*.log
+
+# Temporales de sistema
+.DS_Store
+Thumbs.db

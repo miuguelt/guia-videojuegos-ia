@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 10 · Multijugador Tradicional en Red (Godot 4)</title>
+  <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body data-module-id="10">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+  <div class="portal-shell">
+    <header class="portal-topbar">
+      <div class="topbar-brand">
+        <button type="button" class="btn menu-toggle-btn" data-menu-toggle aria-expanded="false" aria-controls="navegacion-lateral">Menú</button>
+        <a class="topbar-title" href="index.html">Videojuegos desde Cero con IA</a>
+      </div>
+      <div class="topbar-actions">
+        <span class="badge">Avance: <strong data-progress-percent>0 %</strong></span>
+        <button type="button" class="btn" data-theme-toggle aria-pressed="false">Tema: Salvia Clara</button>
+      </div>
+    </header>
+
+    <aside id="navegacion-lateral" class="portal-sidebar" data-sidebar aria-label="Navegación de módulos">
+      <div class="card-subtle">
+        <strong>Tu progreso</strong>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" data-progress-bar style="inline-size: 0%"></div></div>
+        <p>Módulos: <strong data-progress-completed>0 / 11</strong> · Labs: <strong data-progress-labs>0 / 11</strong></p>
+      </div>
+      <nav aria-label="Mapa del curso">
+        <ul class="sidebar-nav">
+          <li><a class="sidebar-link" href="index.html"><span>Inicio · Ruta Completa</span></a></li>
+          <li><a class="sidebar-link" href="primeros-pasos-godot.html"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
+          <li><a class="sidebar-link" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-3-gdd-vertical-slice.html" data-nav-module="3"><span>3. GDD y Corte Vertical</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-4-arte-ui-audio.html" data-nav-module="4"><span>4. Arte, UI y Audio</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-5-entorno-ia-git.html" data-nav-module="5"><span>5. Godot 4, Git e IA</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-6-construccion-centinela.html" data-nav-module="6"><span>6. Construir Centinela</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-7-gamefeel-depuracion.html" data-nav-module="7"><span>7. Game Feel y Debug</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-8-salto-2d-a-3d.html" data-nav-module="8"><span>8. Salto de 2D a 3D</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-9-publicacion-multimotor.html" data-nav-module="9"><span>9. Publicar y Transferir</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link is-active" href="modulo-10-multijugador-red.html" data-nav-module="10" aria-current="page"><span>10. Multijugador en Red</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-11-ia-enemigos-navegacion.html" data-nav-module="11"><span>11. IA de Enemigos</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="glosario.html"><span>Glosario y Errores</span></a></li>
+        </ul>
+      </nav>
+      <button type="button" class="btn" data-reset-progress>Reiniciar progreso</button>
+    </aside>
+
+    <main id="contenido-principal" class="portal-main">
+      <section class="hero-banner">
+        <span class="badge">Módulo 10 de 11 · Juego en red en tiempo real sin blockchain</span>
+        <h1>Multijugador tradicional en Godot 4: RPC, autoridad de servidor y sincronización</h1>
+        <p>Si ya trabajaste APIs web REST o WebSockets, conoces la regla básica: nunca confíes en lo que envía el navegador del usuario. En videojuegos en red ocurre exactamente lo mismo. En este módulo aprendes cómo conectar dos o más jugadores en red local o internet usando <strong>ENetMultiplayerPeer</strong>, <strong>MultiplayerSpawner</strong>, <strong>MultiplayerSynchronizer</strong> y llamadas <code>@rpc</code> seguras.</p>
+        <div class="summary-strip">
+          <strong>En 30 segundos · Qué dominarás en este módulo</strong>
+          <p>Entenderás la diferencia entre autoridad de servidor y cliente, evitarás el saturamiento de red sincronizando a 20 Hz con interpolación, y validarás tu topología multijugador en el Simulador 10.</p>
+        </div>
+      </section>
+
+      <section class="card" data-phase-container>
+        <div class="phase-tabs" role="tablist" aria-label="Fases del Módulo 10" data-phase-tabs>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="true" aria-controls="m10-fase-1">1. Fundamentos de red</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m10-fase-2">2. Deficiente vs. Profesional</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m10-fase-3">3. Taller IA + Simulador 10</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m10-fase-4">4. V.E.R.A. + Evidencia H10</button>
+        </div>
+
+        <div id="m10-fase-1" class="phase-panel" role="tabpanel">
+          <div class="concept-plain-box">
+            <strong>En palabras simples (qué es un «servidor autoritativo» y <code>@rpc</code>)</strong>
+            <p>Cuando dos personas juegan por red, cada computador podría intentar contar sus propios puntos o hacer trampa. Por eso un equipo actúa como <strong>árbitro (servidor autoritativo)</strong>: los demás le avisan «quiero moverme a la derecha» y el árbitro confirma si el movimiento es válido y si alguien tocó un cristal. Una llamada <code>@rpc</code> es simplemente el mensaje que viaja por red para pedir o avisar esa acción.</p>
+          </div>
+          <div class="phase-jump-bar">
+            <span><strong>Pon a prueba tu arquitectura de red:</strong> valida autoridad y tasa de sincronización en el Simulador 10.</span>
+            <button type="button" class="btn btn-primary" data-jump-phase="m10-fase-3">Probar Simulador 10 de Red →</button>
+          </div>
+          <h2>Del backend web al servidor autoritativo de juego</h2>
+          <p>En una aplicación web, el servidor valida el pago y el saldo en la base de datos. En un videojuego multijugador, el <strong>anfitrión o servidor dedicado</strong> cumple ese mismo papel: es el único dueño de las vidas, los cristales disponibles y las colisiones reales.</p>
+          <ol class="steps-list">
+            <li><strong>Peer de transporte (<code>ENetMultiplayerPeer</code>):</strong> abre un puerto UDP liviano para crear servidor (<code>create_server</code>) o conectar clientes (<code>create_client</code>) con mínima latencia.</li>
+            <li><strong><code>MultiplayerSpawner</code>:</strong> replica automáticamente las escenas de jugadores nuevos hacia todos los clientes conectados sin duplicar código manual.</li>
+            <li><strong><code>MultiplayerSynchronizer</code>:</strong> envía posición y animación a una tasa controlada (por ejemplo <code>20 Hz</code>) mientras cada cliente interpola el movimiento visual entre paquetes.</li>
+            <li><strong>Anotación <code>@rpc</code>:</strong> permite invocar funciones remotas solo cuando el servidor autoriza la acción, separando entradas del jugador de efectos confirmados.</li>
+          </ol>
+
+          <figure class="figure-slot">
+            <svg role="img" aria-label="Flujo de red: Cliente envía intención de movimiento al Servidor Autoritativo, el Servidor valida cristales y vidas, y difunde estado a 20 Hz" viewBox="0 0 840 175">
+              <rect x="10" y="25" width="185" height="120" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+              <text x="24" y="56" fill="var(--accent-strong)" font-size="13" font-weight="700">1. Cliente Jugador</text>
+              <text x="24" y="84" fill="var(--text-main)" font-size="12">Lee teclado WASD y</text>
+              <text x="24" y="104" fill="var(--text-main)" font-size="12">envía input al servidor</text>
+              <line x1="195" y1="85" x2="235" y2="85" stroke="var(--accent)" stroke-width="2.5"></line>
+
+              <rect x="235" y="20" width="235" height="130" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+              <text x="252" y="52" fill="var(--accent-strong)" font-size="13" font-weight="700">2. Servidor Autoritativo</text>
+              <text x="252" y="80" fill="var(--text-main)" font-size="12">• Mueve CharacterBody2D</text>
+              <text x="252" y="102" fill="var(--text-main)" font-size="12">• Valida @rpc de cristal</text>
+              <text x="252" y="124" fill="var(--text-main)" font-size="12">• Actualiza vidas y puntaje</text>
+              <line x1="470" y1="85" x2="510" y2="85" stroke="var(--ok)" stroke-width="2.5"></line>
+
+              <rect x="510" y="25" width="315" height="120" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"></rect>
+              <text x="526" y="56" fill="var(--ok)" font-size="13" font-weight="700">3. Difusión a 20 Hz + Interpolación</text>
+              <text x="526" y="84" fill="var(--text-main)" font-size="12">MultiplayerSynchronizer replica</text>
+              <text x="526" y="104" fill="var(--text-main)" font-size="12">posición suave a todos los clientes</text>
+            </svg>
+            <figcaption>Diagrama 10.1. El cliente propone entradas; únicamente el servidor confirma cambios de estado.</figcaption>
+          </figure>
+
+          <div class="callout callout-warn">
+            <h3>Cuándo NO usar multijugador en tiempo real desde el día 1</h3>
+            <p><strong>No agregues red en el primer prototipo de un curso inicial.</strong> Construye primero el núcleo jugable local (Módulos 1–7) y valida que la mecánica sea divertida en una sola pantalla antes de sumar sincronización por red.</p>
+          </div>
+
+          <details class="accordion-card">
+            <summary>Anatomía de <code>@rpc</code> y cómo probar 2 jugadores en un solo computador</summary>
+            <p>Una etiqueta <code>@rpc</code> en GDScript marca una función para ejecutarse a través de la red. Sus dos parámetros más importantes dicen <strong>quién puede llamarla</strong> y <strong>si requiere confirmación</strong>:</p>
+            <ul>
+              <li><code>@rpc("any_peer", "call_local", "reliable")</code>: cualquier cliente puede solicitar una acción (por ejemplo, enviar su dirección o pedir abrir una puerta), pero dentro de esa función el servidor verifica <code>if not multiplayer.is_server(): return</code> antes de cambiar puntajes o inventario.</li>
+              <li><code>@rpc("authority", "call_local", "reliable")</code>: solo el anfitrión/servidor puede emitirla (por ejemplo, anunciar que un jugador ganó o descontó una vida) y todos los clientes la obedecen.</li>
+              <li><strong>Probar en tu mismo computador:</strong> en Godot abre el menú <code>Depurar → Ejecutar múltiples instancias</code> y elige <strong>2 instancias</strong>. Al presionar <code>F5</code> se abrirán dos ventanas: en una seleccionas <em>Crear partida (Anfitrión)</em> en <code>127.0.0.1</code> y en la otra seleccionas <em>Unirse</em> al mismo puerto.</li>
+            </ul>
+          </details>
+
+          <section class="quiz-card" data-quiz-block aria-labelledby="m10-quiz-titulo">
+            <h3 id="m10-quiz-titulo">Comprobación rápida · 3 preguntas antes de pasar a la comparación</h3>
+            <div class="quiz-question" data-quiz-question data-correct="1">
+              <p><strong>1. En una arquitectura con servidor autoritativo, ¿quién decide de verdad si el jugador recogió un cristal o recibió daño?</strong></p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="Si cada cliente decidiera su puntaje sin validación, bastaría modificar el cliente para hacer trampa.">El cliente que presiona la tecla más rápido.</button>
+                <button type="button" class="btn" data-quiz-option data-why="Correcto: los clientes proponen entradas, pero solo el nodo donde multiplayer.is_server() es verdadero confirma colisiones, cristales y vidas.">El servidor/anfitrión validando con <code>multiplayer.is_server()</code>.</button>
+                <button type="button" class="btn" data-quiz-option data-why="El HUD solamente muestra en pantalla el estado que recibe; no gobierna la lógica de red.">El nodo HUD de cada jugador.</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="quiz-question" data-quiz-question data-correct="0">
+              <p><strong>2. ¿Para qué sirve el nodo <code>MultiplayerSynchronizer</code> en Godot 4?</strong></p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="Correcto: replica propiedades declaradas como position o velocidad a una tasa configurable (por ejemplo 20 Hz) entre el dueño y los demás clientes.">Para replicar automáticamente propiedades como posición o animación cada cierta cantidad de hercios.</button>
+                <button type="button" class="btn" data-quiz-option data-why="La carga de escenarios .tscn la gestionan SceneTree y MultiplayerSpawner, no el sincronizador de propiedades.">Para descargar mapas completos desde internet.</button>
+                <button type="button" class="btn" data-quiz-option data-why="El emparejamiento en tiendas o lobbies requiere APIs externas o servidores dedicados.">Para publicar juegos automáticamente en Steam.</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="quiz-question" data-quiz-question data-correct="2">
+              <p><strong>3. ¿Cómo puedes probar un modo multijugador local en Godot sin necesitar dos computadores físicos?</strong></p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="Duplicar carpetas a mano desincroniza tu proyecto y no conecta las ventanas por sí solo.">Copiando el proyecto completo a una memoria USB.</button>
+                <button type="button" class="btn" data-quiz-option data-why="Un export HTML5 estático en navegador no actúa como herramienta rápida de depuración simultánea del editor.">Abriendo dos pestañas del Bloc de notas.</button>
+                <button type="button" class="btn" data-quiz-option data-why="Correcto: Godot permite lanzar 2 o más ventanas desde Depurar → Ejecutar múltiples instancias apuntando a 127.0.0.1.">Activando <code>Depurar → Ejecutar múltiples instancias</code> (2 ventanas en <code>127.0.0.1</code>).</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="lab-result" data-quiz-summary data-state="reset" role="status"><p>Responde las 3 preguntas para verificar tu comprensión del módulo.</p></div>
+          </section>
+        </div>
+
+        <div id="m10-fase-2" class="phase-panel" role="tabpanel" hidden>
+          <h2>Comparativa: Autoridad en el cliente vs. Servidor autoritativo</h2>
+          <div class="grid-two">
+            <article class="card-subtle">
+              <span class="badge badge-err">Enfoque deficiente (antipatrón)</span>
+              <h3>Confiar en <code>@rpc("any_peer")</code> para sumar puntaje o vida</h3>
+              <p>Causa del fallo: cualquier cliente modificado puede enviar una llamada remota declarando que recogió 500 cristales sin moverse del punto inicial, ni siquiera estando cerca del objeto.</p>
+            </article>
+            <article class="card-subtle">
+              <span class="badge badge-ok">Enfoque profesional recomendado</span>
+              <h3>Validación en servidor con <code>multiplayer.is_server()</code></h3>
+              <p>Resultado observable: solo el servidor evalúa colisiones contra <code>Area2D</code> de cristales, verifica distancia y descuenta vidas cuando un dron toca a un jugador.</p>
+            </article>
+          </div>
+          <figure class="figure-slot">
+            <img src="img/m10-multijugador-red.svg" alt="Diagrama de dos clientes conectados por red hacia un anfitrión autoritativo que valida cristales y sincroniza posiciones." />
+            <figcaption>Figura 10.1. Topología estrella con anfitrión autoritativo para sesiones cooperativas de 2 a 4 jugadores.</figcaption>
+          </figure>
+        </div>
+
+        <div id="m10-fase-3" class="phase-panel" role="tabpanel" hidden>
+          <h2>Taller guiado con IA y Simulador 10 de Topología de Red</h2>
+          <div class="ia-lanes">
+            <article class="ia-lane-card is-primary-lane">
+              <span class="badge badge-ok">Carril principal · Agente IA en IDE</span>
+              <p>Abre dos ventanas de Godot desde <em>Depuración → Ejecutar múltiples instancias</em> y pide al agente crear un lobby local en <code>127.0.0.1</code>.</p>
+            </article>
+            <article class="ia-lane-card">
+              <span class="badge">Carril alternativo · Chat web</span>
+              <p>Usa el prompt CRTT+L de abajo para generar el módulo de lobby y revisar cada línea con la lista V.E.R.A.</p>
+            </article>
+          </div>
+
+          <article class="prompt-box">
+            <div class="prompt-box-header">
+              <strong>Prompt CRTT+L · Añadir modo cooperativo local (2 jugadores) a Centinela del Faro</strong>
+              <button type="button" class="btn" data-copy-target="#prompt-m10-1">Copiar prompt</button>
+            </div>
+            <pre><code id="prompt-m10-1">Contexto: Centinela del Faro ya funciona en modo individual en Godot 4.3 con jugador.tscn, cristal_energia.tscn y EstadoJuego.
+Rol: Actúa como ingeniero especialista en redes multijugador en Godot 4.
+Tarea: Propón un lobby mínimo con botones "Crear partida" y "Unirse (127.0.0.1)" usando ENetMultiplayerPeer, un MultiplayerSpawner para jugadores y un MultiplayerSynchronizer a 20 Hz, validando la recolección de cristales únicamente cuando multiplayer.is_server() sea verdadero.
+Tono: Didáctico, paso a paso y en español de Colombia (es-CO).
+Límites: Usa sintaxis oficial de Godot 4 (@rpc y get_multiplayer_authority), nunca NetworkedMultiplayerENet de Godot 3, y no cambies la lógica de guardado JSON local.</code></pre>
+          </article>
+
+          <section class="lab-card" data-classification="simulación" aria-labelledby="lab10-titulo">
+            <div class="lab-header">
+              <h3 id="lab10-titulo">Simulador 10 · Validador de arquitectura multijugador en Godot 4</h3>
+              <span class="badge">Clasificación: simulación</span>
+            </div>
+            <p>Configura la autoridad de red, cantidad de jugadores, frecuencia de envío y validación RPC para comprobar si tu diseño resiste trampas y latencia.</p>
+            <div class="grid-two">
+              <div class="lab-field">
+                <label for="lab10-authority">Quién decide vidas, colisiones y cristales</label>
+                <select id="lab10-authority">
+                  <option value="">-- Selecciona --</option>
+                  <option value="servidor" selected>Servidor / Anfitrión autoritativo</option>
+                  <option value="cliente">Cada cliente decide sus propios datos</option>
+                </select>
+              </div>
+              <div class="lab-field">
+                <label for="lab10-players">Jugadores simultáneos</label>
+                <input id="lab10-players" type="number" min="1" max="64" value="4" />
+              </div>
+              <div class="lab-field">
+                <label for="lab10-rate">Tasa de sincronización (Hz)</label>
+                <input id="lab10-rate" type="number" min="1" max="144" value="20" />
+              </div>
+              <div class="lab-field">
+                <label><input type="checkbox" id="lab10-rpc" checked /> Validar distancia y existencia en cada <code>@rpc</code> del servidor</label>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="lab10-run">Validar arquitectura de red (válido)</button>
+              <button type="button" class="btn" id="lab10-bad">Probar topología insegura (inválido)</button>
+              <button type="button" class="btn" id="lab10-empty">Probar campos vacíos</button>
+              <button type="button" class="btn" id="lab10-reset" data-lab-reset>Reiniciar</button>
+            </div>
+            <div class="lab-result" data-lab-output data-state="reset" role="status">
+              <strong data-lab-title>Validador multijugador listo</strong>
+              <p data-lab-message>Define autoridad, jugadores y tasa de sincronización para evaluar tu arquitectura.</p>
+              <pre data-lab-extra hidden></pre>
+            </div>
+          </section>
+
+          <section class="exercise-ladder" aria-labelledby="m10-ladder-titulo">
+            <h3 id="m10-ladder-titulo">Escalera de 3 ejercicios · De local a servidor autoritativo</h3>
+            <article class="exercise-step card-subtle">
+              <span class="badge">Ejercicio A · Desarmar el ejemplo</span>
+              <p>Inspecciona <code class="tech-value">centinela-del-faro/scripts/nivel_base.gd</code> y <code class="tech-value">scripts/autoload/estado_juego.gd</code>: señala qué tres acciones (<code>_al_recolectar_cristal</code>, <code>aplicar_dano</code>, <code>completar_nivel</code>) deberían quedar protegidas detrás de <code>if not multiplayer.is_server(): return</code> al pasar a red.</p>
+              <details class="solution-details">
+                <summary>Ver solución explicada (Ejercicio A)</summary>
+                <p>Las tres acciones alteran reglas críticas de partida (puntaje, vidas restantes y transición de victoria). En modo red, únicamente el nodo anfitrión debe ejecutar <code>EstadoJuego.sumar_cristal()</code>, <code>EstadoJuego.aplicar_dano()</code> y <code>EstadoJuego.completar_nivel()</code> después de validar <code>if not multiplayer.is_server(): return</code>; los clientes se limitan a recibir las señales sincronizadas para actualizar su <code>HUD</code>.</p>
+              </details>
+            </article>
+            <article class="exercise-step card-subtle">
+              <span class="badge badge-warn">Ejercicio B · Modificar con pistas (completa el prompt CRTT+L)</span>
+              <p>Completa la <strong>Tarea</strong> y los <strong>Límites</strong> para blindar un <code>@rpc</code> de recolección contra clientes tramposos:</p>
+              <pre><code id="prompt-m10-exb">Contexto: En Centinela del Faro cooperativo (Godot 4.3) el cliente envía su entrada y el anfitrión usa ENetMultiplayerPeer.
+Rol: Actúa como ingeniero de seguridad y redes en Godot 4.
+Tarea: [Completa aquí: pide añadir una validación en el servidor que compruebe distancia máxima al cristal antes de emitir la confirmación @rpc].
+Tono: Técnico, claro y en español de Colombia (es-CO).
+Límites: [Completa aquí: prohíbe confiar en puntajes enviados por el cliente y exige mantener la tasa de MultiplayerSynchronizer en 20 Hz].</code></pre>
+              <details class="solution-details">
+                <summary>Ver solución modelo del prompt CRTT+L (Ejercicio B)</summary>
+                <p><strong>Tarea modelo:</strong> Refactoriza la recolección de cristales para que el cliente notifique su entrada o posición y el servidor valide con <code>multiplayer.is_server()</code> que la distancia al cristal sea menor o igual a 48 píxeles antes de emitir un <code>@rpc("authority", "call_local", "reliable")</code> de confirmación. <strong>Límites modelo:</strong> Rechaza cualquier parámetro de puntaje enviado por el cliente, conserva el bucle de física en el anfitrión y fija <code>replication_interval = 0.05</code> (20 Hz) en <code>MultiplayerSynchronizer</code>.</p>
+              </details>
+            </article>
+            <article class="exercise-step card-subtle">
+              <span class="badge badge-ok">Ejercicio C · Diseñar la arquitectura de red de tu segundo juego</span>
+              <p>Define en la estación H10 si tu segundo juego propio seguirá como experiencia individual o si añadirá modo cooperativo para 2–4 jugadores con servidor autoritativo, detallando qué replica el <code>MultiplayerSynchronizer</code> y qué valida el anfitrión.</p>
+            </article>
+          </section>
+        </div>
+
+        <div id="m10-fase-4" class="phase-panel" role="tabpanel" hidden>
+          <h2>Verificación V.E.R.A. y Estación H10</h2>
+          <ul class="checklist-stack">
+            <li class="checklist-item"><input type="checkbox" id="chk-m10-v" data-vera-check="m10-v" /><label for="chk-m10-v"><strong>V · Verificar:</strong> Confirmaste que el código usa <code>ENetMultiplayerPeer</code> y <code>@rpc</code> de Godot 4.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m10-e" data-vera-check="m10-e" /><label for="chk-m10-e"><strong>E · Examinar:</strong> Validaste los cuatro estados del Simulador 10 y probaste dos instancias locales si aplicaste el módulo en Godot.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m10-r" data-vera-check="m10-r" /><label for="chk-m10-r"><strong>R · Revisar:</strong> Comprobaste que ningún cliente puede sumar cristales ni vidas sin validación del servidor.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m10-a" data-vera-check="m10-a" /><label for="chk-m10-a"><strong>A · Atribuir:</strong> Documentaste tu decisión de topología de red en la estación H10.</label></li>
+          </ul>
+
+          <div class="evidence-station" data-evidence-station="H10">
+            <strong>Estación de evidencia H10 · Diseño multijugador en red</strong>
+            <div class="lab-field">
+              <label for="note-h10">Explica qué datos controla el servidor y qué interpola el cliente en tu modo multijugador:</label>
+              <textarea id="note-h10" rows="3" data-evidence-note placeholder="Ejemplo: El anfitrión controla cristales y daño con multiplayer.is_server() y sincroniza posiciones a 20 Hz mediante MultiplayerSynchronizer."></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" data-evidence-save>Guardar en Portafolio</button>
+              <span data-evidence-status></span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn" data-toggle-complete>Marcar módulo como completado</button>
+            <a class="btn btn-primary" href="modulo-11-ia-enemigos-navegacion.html">Siguiente: Módulo 11 (IA de Enemigos) →</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="portal-footer">
+        <a class="btn" href="modulo-8-salto-2d-a-3d.html">← Módulo 8 · Salto de 2D a 3D</a>
+        <span class="badge">Flujo recomendado: M8 → M10 → M11 → cierre M9</span>
+        <a class="btn btn-primary" href="modulo-11-ia-enemigos-navegacion.html">Módulo 11 · IA de Enemigos →</a>
+      </footer>
+    </main>
+  </div>
+
+  <script defer src="devbrain-prose.js" data-devbrain-prose-runtime></script>
+  <script defer src="js/data/guide-catalog.js"></script>
+  <script defer src="js/core/store.js"></script>
+  <script defer src="js/core/simulators-foundation.js"></script>
+  <script defer src="js/core/simulators-production.js"></script>
+  <script defer src="js/core/simulators-scale.js"></script>
+  <script defer src="js/core/quiz-engine.js"></script>
+  <script defer src="js/ui/portal-ui.js"></script>
+  <script defer src="js/ui/labs-ui.js"></script>
+  <script defer src="js/ui/quiz-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+{
+  "standard": {
+    "id": "devbrain.educational-guide",
+    "version": "2.4.0"
+  },
+  "guide": {
+    "id": "guia-videojuegos-ia-2026",
+    "title": "Guía Práctica: Creación de Videojuegos desde Cero en la Era de la IA (Centinela del Faro)",
+    "format": "web",
+    "entrypoint": "./index.html",
+    "language": "es-CO",
+    "version": "1.0.0",
+    "servicePort": 34182,
+    "summary": "Portal educativo multipágina offline-first y proyecto base jugable en Godot 4 (Centinela del Faro) diseñado para desarrolladores web acostumbrados a CRUD y bases de datos que desean crear videojuegos 2D y 3D dirigiendo inteligencia artificial con CRTT+L y V.E.R.A."
+  },
+  "curricularAlignment": {
+    "program": {
+      "code": "OPEN-GAMEDEV-AI",
+      "name": "Ruta técnica abierta y autoguiada: De aplicaciones Web/CRUD al desarrollo de videojuegos con Inteligencia Artificial (sin marco institucional SENA)"
+    },
+    "competency": {
+      "code": "COMP-GAMEDEV-IA-01",
+      "name": "Diseñar, prototipar, construir, depurar, escalar a 3D y publicar videojuegos completos dirigiendo asistentes de inteligencia artificial mediante arquitectura modular y verificación rigurosa"
+    },
+    "learningResults": [
+      {
+        "code": "RAP-01",
+        "name": "Traducir el modelo mental de aplicaciones web/CRUD al bucle de juego en tiempo real (60 FPS y deltaTime) y seleccionar entre 8 motores libres y privativos según requerimientos y compatibilidad con IA."
+      },
+      {
+        "code": "RAP-02",
+        "name": "Formular un GDD de una página con corte vertical acotado, definir una dirección híbrida de arte 2D/3D y audio libre de inconsistencias, y preparar un entorno seguro con Git, PROJECT_CONTEXT.md, CRTT+L y V.E.R.A."
+      },
+      {
+        "code": "RAP-03",
+        "name": "Construir y depurar de principio a fin el proyecto jugable Centinela del Faro en Godot 4 mediante micro-hitos guiados por IA, incorporando señales, máquina de estados, HUD, audio, guardado JSON y game feel."
+      },
+      {
+        "code": "RAP-04",
+        "name": "Proyectar la arquitectura del juego base hacia entornos 3D optimizados, empaquetar compilaciones multiplataforma y traducir mecánicas a Unity, Unreal Engine 5, Phaser 3 y nuevos géneros."
+      }
+    ]
+  },
+  "duration": {
+    "recommendedTotalHours": "30 horas",
+    "hours": 30
+  },
+  "project": {
+    "caseStudy": "Centinela del Faro: aventura de acción 2D con vista superior (Top-Down) en dos zonas costeras con cristales de energía, drones patrulleros, HUD, audio local y guardado en JSON",
+    "challenge": "Pasar desde nivel cero en videojuegos —apoyándose en lógica web previa— a dirigir un agente de IA para construir, probar, pulir y exportar Centinela del Faro en Godot 4 sin escribir código manual desde cero, consolidando un molde reutilizable para cualquier juego y motor.",
+    "finalProduct": "Proyecto jugable centinela-del-faro/ completo en Godot 4.3+ (2 niveles, escenas .tscn, scripts GDScript 4, sprites PNG y audio WAV locales) junto con los 9 hitos verificados en el Portafolio de Evidencias.",
+    "deliverablesRegistry": "deliverables.registry.json",
+    "checkpoints": [
+      {
+        "id": "CP-01",
+        "name": "Módulo 1 · Del CRUD al Game Loop",
+        "evidence": "H01",
+        "criterion": "Distingue ciclo petición-respuesta frente a bucle de 60 FPS, comprende deltaTime y valida estabilidad de movimiento entre monitores en el Simulador 1."
+      },
+      {
+        "id": "CP-02",
+        "name": "Módulo 2 · Comparativa de 8 Motores del Mercado",
+        "evidence": "H02",
+        "criterion": "Evalúa ventajas, debilidades, licencias y compatibilidad con IA de los 4 motores libres y 4 privativos, generando un ADR técnico en el Simulador 2."
+      },
+      {
+        "id": "CP-03",
+        "name": "Módulo 3 · Diseño Mínimo (GDD) y Vertical Slice",
+        "evidence": "H03",
+        "criterion": "Redacta un GDD de 1 página con bucle central y condiciones de victoria/derrota acotadas, rechazando desbordamientos de alcance en el Simulador 3."
+      },
+      {
+        "id": "CP-04",
+        "name": "Módulo 4 · Arte, Interfaz y Audio Híbrido",
+        "evidence": "H04",
+        "criterion": "Define una ruta coherente de sprites y sonido combinando IA y bibliotecas gratuitas verificadas, evitando mezclas inconsistentes en el Simulador 4."
+      },
+      {
+        "id": "CP-05",
+        "name": "Módulo 5 · Entorno Godot 4, Git, CRTT+L y V.E.R.A.",
+        "evidence": "H05",
+        "criterion": "Configura workspace con Git y PROJECT_CONTEXT.md y redacta instrucciones completas CRTT+L auditadas en el Simulador 5."
+      },
+      {
+        "id": "CP-06",
+        "name": "Módulo 6 · Construcción Guiada de Centinela del Faro",
+        "evidence": "H06",
+        "criterion": "Verifica la jerarquía de nodos, señales, máquina de estados del dron y contrato JSON de guardado en el Simulador 6."
+      },
+      {
+        "id": "CP-07",
+        "name": "Módulo 7 · Game Feel, Pruebas y Depuración con IA",
+        "evidence": "H07",
+        "criterion": "Calibra velocidades y tiempos de invulnerabilidad justos y diagnostica errores de consola de Godot 4 en el Simulador 7."
+      },
+      {
+        "id": "CP-08",
+        "name": "Módulo 8 · El Salto de 2D a 3D",
+        "evidence": "H08",
+        "criterion": "Mapea nodos 2D a sus equivalentes 3D y controla presupuesto de polígonos, luces y formato glTF/.glb en el Simulador 8."
+      },
+      {
+        "id": "CP-09",
+        "name": "Módulo 9 · Publicación y Traducción Multimotor",
+        "evidence": "H09",
+        "criterion": "Completa la lista de publicación en itch.io/PC/Web y genera el plano de transferencia a otro motor o género en el Simulador 9."
+      },
+      {
+        "id": "CP-10",
+        "name": "Módulo 10 · Multijugador Tradicional en Red",
+        "evidence": "H10",
+        "criterion": "Define autoridad de servidor, validación de llamadas @rpc y tasa de sincronización acotada en el Simulador 10."
+      },
+      {
+        "id": "CP-11",
+        "name": "Módulo 11 · IA Táctica de Enemigos y Navegación",
+        "evidence": "H11",
+        "criterion": "Combina NavigationAgent2D, RayCast2D y pausa de alerta justa en el Simulador 11."
+      }
+    ]
+  },
+  "learningSequence": [
+    {
+      "phase": "reflection",
+      "name": "Reflexión: cambio de paradigma CRUD a simulación en tiempo real y mercado de motores",
+      "purpose": "Comprender por qué un videojuego recalcula el mundo 60 veces por segundo y qué criterios definen la elección entre 8 motores libres y privativos en la era de la IA.",
+      "hours": 4
+    },
+    {
+      "phase": "contextualization",
+      "name": "Contextualización: diseño mínimo (GDD), coherencia audiovisual y entorno gobernado por IA",
+      "purpose": "Acotar ideas a un corte vertical construible, evitar el efecto Frankenstein en arte/sonido y preparar Godot 4, Git, CRTT+L y V.E.R.A.",
+      "hours": 6
+    },
+    {
+      "phase": "appropriation",
+      "name": "Apropiación: construcción incremental de Centinela del Faro y depuración con IA",
+      "purpose": "Ensamblar jugador, colisiones, cristales, drones con IA de patrulla, HUD, audio, dos niveles, guardado JSON y pulido jugable mediante micro-hitos.",
+      "hours": 9
+    },
+    {
+      "phase": "transfer",
+      "name": "Transferencia: salto al 3D, publicación real y adaptación a otros motores y géneros",
+      "purpose": "Proyectar las mecánicas hacia entornos 3D, exportar compilaciones jugables y adaptar el molde base a Unity, Unreal Engine 5, Phaser 3 o nuevos géneros.",
+      "hours": 5
+    }
+  ],
+  "evidence": {
+    "knowledge": [
+      "Tabla de traducción de conceptos Web/CRUD a bucle de juego (H01)",
+      "Registro de decisión técnica comparando los 8 motores del mercado (H02)",
+      "Mapa de equivalencias de arquitectura 2D a 3D y presupuesto gráfico (H08)"
+    ],
+    "performance": [
+      "GDD de 1 página con corte vertical acotado (H03)",
+      "Especificación coherente de estilo visual, licencias y audio (H04)",
+      "Workspace inicializado con Git, PROJECT_CONTEXT.md y prompts CRTT+L (H05)",
+      "Calibración de balance jugable y diagnóstico de errores con V.E.R.A. (H07)"
+    ],
+    "product": [
+      "Proyecto jugable Centinela del Faro en Godot 4 con dos niveles y guardado JSON (H06)",
+      "Lista de publicación verificada y plano de transferencia multimotor consolidado en el Portafolio de Evidencias (H09)"
+    ]
+  },
+  "assessment": {
+    "instruments": [
+      "9 simuladores interactivos con evaluación determinista en 4 estados (válido, inválido, vacío y reinicio)",
+      "Listas de verificación V.E.R.A. integradas en la Fase 4 de cada módulo",
+      "Proyecto verificable en Godot 4 (centinela-del-faro/) con pruebas de integridad de escenas, scripts y activos",
+      "Portafolio de Evidencias consolidado y exportable en Markdown desde el navegador"
+    ]
+  },
+  "glossary": [
+    { "term": "Game Loop", "meaning": "Bucle infinito que lee entradas, actualiza lógica física y dibuja fotogramas decenas de veces por segundo." },
+    { "term": "FPS", "meaning": "Fotogramas por segundo; número de veces que el juego actualiza pantalla en un segundo." },
+    { "term": "deltaTime", "meaning": "Tiempo transcurrido desde el último fotograma; garantiza misma velocidad en cualquier monitor." },
+    { "term": "Escena (.tscn)", "meaning": "Árbol modular de nodos reutilizables en Godot, equivalente a un componente compuesto en web." },
+    { "term": "Nodo", "meaning": "Unidad básica en Godot con una responsabilidad específica (cuerpo físico, imagen, cámara o sonido)." },
+    { "term": "Señal (Signal)", "meaning": "Evento desacoplado que un nodo emite cuando algo ocurre, similar a un EventEmitter en frontend." },
+    { "term": "CharacterBody2D", "meaning": "Nodo de Godot 4 diseñado para personajes controlados por el jugador o enemigos que chocan con muros." },
+    { "term": "Area2D", "meaning": "Región detectora de superposiciones para objetos recolectables, portales o zonas de daño." },
+    { "term": "StaticBody2D", "meaning": "Cuerpo físico inmóvil para paredes, suelos y obstáculos sólidos del escenario." },
+    { "term": "HUD", "meaning": "Capa fija en pantalla (CanvasLayer) que muestra vidas, cristales recolectados, objetivo y pausa." },
+    { "term": "Sprite Sheet", "meaning": "Imagen única con múltiples cuadros de animación o piezas organizadas en cuadrícula." },
+    { "term": "Tilemap", "meaning": "Sistema de rejilla que permite construir mapas grandes reutilizando baldosas de una sola hoja." },
+    { "term": "Máquina de estados (FSM)", "meaning": "Patrón que organiza el comportamiento de entidades en estados excluyentes como Patrulla, Persecución y Retorno." },
+    { "term": "Vertical Slice", "meaning": "Porción pequeña pero completa del juego con todas sus mecánicas esenciales funcionando juntas." },
+    { "term": "GDD", "meaning": "Documento conciso que fija reglas, bucle central, cámara y alcance antes de pedir código a la IA." },
+    { "term": "Game Feel", "meaning": "Sensación física de respuesta al jugar lograda con retroalimentación visual, sonora, cámara y tiempos justos." },
+    { "term": "Autoload (Singleton)", "meaning": "Nodo global que permanece vivo al cambiar entre niveles para conservar puntajes y guardado." },
+    { "term": "glTF / .glb", "meaning": "Formato abierto estándar recomendado para importar modelos, materiales y animaciones 3D en motores modernos." },
+    { "term": "CRTT+L", "meaning": "Método canónico de redacción de prompts: Contexto, Rol, Tarea, Tono y Límites." },
+    { "term": "V.E.R.A.", "meaning": "Protocolo humano posterior para Verificar, Examinar con pruebas, Revisar calidad/licencias y Atribuir cambios." }
+  ],
+  "sources": [
+    {
+      "title": "Godot Engine 4.3+ Official Documentation",
+      "locator": "https://docs.godotengine.org/en/stable/",
+      "use": "Contrato técnico de nodos 2D/3D, GDScript 4, señales, guardado en user:// y exportación multiplataforma."
+    },
+    {
+      "title": "Unity User Manual & Licensing Overview",
+      "locator": "https://docs.unity3d.com/Manual/index.html",
+      "use": "Referencia de flujo en C#, requisitos de editor y criterios de comparación comercial."
+    },
+    {
+      "title": "Unreal Engine 5 Documentation",
+      "locator": "https://dev.epicgames.com/documentation/en-us/unreal-engine/",
+      "use": "Referencia de capacidades 3D avanzadas, Blueprints, C++ y requisitos de hardware."
+    },
+    {
+      "title": "Phaser 3 Documentation & GDevelop / Bevy / GameMaker / Construct 3 References",
+      "locator": "https://phaser.io/docs",
+      "use": "Contraste técnico de motores web nativos, visuales sin código y arquitectura ECS en Rust."
+    },
+    {
+      "title": "Canon Oficial de Prompts DevBrain (CRTT+L y V.E.R.A.)",
+      "locator": "_core/knowledge_base/PROMPT_ENGINEERING_CANON.md",
+      "use": "Gobernanza única para redactar instrucciones a asistentes de IA y auditar sus entregas."
+    }
+  ]
+}

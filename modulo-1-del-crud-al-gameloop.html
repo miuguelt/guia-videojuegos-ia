@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 1 · Del CRUD al Game Loop</title>
+  <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body data-module-id="1">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+  <div class="portal-shell">
+    <header class="portal-topbar">
+      <div class="topbar-brand">
+        <button type="button" class="btn menu-toggle-btn" data-menu-toggle aria-expanded="false" aria-controls="navegacion-lateral">Menú</button>
+        <a class="topbar-title" href="index.html">Videojuegos desde Cero con IA</a>
+      </div>
+      <div class="topbar-actions">
+        <span class="badge">Avance: <strong data-progress-percent>0 %</strong></span>
+        <button type="button" class="btn" data-theme-toggle aria-pressed="false">Tema: Salvia Clara</button>
+      </div>
+    </header>
+
+    <aside id="navegacion-lateral" class="portal-sidebar" data-sidebar aria-label="Navegación de módulos">
+      <div class="card-subtle">
+        <strong>Tu progreso</strong>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" data-progress-bar style="inline-size: 0%"></div></div>
+        <p>Módulos: <strong data-progress-completed>0 / 11</strong> · Labs: <strong data-progress-labs>0 / 11</strong></p>
+      </div>
+      <nav aria-label="Mapa del curso">
+        <ul class="sidebar-nav">
+          <li><a class="sidebar-link" href="index.html"><span>Inicio · Ruta Completa</span></a></li>
+          <li><a class="sidebar-link" href="primeros-pasos-godot.html"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
+          <li><a class="sidebar-link is-active" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1" aria-current="page"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-3-gdd-vertical-slice.html" data-nav-module="3"><span>3. GDD y Corte Vertical</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-4-arte-ui-audio.html" data-nav-module="4"><span>4. Arte, UI y Audio</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-5-entorno-ia-git.html" data-nav-module="5"><span>5. Godot 4, Git e IA</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-6-construccion-centinela.html" data-nav-module="6"><span>6. Construir Centinela</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-7-gamefeel-depuracion.html" data-nav-module="7"><span>7. Game Feel y Debug</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-8-salto-2d-a-3d.html" data-nav-module="8"><span>8. Salto de 2D a 3D</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-9-publicacion-multimotor.html" data-nav-module="9"><span>9. Publicar y Transferir</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-10-multijugador-red.html" data-nav-module="10"><span>10. Multijugador en Red</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-11-ia-enemigos-navegacion.html" data-nav-module="11"><span>11. IA de Enemigos</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="glosario.html"><span>Glosario y Errores</span></a></li>
+        </ul>
+      </nav>
+      <button type="button" class="btn" data-reset-progress>Reiniciar progreso</button>
+    </aside>
+
+    <main id="contenido-principal" class="portal-main">
+      <section class="hero-banner">
+        <span class="badge">Módulo 1 de 11 · Cambio de paradigma mental</span>
+        <h1>Cómo funciona un videojuego por dentro si vienes del desarrollo web CRUD</h1>
+        <p>En una aplicación web de gestión el sistema permanece en reposo hasta que alguien presiona un botón y dispara una petición HTTP contra la base de datos. Un videojuego funciona al revés: ejecuta un ciclo continuo decenas de veces por segundo para simular movimiento, física, colisiones, enemigos y sonido aunque no toques ninguna tecla.</p>
+        <div class="summary-strip">
+          <strong>En 30 segundos · Qué dominarás en este módulo</strong>
+          <p>Entenderás qué es el <em>Game Loop</em> a 60 FPS, para qué sirve <code>deltaTime</code>, qué reemplaza al DOM y a SQL dentro de un juego, y comprobarás en vivo qué ocurre cuando un movimiento olvida el tiempo entre fotogramas.</p>
+        </div>
+      </section>
+
+      <section class="card" data-phase-container>
+        <div class="phase-tabs" role="tablist" aria-label="Fases del Módulo 1" data-phase-tabs>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="true" aria-controls="m1-fase-1">1. Fundamentos y decisión</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m1-fase-2">2. Deficiente vs. Profesional</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m1-fase-3">3. Taller IA + Simulador</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m1-fase-4">4. Verificación V.E.R.A.</button>
+        </div>
+
+        <div id="m1-fase-1" class="phase-panel" role="tabpanel">
+          <div class="concept-plain-box">
+            <strong>En palabras simples (antes de ver código)</strong>
+            <p>Un <strong>fotograma</strong> es una foto de la pantalla. Un videojuego dibuja 60 fotos por segundo (60 FPS) como un folioscopio animado: en cada foto mira qué tecla tienes hundida, mueve a la guardiana unos milímetros según el tiempo transcurrido (<code>deltaTime</code>), revisa si chocó con un muro o un cristal y actualiza el dibujo. Por eso el juego sigue vivo aunque no hagas clic.</p>
+          </div>
+          <div class="phase-jump-bar">
+            <span><strong>¿Quieres comprobarlo ahora?</strong> Mira la carrera en vivo entre 30, 60 y 144 FPS en el Simulador 1.</span>
+            <button type="button" class="btn btn-primary" data-jump-phase="m1-fase-3">Probar Simulador 1 en vivo →</button>
+          </div>
+          <h2>Tu experiencia web traducida a videojuegos</h2>
+          <p>No empiezas en blanco: casi toda pieza de un videojuego tiene un equivalente directo en desarrollo web tradicional. Observa esta traducción antes de tocar un motor:</p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Concepto en Web / CRUD</th>
+                  <th>Equivalente en Videojuegos</th>
+                  <th>Cómo vive en <em>Centinela del Faro</em></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Petición HTTP por clic del usuario</td>
+                  <td><strong>Game Loop (60 FPS)</strong></td>
+                  <td><code>_physics_process(delta)</code> recalcula mundo y controles 60 veces por segundo.</td>
+                </tr>
+                <tr>
+                  <td>Base de datos PostgreSQL / MySQL</td>
+                  <td><strong>Estado en RAM + Archivo JSON</strong></td>
+                  <td>Las vidas y cristales viven en memoria (<code>EstadoJuego</code>) y se guardan en <code>user://save.json</code>.</td>
+                </tr>
+                <tr>
+                  <td>Componentes React / etiquetas DOM</td>
+                  <td><strong>Árbol de Escenas y Nodos</strong></td>
+                  <td><code>jugador.tscn</code> agrupa cuerpo físico, imagen PNG, colisión y cámara.</td>
+                </tr>
+                <tr>
+                  <td>EventEmitter / Webhooks internos</td>
+                  <td><strong>Señales (<em>Signals</em>)</strong></td>
+                  <td>El cristal emite <code>recolectado</code> sin saber cómo está programado el HUD.</td>
+                </tr>
+                <tr>
+                  <td>Barra fija CSS (<code>position: fixed</code>)</td>
+                  <td><strong>HUD en <code>CanvasLayer</code></strong></td>
+                  <td>Muestra vidas, cristales y pausa sobre la cámara del juego.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Los cuatro pasos de cada fotograma (Game Loop)</h3>
+          <figure class="figure-slot">
+            <svg role="img" aria-label="Ciclo continuo de cuatro fases en cada fotograma: leer entrada, actualizar lógica con deltaTime, resolver colisiones y renderizar pantalla y audio" viewBox="0 0 840 185">
+              <rect x="10" y="30" width="185" height="120" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+              <text x="26" y="64" fill="var(--accent-strong)" font-size="13" font-weight="700">1. Leer entrada</text>
+              <text x="26" y="92" fill="var(--text-main)" font-size="12">Teclado, mouse o</text>
+              <text x="26" y="112" fill="var(--text-main)" font-size="12">control en ese instante</text>
+              <line x1="195" y1="90" x2="220" y2="90" stroke="var(--accent)" stroke-width="2.5"></line>
+
+              <rect x="220" y="30" width="190" height="120" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+              <text x="236" y="64" fill="var(--accent-strong)" font-size="13" font-weight="700">2. Lógica + deltaTime</text>
+              <text x="236" y="92" fill="var(--text-main)" font-size="12">Mover jugador y drones</text>
+              <text x="236" y="112" fill="var(--text-main)" font-size="12">según el tiempo real</text>
+              <line x1="410" y1="90" x2="435" y2="90" stroke="var(--accent)" stroke-width="2.5"></line>
+
+              <rect x="435" y="30" width="185" height="120" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+              <text x="451" y="64" fill="var(--accent-strong)" font-size="13" font-weight="700">3. Físicas y señales</text>
+              <text x="451" y="92" fill="var(--text-main)" font-size="12">Muros, recolección</text>
+              <text x="451" y="112" fill="var(--text-main)" font-size="12">y daño al tocar dron</text>
+              <line x1="620" y1="90" x2="645" y2="90" stroke="var(--ok)" stroke-width="2.5"></line>
+
+              <rect x="645" y="30" width="185" height="120" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"></rect>
+              <text x="661" y="64" fill="var(--ok)" font-size="13" font-weight="700">4. Dibujar y sonar</text>
+              <text x="661" y="92" fill="var(--text-main)" font-size="12">Actualizar sprites,</text>
+              <text x="661" y="112" fill="var(--text-main)" font-size="12">HUD y efectos WAV</text>
+            </svg>
+            <figcaption>Diagrama 1.1. En un juego a 60 FPS este ciclo completo se repite cada 16,6 milisegundos.</figcaption>
+          </figure>
+
+          <div class="callout callout-warn">
+            <h3>Cuándo NO usar una base de datos SQL en un videojuego</h3>
+            <p><strong>No montes PostgreSQL ni APIs REST</strong> para guardar la posición del personaje por cuadro ni el avance de un juego de un jugador. Mover consultas de red dentro del bucle de 60 FPS congela la pantalla. Usa memoria rápida durante la partida y un archivo local JSON (como <code>user://save.json</code>) al completar zonas o pausar; reserva servidores remotos solo para multijugador en línea o tablas de récords globales.</p>
+          </div>
+
+          <details class="accordion-card">
+            <summary>Coordenadas 2D y vectores: dónde está (0, 0) y por qué la diagonal no debe ir más rápido</summary>
+            <p>En diseño web o tablas de datos rara vez piensas en píxeles de pantalla como ejes matemáticos. En Godot 2D, la esquina <strong>superior izquierda es <code>(0, 0)</code></strong>: avanzar a la derecha suma en <code>X</code> y bajar suma en <code>Y</code> (al revés que en el colegio).</p>
+            <p>Si presionas Derecha y Abajo al mismo tiempo sin normalizar el vector, sumas <code>(1, 1)</code> cuya longitud es <code>√2 ≈ 1,41</code>: tu personaje caminaría <strong>41 % más rápido en diagonal</strong>. Por eso usamos <code>Input.get_vector(...)</code>, que recorta automáticamente esa flecha a longitud <code>1,0</code>.</p>
+          </details>
+
+          <section class="lab-card" data-classification="simulación" aria-labelledby="lab1-vec-titulo">
+            <div class="lab-header">
+              <h3 id="lab1-vec-titulo">Explorador visual · Coordenadas 2D y vectores en pantalla</h3>
+              <span class="badge">Clasificación: simulación visual</span>
+            </div>
+            <p>Elige una dirección de teclado y activa o desactiva la normalización de <code>Input.get_vector()</code> para ver el vector <code>velocity</code> real:</p>
+            <div class="btn-row">
+              <button type="button" class="btn" data-vec-preset="1,0">Derecha (1, 0)</button>
+              <button type="button" class="btn" data-vec-preset="0,-1">Arriba (0, -1)</button>
+              <button type="button" class="btn btn-primary" data-vec-preset="1,1">Diagonal (1, 1)</button>
+              <button type="button" class="btn" data-vec-preset="0,0">Reposo (0, 0)</button>
+              <label><input type="checkbox" id="lab1-vec-norm" checked /> Normalizar vector (<code>Input.get_vector</code>)</label>
+            </div>
+            <canvas id="lab1-vectors-canvas" class="visual-lab-canvas" width="600" height="175" aria-label="Plano de coordenadas 2D de Godot y flecha de vector normalizado frente a diagonal"></canvas>
+            <div class="lab-result" id="lab1-vec-status" data-state="valido" role="status">
+              <strong>Vector listo</strong>
+              <p>Prueba la combinación diagonal con y sin normalización.</p>
+            </div>
+          </section>
+
+          <section class="quiz-card" data-quiz-block aria-labelledby="m1-quiz-titulo">
+            <div class="lab-header">
+              <h3 id="m1-quiz-titulo">Chequeo rápido de comprensión (3 preguntas)</h3>
+              <button type="button" class="btn" data-quiz-reset>Reiniciar chequeo</button>
+            </div>
+            <div class="quiz-question" data-quiz-question data-correct="1">
+              <p><strong>1.</strong> Si un personaje camina a <code>210</code> px/s usando <code>deltaTime</code> durante 2 segundos, ¿cuánto avanza en un monitor de 60 Hz frente a uno de 144 Hz?</p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: eso solo ocurre cuando olvidas multiplicar por delta y sumas píxeles fijos por fotograma.">Más del doble en 144 Hz</button>
+                <button type="button" class="btn" data-quiz-option data-why="Exacto: 210 px/s × 2 s = 420 píxeles en cualquier monitor.">Exactamente 420 píxeles en ambos</button>
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: la frecuencia del monitor no frena el avance cuando usas deltaTime.">La mitad en 144 Hz</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="quiz-question" data-quiz-question data-correct="0">
+              <p><strong>2.</strong> En un juego 2D en Godot, ¿hacia dónde apunta el eje <code>+Y</code>?</p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="Exacto: el origen (0, 0) está arriba a la izquierda y sumar en Y baja en pantalla.">Hacia abajo en la pantalla</button>
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: en 2D de pantalla +Y apunta hacia abajo; +Y hacia arriba es en 3D.">Hacia arriba en la pantalla</button>
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: la profundidad corresponde al eje Z en 3D.">Hacia el fondo de la pantalla</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="quiz-question" data-quiz-question data-correct="2">
+              <p><strong>3.</strong> ¿Dónde conviene guardar vidas y posición mientras juegas una partida local?</p>
+              <div class="btn-row">
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: consultar PostgreSQL 60 veces por segundo congelaría el juego.">En PostgreSQL en cada fotograma</button>
+                <button type="button" class="btn" data-quiz-option data-why="Incorrecto: escribir al disco 60 veces por segundo desgasta y frena el fotograma.">Sobrescribiendo un JSON cada 16 ms</button>
+                <button type="button" class="btn" data-quiz-option data-why="Exacto: en RAM durante el juego y en JSON local al completar zonas o pausar.">En memoria RAM y guardar en JSON por hitos</button>
+              </div>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            </div>
+            <div class="lab-result" data-quiz-summary data-state="reset" role="status"><p></p></div>
+          </section>
+        </div>
+
+        <div id="m1-fase-2" class="phase-panel" role="tabpanel" hidden>
+          <h2>Comparativa de diseño: Movimiento por cuadros vs. Movimiento con deltaTime</h2>
+          <div class="grid-two">
+            <article class="card-subtle">
+              <span class="badge badge-err">Enfoque deficiente (antipatrón)</span>
+              <h3>Sumar píxeles fijos sin medir el tiempo real</h3>
+              <p>Causa del fallo: en un portátil a 60 Hz el jugador camina normal, pero en un monitor de 144 Hz corre más del doble de rápido y los drones se vuelven imposibles de esquivar.</p>
+              <pre><code># ANTIPATRÓN: depende de los FPS del computador
+func _process(_delta: float) -&gt; void:
+	if Input.is_action_pressed("mover_derecha"):
+		position.x += 3.5</code></pre>
+            </article>
+            <article class="card-subtle">
+              <span class="badge badge-ok">Enfoque profesional recomendado</span>
+              <h3>Velocidad en píxeles por segundo con física estable</h3>
+              <p>Resultado observable: la guardiana y los drones mantienen exactamente la misma velocidad y colisionan con muros en cualquier monitor del mundo.</p>
+              <pre><code># PROFESIONAL: desplazamiento consistente en cualquier pantalla
+func _physics_process(_delta: float) -&gt; void:
+	var dir := Input.get_vector("mover_izquierda", "mover_derecha", "mover_arriba", "mover_abajo")
+	velocity = dir * 210.0
+	move_and_slide()</code></pre>
+            </article>
+          </div>
+          <figure class="figure-slot">
+            <img src="img/m1-crud-vs-gameloop.svg" alt="Comparativa esquemática entre aplicación web de formularios y tablas SQL a la izquierda frente a ciclo continuo 60 FPS de videojuego a la derecha." />
+            <figcaption>Figura 1.1. De eventos aislados en web al pulso continuo del Game Loop.</figcaption>
+          </figure>
+        </div>
+
+        <div id="m1-fase-3" class="phase-panel" role="tabpanel" hidden>
+          <h2>Taller guiado con IA y Simulador de Game Loop</h2>
+          <div class="ia-lanes">
+            <article class="ia-lane-card is-primary-lane">
+              <span class="badge badge-ok">Carril principal · Agente IA en IDE</span>
+              <p>Abre tu carpeta de proyecto en Antigravity, Cursor o VS Code y pide al agente analizar cómo cambia tu arquitectura web actual frente a un proyecto 2D.</p>
+            </article>
+            <article class="ia-lane-card">
+              <span class="badge">Carril alternativo · Chat web</span>
+              <p>Si usas ChatGPT, Gemini o Claude en el navegador, copia este prompt tal cual y guarda la tabla resultante en tus notas del Módulo 1.</p>
+            </article>
+          </div>
+
+          <article class="prompt-box">
+            <div class="prompt-box-header">
+              <strong>Prompt CRTT+L #1 · Traducir tu experiencia web a arquitectura de juego</strong>
+              <button type="button" class="btn" data-copy-target="#prompt-m1-1">Copiar prompt</button>
+            </div>
+            <pre><code id="prompt-m1-1">Contexto: Soy desarrollador web con experiencia en formularios, APIs REST y bases de datos SQL, y estoy empezando desde nivel cero en creación de videojuegos.
+Rol: Actúa como mentor técnico especialista en arquitectura de videojuegos.
+Tarea: Entrega una tabla comparativa con tres columnas (Concepto Web/CRUD, Equivalente en Videojuegos, Ejemplo práctico en un juego 2D vista superior) cubriendo estado, almacenamiento, eventos, renderizado y colisiones.
+Tono: Claro, cercano y redactado en español de Colombia (es-CO).
+Límites: No uses matemáticas vectoriales complejas ni escribas todavía archivos de código completo; marca cualquier detalle dependiente del motor como [POR CONFIRMAR].</code></pre>
+          </article>
+
+          <article class="prompt-box">
+            <div class="prompt-box-header">
+              <strong>Prompt CRTT+L #2 · Diseñar el guardado sin base de datos SQL</strong>
+              <button type="button" class="btn" data-copy-target="#prompt-m1-2">Copiar prompt</button>
+            </div>
+            <pre><code id="prompt-m1-2">Contexto: Voy a construir un juego de aventuras 2D de un solo jugador llamado Centinela del Faro con 2 niveles y sistema de vidas y cristales.
+Rol: Actúa como arquitecto de persistencia para videojuegos de escritorio y web.
+Tarea: Explica qué datos deben vivir solo en RAM durante la partida y qué esquema mínimo JSON conviene guardar en disco local al completar cada zona.
+Tono: Práctico y en español de Colombia (es-CO).
+Límites: No propongas instalar servidores PostgreSQL ni APIs externas para un juego offline de un jugador.</code></pre>
+          </article>
+
+          <section class="lab-card" data-classification="simulación" aria-labelledby="lab1-titulo">
+            <div class="lab-header">
+              <h3 id="lab1-titulo">Simulador 1 · Impacto real de deltaTime entre 30, 60 y 144 FPS</h3>
+              <span class="badge">Clasificación: simulación local</span>
+            </div>
+            <p>Prueba cuánto recorre tu personaje durante 2 segundos en tres monitores distintos activando o desactivando la compensación por <code>deltaTime</code>.</p>
+            <canvas id="lab1-visual-canvas" class="visual-lab-canvas" width="620" height="190" aria-label="Comparativa animada de movimiento con y sin deltaTime a 30, 60 y 144 FPS"></canvas>
+            <div class="grid-two">
+              <div class="lab-field">
+                <label for="lab1-speed">Velocidad deseada (píxeles por segundo)</label>
+                <input id="lab1-speed" type="number" value="210" min="1" max="1000" />
+              </div>
+              <div class="lab-field">
+                <label for="lab1-delta">¿Multiplica el movimiento por deltaTime?</label>
+                <select id="lab1-delta">
+                  <option value="si" selected>Sí · Movimiento constante por segundo</option>
+                  <option value="no">No · Paso fijo por fotograma (antipatrón)</option>
+                </select>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="lab1-run">Simular movimiento (válido)</button>
+              <button type="button" class="btn" id="lab1-bad">Probar sin deltaTime (inválido)</button>
+              <button type="button" class="btn" id="lab1-empty">Probar entrada vacía</button>
+              <button type="button" class="btn" id="lab1-reset" data-lab-reset>Reiniciar</button>
+            </div>
+            <div class="lab-result" data-lab-output data-state="reset" role="status">
+              <strong data-lab-title>Listo para simular</strong>
+              <p data-lab-message>Ejecuta cualquiera de los cuatro estados para comparar el comportamiento en 30, 60 y 144 FPS.</p>
+              <pre data-lab-extra hidden></pre>
+            </div>
+          </section>
+
+          <section class="exercise-ladder" aria-labelledby="m1-ejercicios-titulo">
+            <h3 id="m1-ejercicios-titulo">Escalera de práctica en 3 niveles (A → B → C)</h3>
+            <div class="grid-cards">
+              <article class="exercise-step">
+                <span class="badge">Ejercicio A · Desarmar el ejemplo</span>
+                <h4>Inspecciona el bucle y la memoria en <code>centinela-del-faro/</code></h4>
+                <p>Abre <code>centinela-del-faro/scripts/jugador.gd</code> y <code>scripts/autoload/estado_juego.gd</code>. Localiza qué ocurre dentro de <code>_physics_process(delta)</code> 60 veces por segundo y qué claves se conservan solo en RAM frente a <code>user://save.json</code>.</p>
+                <details class="solution-details">
+                  <summary>Ver solución explicada (Ejercicio A)</summary>
+                  <p>En <code>jugador.gd</code>, <code>_physics_process(delta)</code> lee <code>Input.get_vector(...)</code>, multiplica por <code>velocidad</code>, llama a <code>move_and_slide()</code> y descuenta <code>_invulnerable_restante</code>. En <code>estado_juego.gd</code>, las variables en RAM son <code>vida_actual</code> y <code>cristales_totales</code>, mientras <code>guardar_partida()</code> persiste 4 claves en JSON: <code>nivel_actual</code>, <code>cristales</code>, <code>vida</code> y <code>mejor_puntaje</code>.</p>
+                </details>
+              </article>
+              <article class="exercise-step">
+                <span class="badge">Ejercicio B · Modificar con pistas</span>
+                <h4>Completa este prompt CRTT+L incompleto</h4>
+                <p>Pista: falta especificar <strong>Tarea</strong> (añadir un cronómetro en RAM) y <strong>Límites</strong> (prohibir consultas SQL/red en el bucle). Complétalo antes de enviarlo:</p>
+                <pre><code>Contexto: Trabajo en centinela-del-faro/scripts/autoload/estado_juego.gd con Godot 4.3.
+Rol: Actúa como arquitecto de estado para videojuegos 2D.
+Tarea: [Completa aquí: pide sumar tiempo_partida en segundos usando delta sin bloquear fotogramas].
+Tono: Claro y en español de Colombia (es-CO).
+Límites: [Completa aquí: prohíbe guardar cada fotograma en disco o usar servidores externos].</code></pre>
+                <details class="solution-details">
+                  <summary>Ver ejemplo resuelto de prompt CRTT+L (Ejercicio B)</summary>
+                  <p><strong>Tarea:</strong> Agrega la variable <code>var tiempo_partida: float = 0.0</code> en RAM y una función <code>acumular_tiempo(delta: float)</code> llamada desde <code>nivel_base.gd</code> mientras no haya pausa.<br /><strong>Límites:</strong> Prohibido escribir en <code>user://save.json</code> dentro de <code>_process()</code> y prohibido usar bases de datos SQL o red.</p>
+                </details>
+              </article>
+              <article class="exercise-step">
+                <span class="badge badge-ok">Ejercicio C · Tu segundo juego paralelo</span>
+                <h4>Define el Game Loop y guardado de tu idea propia</h4>
+                <p>En una nota aparte (luego la llevarás a la estación H01), anota para tu segundo juego paralelo desde cero: qué actualiza en cada fotograma de 60 FPS y qué 3 datos mínimos guardará en su archivo local JSON al finalizar una zona.</p>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <div id="m1-fase-4" class="phase-panel" role="tabpanel" hidden>
+          <h2>Verificación V.E.R.A. y Estación H01</h2>
+          <ul class="checklist-stack">
+            <li class="checklist-item"><input type="checkbox" id="chk-m1-v" data-vera-check="m1-v" /><label for="chk-m1-v"><strong>V · Verificar:</strong> Confirmaste la diferencia entre peticiones web eventuales y bucle continuo de 60 fotogramas por segundo.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m1-e" data-vera-check="m1-e" /><label for="chk-m1-e"><strong>E · Examinar:</strong> Probaste los cuatro estados del Simulador 1 (con deltaTime, sin deltaTime, vacío y reinicio).</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m1-r" data-vera-check="m1-r" /><label for="chk-m1-r"><strong>R · Revisar:</strong> Validaste que la propuesta de la IA no meta consultas SQL ni llamadas de red dentro del bucle de fotogramas.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m1-a" data-vera-check="m1-a" /><label for="chk-m1-a"><strong>A · Atribuir:</strong> Anotaste en tu estación H01 la equivalencia de tu propio stack web hacia videojuegos.</label></li>
+          </ul>
+
+          <div class="evidence-station" data-evidence-station="H01">
+            <strong>Estación de evidencia H01 · Puente mental CRUD → Videojuegos</strong>
+            <div class="lab-field">
+              <label for="note-h01">Resume en 2 o 3 líneas qué cambia en tu manera de diseñar al pasar de web a videojuegos:</label>
+              <textarea id="note-h01" rows="3" data-evidence-note placeholder="Ejemplo: En lugar de esperar peticiones y guardar cada acción en SQL, el bucle actualiza 60 veces por segundo y guarda hitos en JSON local."></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" data-evidence-save>Guardar en Portafolio</button>
+              <span data-evidence-status></span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn" data-toggle-complete>Marcar módulo como completado</button>
+            <a class="btn btn-primary" href="modulo-2-motores-mercado.html">Continuar al Módulo 2 · 8 Motores →</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="portal-footer">
+        <a class="btn" href="index.html">← Volver al inicio</a>
+        <a class="btn btn-primary" href="modulo-2-motores-mercado.html">Módulo 2 · Motores Libres y Privativos →</a>
+      </footer>
+    </main>
+  </div>
+
+  <script defer src="devbrain-prose.js" data-devbrain-prose-runtime></script>
+  <script defer src="js/data/guide-catalog.js"></script>
+  <script defer src="js/core/store.js"></script>
+  <script defer src="js/core/simulators-foundation.js"></script>
+  <script defer src="js/core/simulators-production.js"></script>
+  <script defer src="js/core/simulators-scale.js"></script>
+  <script defer src="js/ui/portal-ui.js"></script>
+  <script defer src="js/ui/labs-ui.js"></script>
+  <script defer src="js/core/simulators-visual.js"></script>
+  <script defer src="js/core/quiz-engine.js"></script>
+  <script defer src="js/ui/visual-labs-ui.js"></script>
+  <script defer src="js/ui/quiz-ui.js"></script>
+</body>
+</html>

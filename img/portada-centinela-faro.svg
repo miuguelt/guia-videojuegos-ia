@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Ilustración conceptual del proyecto Centinela del Faro con guardiana, cristales de energía, dron patrullero y faro costero">
+  <defs>
+    <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6f8f5"/>
+      <stop offset="100%" stop-color="#e3efe7"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" rx="20" fill="url(#bgSky)"/>
+  <path d="M0 375 Q240 345 480 375 T960 365 L960 540 L0 540 Z" fill="#cde1d5"/>
+  <path d="M0 420 Q280 398 560 424 T960 412 L960 540 L0 540 Z" fill="#b4d0bf"/>
+  <!-- Muelle isométrico -->
+  <polygon points="150,360 480,220 810,360 480,490" fill="#ebf1ec" stroke="#407156" stroke-width="5"/>
+  <polygon points="150,360 480,490 480,515 150,385" fill="#9fb7a8" stroke="#2d533e" stroke-width="3"/>
+  <polygon points="810,360 480,490 480,515 810,385" fill="#7c9887" stroke="#2d533e" stroke-width="3"/>
+  <!-- Rejilla suave del suelo -->
+  <line x1="315" y1="290" x2="645" y2="425" stroke="#c3d7ca" stroke-width="2"/>
+  <line x1="645" y1="290" x2="315" y2="425" stroke="#c3d7ca" stroke-width="2"/>
+  <!-- Faro costero -->
+  <polygon points="560,185 890,110 890,330 560,215" fill="url(#beam)"/>
+  <polygon points="435,285 462,145 508,145 535,285" fill="#ffffff" stroke="#2d533e" stroke-width="4"/>
+  <polygon points="444,240 526,240 521,212 449,212" fill="#407156"/>
+  <polygon points="453,190 517,190 512,165 458,165" fill="#407156"/>
+  <rect x="454" y="122" width="62" height="24" rx="4" fill="#1b2a22"/>
+  <rect x="466" y="126" width="38" height="16" rx="3" fill="#facc15"/>
+  <polygon points="448,122 485,92 522,122" fill="#2d533e"/>
+  <circle cx="485" cy="86" r="6" fill="#f59e0b"/>
+  <!-- Guardiana con capa verde salvia y linterna -->
+  <ellipse cx="350" cy="378" rx="28" ry="12" fill="#2d533e" opacity="0.22"/>
+  <path d="M328 372 L350 302 L372 372 Z" fill="#407156" stroke="#1b2a22" stroke-width="3"/>
+  <circle cx="350" cy="296" r="16" fill="#f6f8f5" stroke="#1b2a22" stroke-width="3"/>
+  <circle cx="384" cy="336" r="10" fill="#f59e0b" stroke="#1b2a22" stroke-width="2"/>
+  <circle cx="384" cy="336" r="20" fill="#f59e0b" opacity="0.24"/>
+  <!-- Cristales luminosos -->
+  <g transform="translate(260 315)">
+    <polygon points="0,-24 18,0 0,24 -18,0" fill="url(#gem)" stroke="#1b2a22" stroke-width="3"/>
+    <polygon points="0,-16 8,0 0,16 -8,0" fill="#e0f2fe" opacity="0.7"/>
+  </g>
+  <g transform="translate(495 405)">
+    <polygon points="0,-24 18,0 0,24 -18,0" fill="url(#gem)" stroke="#1b2a22" stroke-width="3"/>
+    <polygon points="0,-16 8,0 0,16 -8,0" fill="#e0f2fe" opacity="0.7"/>
+  </g>
+  <g transform="translate(650 325)">
+    <polygon points="0,-24 18,0 0,24 -18,0" fill="url(#gem)" stroke="#1b2a22" stroke-width="3"/>
+    <polygon points="0,-16 8,0 0,16 -8,0" fill="#e0f2fe" opacity="0.7"/>
+  </g>
+  <!-- Dron patrullero -->
+  <ellipse cx="605" cy="268" rx="26" ry="10" fill="#2d533e" opacity="0.22"/>
+  <circle cx="605" cy="236" r="24" fill="#4a5f53" stroke="#1b2a22" stroke-width="4"/>
+  <circle cx="605" cy="236" r="13" fill="#9e2a2b"/>
+  <circle cx="605" cy="236" r="7" fill="#f59e0b"/>
+  <path d="M568 236 A38 38 0 0 1 584 202" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M642 236 A38 38 0 0 0 626 202" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+</svg>

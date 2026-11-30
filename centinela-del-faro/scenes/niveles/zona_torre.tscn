@@ -1,0 +1,147 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/nivel_base.gd" id="1_lvl"]
+[ext_resource type="Texture2D" path="res://assets/sprites/suelo_muelle.png" id="2_suelo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/muro_piedra.png" id="3_muro"]
+[ext_resource type="PackedScene" path="res://scenes/entidades/jugador.tscn" id="4_jug"]
+[ext_resource type="PackedScene" path="res://scenes/entidades/cristal_energia.tscn" id="5_cris"]
+[ext_resource type="PackedScene" path="res://scenes/entidades/dron_patrulla.tscn" id="6_dron"]
+[ext_resource type="PackedScene" path="res://scenes/entidades/baliza_salida.tscn" id="7_bal"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="8_hud"]
+[ext_resource type="AudioStream" path="res://assets/audio/cristal.wav" id="9_snd_c"]
+[ext_resource type="AudioStream" path="res://assets/audio/dano.wav" id="10_snd_d"]
+[ext_resource type="AudioStream" path="res://assets/audio/victoria.wav" id="11_snd_v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(960, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
+size = Vector2(48, 540)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bloque"]
+size = Vector2(144, 48)
+
+[node name="ZonaTorre" type="Node2D"]
+script = ExtResource("1_lvl")
+nombre_zona = "Zona 2 · Torre del Faro"
+siguiente_nivel = "zona_faro_tactico"
+es_ultimo_nivel = false
+
+[node name="Suelo" type="Sprite2D" parent="."]
+texture_repeat = 2
+position = Vector2(480, 270)
+texture = ExtResource("2_suelo")
+region_enabled = true
+region_rect = Rect2(0, 0, 960, 540)
+
+[node name="Muros" type="StaticBody2D" parent="."]
+
+[node name="ColNorte" type="CollisionShape2D" parent="Muros"]
+position = Vector2(480, 24)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="VisNorte" type="Sprite2D" parent="Muros/ColNorte"]
+texture_repeat = 2
+texture = ExtResource("3_muro")
+region_enabled = true
+region_rect = Rect2(0, 0, 960, 48)
+
+[node name="ColSur" type="CollisionShape2D" parent="Muros"]
+position = Vector2(480, 516)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="VisSur" type="Sprite2D" parent="Muros/ColSur"]
+texture_repeat = 2
+texture = ExtResource("3_muro")
+region_enabled = true
+region_rect = Rect2(0, 0, 960, 48)
+
+[node name="ColOeste" type="CollisionShape2D" parent="Muros"]
+position = Vector2(24, 270)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="VisOeste" type="Sprite2D" parent="Muros/ColOeste"]
+texture_repeat = 2
+texture = ExtResource("3_muro")
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 540)
+
+[node name="ColEste" type="CollisionShape2D" parent="Muros"]
+position = Vector2(936, 270)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="VisEste" type="Sprite2D" parent="Muros/ColEste"]
+texture_repeat = 2
+texture = ExtResource("3_muro")
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 540)
+
+[node name="ColTorre1" type="CollisionShape2D" parent="Muros"]
+position = Vector2(300, 175)
+shape = SubResource("RectangleShape2D_bloque")
+
+[node name="VisTorre1" type="Sprite2D" parent="Muros/ColTorre1"]
+texture_repeat = 2
+texture = ExtResource("3_muro")
+region_enabled = true
+region_rect = Rect2(0, 0, 144, 48)
+
+[node name="ColTorre2" type="CollisionShape2D" parent="Muros"]
+position = Vector2(480, 290)
+shape = SubResource("RectangleShape2D_bloque")
+
+[node name="VisTorre2" type="Sprite2D" parent="Muros/ColTorre2"]
+texture_repeat = 2
+texture = ExtResource("3_muro")
+region_enabled = true
+region_rect = Rect2(0, 0, 144, 48)
+
+[node name="ColTorre3" type="CollisionShape2D" parent="Muros"]
+position = Vector2(680, 175)
+shape = SubResource("RectangleShape2D_bloque")
+
+[node name="VisTorre3" type="Sprite2D" parent="Muros/ColTorre3"]
+texture_repeat = 2
+texture = ExtResource("3_muro")
+region_enabled = true
+region_rect = Rect2(0, 0, 144, 48)
+
+[node name="Jugador" parent="." instance=ExtResource("4_jug")]
+position = Vector2(115, 420)
+
+[node name="Cristal1" parent="." instance=ExtResource("5_cris")]
+position = Vector2(220, 120)
+
+[node name="Cristal2" parent="." instance=ExtResource("5_cris")]
+position = Vector2(480, 130)
+
+[node name="Cristal3" parent="." instance=ExtResource("5_cris")]
+position = Vector2(480, 415)
+
+[node name="Cristal4" parent="." instance=ExtResource("5_cris")]
+position = Vector2(740, 115)
+
+[node name="Cristal5" parent="." instance=ExtResource("5_cris")]
+position = Vector2(790, 415)
+
+[node name="DronPatrulla1" parent="." instance=ExtResource("6_dron")]
+position = Vector2(340, 390)
+desplazamiento_patrulla = Vector2(260, 0)
+
+[node name="DronPatrulla2" parent="." instance=ExtResource("6_dron")]
+position = Vector2(620, 230)
+desplazamiento_patrulla = Vector2(0, 180)
+
+[node name="BalizaSalida" parent="." instance=ExtResource("7_bal")]
+position = Vector2(855, 130)
+
+[node name="HUD" parent="." instance=ExtResource("8_hud")]
+
+[node name="AudioCristal" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_snd_c")
+
+[node name="AudioDano" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_snd_d")
+
+[node name="AudioVictoria" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_snd_v")

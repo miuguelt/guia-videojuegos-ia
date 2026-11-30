@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Dron con NavigationAgent2D trazando ruta A estrella dentro de NavigationRegion2D rodeando muros hacia la Guardiana, mientras RayCast2D aparece bloqueado en rojo">
+  <rect width="960" height="540" rx="20" fill="#f6f8f5"/>
+
+  <text x="480" y="36" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="19" font-weight="700" fill="#1b2a22">IA táctica: navegación A* y línea de visión en Godot 4</text>
+
+  <!-- Área navegable (NavigationRegion2D) -->
+  <rect x="55" y="58" width="850" height="444" rx="18" fill="#e6f4ec" stroke="#407156" stroke-width="3"/>
+  <rect x="75" y="74" width="265" height="34" rx="8" fill="#ffffff" stroke="#256445" stroke-width="2"/>
+  <text x="207" y="96" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" font-weight="700" fill="#256445">NavigationRegion2D (zona caminable)</text>
+
+  <!-- Obstáculos / Muros -->
+  <rect x="295" y="138" width="84" height="220" rx="10" fill="#2d533e" stroke="#1b2a22" stroke-width="3"/>
+  <text x="337" y="253" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Muro</text>
+
+  <rect x="545" y="205" width="90" height="205" rx="10" fill="#2d533e" stroke="#1b2a22" stroke-width="3"/>
+  <text x="590" y="312" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Muro</text>
+
+  <!-- Ruta A* (NavigationAgent2D) rodeando muros -->
+  <polyline points="170,220 238,395 452,395 492,150 760,150" fill="none" stroke="#256445" stroke-width="6" stroke-dasharray="12 8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="712,142 728,150 712,158" fill="#256445"/>
+
+  <!-- Línea de visión bloqueada (RayCast2D) -->
+  <line x1="170" y1="220" x2="295" y2="220" stroke="#9e2a2b" stroke-width="4.5"/>
+  <circle cx="295" cy="220" r="9" fill="#9e2a2b"/>
+  <line x1="289" y1="214" x2="301" y2="226" stroke="#ffffff" stroke-width="2.5"/>
+  <line x1="301" y1="214" x2="289" y2="226" stroke="#ffffff" stroke-width="2.5"/>
+
+  <!-- Dron -->
+  <circle cx="170" cy="220" r="30" fill="#f59e0b" stroke="#1b2a22" stroke-width="3"/>
+  <circle cx="170" cy="220" r="11" fill="#1b2a22"/>
+  <rect x="92" y="138" width="156" height="40" rx="8" fill="#fdf4e4" stroke="#8a5a19" stroke-width="2"/>
+  <text x="170" y="156" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" font-weight="700" fill="#8a5a19">Dron patrullero</text>
+  <text x="170" y="172" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" fill="#1b2a22">CharacterBody2D</text>
+
+  <!-- Etiqueta RayCast2D bloqueado -->
+  <rect x="75" y="274" width="202" height="52" rx="10" fill="#fbeaea" stroke="#9e2a2b" stroke-width="2"/>
+  <text x="176" y="296" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" font-weight="700" fill="#9e2a2b">RayCast2D bloqueado</text>
+  <text x="176" y="314" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11.5" fill="#1b2a22">Sin visión directa por el muro</text>
+  <line x1="232" y1="274" x2="245" y2="226" stroke="#9e2a2b" stroke-width="2"/>
+
+  <!-- Etiqueta Ruta A* -->
+  <rect x="215" y="424" width="290" height="54" rx="10" fill="#ffffff" stroke="#256445" stroke-width="2.5"/>
+  <text x="360" y="447" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#256445">Ruta A* (NavigationAgent2D)</text>
+  <text x="360" y="466" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#1b2a22">Rodea obstáculos hasta el objetivo</text>
+  <line x1="360" y1="424" x2="360" y2="399" stroke="#256445" stroke-width="2.5"/>
+
+  <!-- Jugador objetivo -->
+  <circle cx="760" cy="150" r="28" fill="#407156" stroke="#1b2a22" stroke-width="3"/>
+  <circle cx="760" cy="150" r="11" fill="#facc15"/>
+  <rect x="680" y="84" width="160" height="32" rx="8" fill="#ffffff" stroke="#407156" stroke-width="2"/>
+  <text x="760" y="105" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" font-weight="700" fill="#1b2a22">Guardiana (objetivo)</text>
+
+  <!-- Leyenda de estados FSM -->
+  <rect x="654" y="424" width="230" height="54" rx="10" fill="#ffffff" stroke="#4a5f53" stroke-width="2"/>
+  <text x="769" y="446" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b2a22">Máquina de estados del dron</text>
+  <text x="769" y="465" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11.5" fill="#4a5f53">Patrulla → Persecución → Retorno</text>
+</svg>

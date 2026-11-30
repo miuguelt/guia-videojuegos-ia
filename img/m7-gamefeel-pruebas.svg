@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Ilustración rotulada de game feel y verificación: Camera2D smoothing, 1,1 segundos de invulnerabilidad, audio WAV inmediato y depurador en consola">
+  <rect width="960" height="540" rx="20" fill="#f6f8f5"/>
+
+  <text x="480" y="38" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="19" font-weight="700" fill="#1b2a22">Game Feel y pruebas en escena (sensación + evidencia técnica)</text>
+
+  <!-- Marco exterior e interior de cámara suave -->
+  <rect x="65" y="60" width="830" height="440" rx="18" fill="#ffffff" stroke="#407156" stroke-width="3"/>
+  <rect x="105" y="96" width="750" height="368" rx="14" fill="#ebf1ec" stroke="#2d533e" stroke-width="2.5" stroke-dasharray="12 8"/>
+
+  <!-- Trayectoria suave del jugador con estela -->
+  <path d="M180 315 Q310 210 445 270" fill="none" stroke="#6ec498" stroke-width="10" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="445" cy="270" r="56" fill="#38bdf8" opacity="0.16" stroke="#0369a1" stroke-width="3" stroke-dasharray="6 6"/>
+  <circle cx="445" cy="270" r="38" fill="#6ec498" opacity="0.28"/>
+  <polygon points="419,292 445,224 471,292" fill="#407156" stroke="#1b2a22" stroke-width="3.5"/>
+  <circle cx="445" cy="218" r="14" fill="#ffffff" stroke="#1b2a22" stroke-width="3"/>
+
+  <!-- Ondas de retroalimentación sonora -->
+  <path d="M518 240 A42 42 0 0 1 518 300" fill="none" stroke="#8a5a19" stroke-width="5" stroke-linecap="round"/>
+  <path d="M538 225 A62 62 0 0 1 538 315" fill="none" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Lupa de verificación técnica a la derecha -->
+  <circle cx="725" cy="240" r="68" fill="#ffffff" stroke="#1b2a22" stroke-width="6"/>
+  <line x1="773" y1="288" x2="824" y2="338" stroke="#1b2a22" stroke-width="13" stroke-linecap="round"/>
+  <polyline points="698,242 717,262 755,220" fill="none" stroke="#256445" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Callout 1: Camera2D smoothing -->
+  <rect x="125" y="114" width="248" height="64" rx="10" fill="#ffffff" stroke="#2d533e" stroke-width="2.5"/>
+  <text x="140" y="138" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b2a22">1. Camera2D smoothing</text>
+  <text x="140" y="159" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4a5f53">Encuadre elástico sin saltos bruscos</text>
+  <line x1="230" y1="178" x2="230" y2="272" stroke="#2d533e" stroke-width="2.5"/>
+  <circle cx="230" cy="272" r="4" fill="#2d533e"/>
+
+  <!-- Callout 2: 1,1 s invulnerabilidad -->
+  <rect x="125" y="362" width="272" height="68" rx="10" fill="#ffffff" stroke="#0369a1" stroke-width="2.5"/>
+  <text x="140" y="388" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#0369a1">2. 1,1 s de invulnerabilidad</text>
+  <text x="140" y="408" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#1b2a22">Parpadeo tras golpe: evita perder todas</text>
+  <text x="140" y="422" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4a5f53">las vidas en el mismo cuadro</text>
+  <line x1="362" y1="362" x2="405" y2="314" stroke="#0369a1" stroke-width="2.5"/>
+  <circle cx="405" cy="314" r="4" fill="#0369a1"/>
+
+  <!-- Callout 3: Audio WAV inmediato -->
+  <rect x="408" y="114" width="224" height="64" rx="10" fill="#fdf4e4" stroke="#8a5a19" stroke-width="2.5"/>
+  <text x="422" y="138" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#8a5a19">3. Audio WAV inmediato</text>
+  <text x="422" y="159" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#1b2a22">Respuesta sonora al instante</text>
+  <line x1="534" y1="178" x2="534" y2="225" stroke="#8a5a19" stroke-width="2.5"/>
+  <circle cx="534" cy="225" r="4" fill="#8a5a19"/>
+
+  <!-- Callout 4: Depurador consola -->
+  <rect x="548" y="362" width="286" height="68" rx="10" fill="#ffffff" stroke="#256445" stroke-width="2.5"/>
+  <text x="564" y="388" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#256445">4. Depurador y consola (0 errores)</text>
+  <text x="564" y="408" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#1b2a22">Verifica FPS, colisiones y señales</text>
+  <text x="564" y="422" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4a5f53">durante las pruebas de juego</text>
+  <line x1="725" y1="362" x2="725" y2="308" stroke="#256445" stroke-width="2.5"/>
+  <circle cx="725" cy="308" r="4" fill="#256445"/>
+</svg>

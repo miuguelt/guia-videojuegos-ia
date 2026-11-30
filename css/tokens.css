@@ -1,0 +1,56 @@
+:root {
+  --bg-page: #f6f8f5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #ebf1ec;
+  --bg-code: #eef3ef;
+  --text-main: #1b2a22;
+  --text-muted: #4a5f53;
+  --accent: #407156;
+  --accent-strong: #2d533e;
+  --accent-soft: #e3efe7;
+  --btn-primary-bg: #356048;
+  --btn-primary-hover: #274936;
+  --btn-primary-text: #ffffff;
+  --ok: #256445;
+  --ok-soft: #e6f4ec;
+  --warn: #8a5a19;
+  --warn-soft: #fdf4e4;
+  --err: #9e2a2b;
+  --err-soft: #fbeaea;
+  --border: #d0ddd4;
+  --shadow-soft: 0 6px 20px rgba(27, 42, 34, 0.06);
+
+  --sidebar-width: clamp(15.5rem, 21vw, 19rem);
+  --header-height: clamp(3.75rem, 6vh, 4.5rem);
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+
+  --fs-body: clamp(0.98rem, 0.94rem + 0.25vw, 1.08rem);
+  --fs-sm: clamp(0.86rem, 0.84rem + 0.12vw, 0.92rem);
+  --fs-h1: clamp(1.65rem, 1.35rem + 1.4vw, 2.35rem);
+  --fs-h2: clamp(1.28rem, 1.12rem + 0.7vw, 1.65rem);
+  --fs-h3: clamp(1.08rem, 1rem + 0.35vw, 1.25rem);
+}
+
+[data-theme="oscuro"] {
+  --bg-page: #131a17;
+  --bg-surface: #1a2420;
+  --bg-subtle: #22302a;
+  --bg-code: #16201c;
+  --text-main: #e6efe9;
+  --text-muted: #a6bbb0;
+  --accent: #6ec498;
+  --accent-strong: #9be0bc;
+  --accent-soft: #1d352a;
+  --btn-primary-bg: #2f6f4f;
+  --btn-primary-hover: #3b8560;
+  --btn-primary-text: #ffffff;
+  --ok: #6ee7b7;
+  --ok-soft: #163327;
+  --warn: #fcd34d;
+  --warn-soft: #352913;
+  --err: #fca5a5;
+  --err-soft: #3c1c20;
+  --border: #2c3f36;
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.32);
+}

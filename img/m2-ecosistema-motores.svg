@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Mapa visual modular de motores de videojuegos libres y privativos conectados a capacidades 2D, 3D y Web">
+  <rect width="960" height="540" rx="20" fill="#f6f8f5"/>
+
+  <text x="480" y="34" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="19" font-weight="700" fill="#1b2a22">Ecosistema de motores: software libre frente a motores privativos</text>
+  <text x="480" y="56" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#4a5f53">Cambiar de motor cambia la sintaxis, pero el bucle de juego, las colisiones y el diseño son los mismos</text>
+
+  <!-- Encabezados de columna -->
+  <text x="170" y="88" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#256445">Motores libres (MIT / código abierto)</text>
+  <text x="790" y="88" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#8a5a19">Motores privativos (licencia comercial)</text>
+
+  <!-- Conectores -->
+  <g stroke="#256445" stroke-width="3">
+    <line x1="400" y1="252" x2="275" y2="136"/>
+    <line x1="395" y1="274" x2="275" y2="236"/>
+    <line x1="395" y1="296" x2="275" y2="336"/>
+    <line x1="402" y1="318" x2="275" y2="436"/>
+  </g>
+  <g stroke="#8a5a19" stroke-width="3">
+    <line x1="560" y1="252" x2="685" y2="136"/>
+    <line x1="565" y1="274" x2="685" y2="236"/>
+    <line x1="565" y1="296" x2="685" y2="336"/>
+    <line x1="558" y1="318" x2="685" y2="436"/>
+  </g>
+
+  <!-- Hub central -->
+  <circle cx="480" cy="285" r="88" fill="#e3efe7" stroke="#2d533e" stroke-width="4.5"/>
+  <polygon points="480,218 518,248 504,294 456,294 442,248" fill="#407156"/>
+  <circle cx="480" cy="260" r="11" fill="#facc15"/>
+  <text x="480" y="320" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b2a22">Tu diseño</text>
+  <text x="480" y="338" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#2d533e">Game Loop + reglas</text>
+
+  <!-- 4 Nodos Libres (izquierda - verde) -->
+  <rect x="55" y="102" width="220" height="68" rx="12" fill="#e6f4ec" stroke="#256445" stroke-width="3"/>
+  <circle cx="90" cy="136" r="15" fill="#256445"/>
+  <text x="90" y="141" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">G4</text>
+  <text x="116" y="131" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b2a22">Godot 4 (elegido)</text>
+  <text x="116" y="151" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#256445">2D, 3D y Web · GDScript</text>
+
+  <rect x="55" y="202" width="220" height="68" rx="12" fill="#e6f4ec" stroke="#256445" stroke-width="2.5"/>
+  <polygon points="90,218 106,236 90,254 74,236" fill="#0369a1"/>
+  <text x="116" y="231" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b2a22">Phaser</text>
+  <text x="116" y="251" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4a5f53">Web 2D ligero · JavaScript</text>
+
+  <rect x="55" y="302" width="220" height="68" rx="12" fill="#e6f4ec" stroke="#256445" stroke-width="2.5"/>
+  <rect x="76" y="322" width="28" height="28" rx="6" fill="#407156"/>
+  <text x="116" y="331" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b2a22">LÖVE (Love2D)</text>
+  <text x="116" y="351" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4a5f53">Prototipos 2D rápidos · Lua</text>
+
+  <rect x="55" y="402" width="220" height="68" rx="12" fill="#e6f4ec" stroke="#256445" stroke-width="2.5"/>
+  <polygon points="90,420 105,450 75,450" fill="#2d533e"/>
+  <text x="116" y="431" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b2a22">GDevelop</text>
+  <text x="116" y="451" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4a5f53">2D por eventos sin código</text>
+
+  <!-- 4 Nodos Privativos (derecha - ámbar) -->
+  <rect x="685" y="102" width="220" height="68" rx="12" fill="#fdf4e4" stroke="#8a5a19" stroke-width="2.5"/>
+  <polygon points="718,118 734,136 718,154 702,136" fill="#8a5a19"/>
+  <text x="744" y="131" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b2a22">Unity</text>
+  <text x="744" y="151" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#8a5a19">2D/3D y móvil · C#</text>
+
+  <rect x="685" y="202" width="220" height="68" rx="12" fill="#fdf4e4" stroke="#8a5a19" stroke-width="2.5"/>
+  <circle cx="718" cy="236" r="15" fill="#1b2a22"/>
+  <text x="718" y="241" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">U</text>
+  <text x="744" y="231" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b2a22">Unreal Engine</text>
+  <text x="744" y="251" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#8a5a19">3D realista · C++ / Blueprints</text>
+
+  <rect x="685" y="302" width="220" height="68" rx="12" fill="#fdf4e4" stroke="#8a5a19" stroke-width="2.5"/>
+  <rect x="704" y="322" width="28" height="28" rx="6" fill="#f59e0b"/>
+  <text x="744" y="331" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b2a22">GameMaker</text>
+  <text x="744" y="351" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#8a5a19">Arcade y pixel art 2D · GML</text>
+
+  <rect x="685" y="402" width="220" height="68" rx="12" fill="#fdf4e4" stroke="#8a5a19" stroke-width="2.5"/>
+  <circle cx="718" cy="436" r="13" fill="#4a5f53"/>
+  <text x="744" y="431" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b2a22">Construct 3</text>
+  <text x="744" y="451" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#8a5a19">2D en navegador · suscripción</text>
+
+  <!-- Nota pie -->
+  <text x="480" y="510" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#256445">Godot 4 destaca en aulas y equipos pequeños: descarga liviana (~100 MB), 0 regalías y código legible por IA</text>
+</svg>

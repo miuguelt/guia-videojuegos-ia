@@ -1,0 +1,33 @@
+name: CI · Portal y Centinela del Faro
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  portal-y-godot:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Ejecutar pruebas y cobertura al 100 % de funciones
+        run: npm run test:ci
+
+      - name: Validar canon de prompts CRTT+L y V.E.R.A.
+        run: pwsh -File tools/prompt-canon/Test-PromptCanon.ps1 -Root .
+
+      - name: Verificar integridad JSON de manifiestos educativos
+        run: |
+          Get-Content -Raw guide.manifest.json | ConvertFrom-Json | Out-Null
+          Get-Content -Raw deliverables.registry.json | ConvertFrom-Json | Out-Null
