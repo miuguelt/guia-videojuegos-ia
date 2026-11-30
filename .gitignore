@@ -48,6 +48,10 @@ yarn-error.log*
 playwright-report/
 test-results/
 
+# --- Python ---
+__pycache__/
+*.py[cod]
+
 # --- DevBrain: rastros de agentes IA (bloque gestionado) ---
 # Estado local de agentes (lo regenera Sync-DevBrainIdeIntegration)
 .claude/

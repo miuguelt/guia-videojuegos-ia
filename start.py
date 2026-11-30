@@ -369,46 +369,79 @@ def _parent_reloader_pids(pids: set[int]) -> set[int]:
     return extra
 
 
-def _stop_targets(ports: list[int], cmdline_marker: str | None = None) -> int:
-    victims: set[int] = set()
-    legacy_pids = (
-        PID_FILE,
-        LOG_DIR / "servidor.pid",
-        LOG_DIR / "daemon.pid",
-        LOG_DIR / "qrgen.pid",
-        LOG_DIR / "flask.pid",
-        LOG_DIR / "flask-api.pid",
-        LOG_DIR / "live-server.pid",
-        LOG_DIR / "processes.pid",
-        LOG_DIR / "temperatura.pid",
-        LOG_DIR / "backend.pid",
-        LOG_DIR / "frontend.pid",
+def _process_command_line(pid: int) -> str:
+    if pid <= 4:
+        return ""
+    if IS_WIN:
+        ps = shutil.which("pwsh") or shutil.which("powershell")
+        if not ps:
+            return ""
+        command = (
+            f"Get-CimInstance Win32_Process -Filter 'ProcessId = {int(pid)}' "
+            "| Select-Object -ExpandProperty CommandLine"
+        )
+        try:
+            return subprocess.check_output(
+                [ps, "-NoProfile", "-Command", command],
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                stderr=subprocess.DEVNULL,
+            ).strip()
+        except (OSError, subprocess.SubprocessError):
+            return ""
+
+    proc_cmdline = Path(f"/proc/{pid}/cmdline")
+    if proc_cmdline.is_file():
+        try:
+            return proc_cmdline.read_bytes().replace(b"\x00", b" ").decode("utf-8", errors="replace")
+        except OSError:
+            return ""
+    ps = shutil.which("ps")
+    if ps:
+        try:
+            return subprocess.check_output(
+                [ps, "-p", str(pid), "-o", "command="],
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                stderr=subprocess.DEVNULL,
+            ).strip()
+        except (OSError, subprocess.SubprocessError):
+            pass
+    return ""
+
+
+def _is_managed_server(pid: int, port: int, serve_dir: Path) -> bool:
+    command_line = _process_command_line(pid)
+    normalized = " ".join(command_line.lower().replace('"', "").split())
+    expected = (
+        f"-m http.server {int(port)} --bind 127.0.0.1 --directory {serve_dir}".lower()
     )
-    for pf in legacy_pids:
-        if pf.is_file():
-            txt = pf.read_text(encoding="utf-8", errors="replace")
-            for tok in re.split(r"[\s,]+", txt.strip()):
-                if tok.isdigit() and int(tok) > 4:
-                    victims.add(int(tok))
-            try:
-                pf.unlink()
-            except OSError:
-                pass
-    port_pids: set[int] = set()
-    for port in ports:
-        port_pids.update(_listening_pids(port))
-    victims.update(port_pids)
-    victims.update(_parent_reloader_pids(port_pids))
-    if cmdline_marker:
-        victims.update(_find_pids_by_cmdline(cmdline_marker))
-    stopped = 0
-    for pid in sorted(victims):
-        if _kill_pid(pid):
-            stopped += 1
-    if ports and stopped:
-        deadline = time.monotonic() + 3.0
-        while time.monotonic() < deadline and any(_port_open(p, timeout=0.1) for p in ports):
-            time.sleep(0.15)
+    return expected in normalized
+
+
+def _stop_targets(ports: list[int], serve_dir: Path) -> int:
+    if not PID_FILE.is_file():
+        return 0
+
+    pids = {
+        int(token)
+        for token in re.split(r"[\s,]+", PID_FILE.read_text(encoding="utf-8", errors="replace").strip())
+        if token.isdigit() and int(token) > 4
+    }
+    managed_pids = {
+        pid
+        for pid in pids
+        if any(_is_managed_server(pid, port, serve_dir) for port in ports)
+    }
+    stopped = sum(1 for pid in sorted(managed_pids) if _kill_pid(pid))
+
+    if managed_pids and stopped:
+        try:
+            PID_FILE.unlink()
+        except OSError:
+            pass
     return stopped
 
 
@@ -587,16 +620,22 @@ def main() -> int:
     args = parser.parse_args()
 
     target_port = int(args.port)
+    serve_dir = DOC_ROOT if DOC_ROOT.is_dir() else ROOT
     if args.stop:
-        stopped = _stop_targets([target_port])
+        stopped = _stop_targets([target_port], serve_dir)
         print(f"{LABEL} detenido (puerto {target_port}, {stopped} proceso(s))")
         return 0
     if args.status:
         return _print_status([target_port])
 
-    serve_dir = DOC_ROOT if DOC_ROOT.is_dir() else ROOT
-    _stop_targets([target_port])
-    time.sleep(0.25)
+    _stop_targets([target_port], serve_dir)
+    if _port_open(target_port):
+        print(
+            f"ERROR: el puerto {target_port} ya está ocupado por otro proceso; "
+            "no se detuvo. Elige otro puerto con --port.",
+            file=sys.stderr,
+        )
+        return 1
 
     argv = [
         sys.executable,

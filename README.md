@@ -37,3 +37,11 @@ Portal educativo multipágina **100 % offline-first** (`file://`) pensado para d
    npm run test:ci
    npm run test:godot
    ```
+
+## Estructura y ejecución local
+
+- Las páginas HTML permanecen en la raíz para que sus rutas relativas funcionen al abrir el portal directamente con `file://`.
+- `css/` contiene estilos compartidos; `js/core/`, `js/data/` y `js/ui/` separan lógica, contenido y presentación.
+- `centinela-del-faro/` es el proyecto independiente de Godot; `tests/`, `tools/`, `docs/`, `img/` y `downloads/` reúnen validaciones, utilidades, documentación y recursos.
+- No se requieren `Dockerfile`, Compose, `.dockerignore`, `.env.example` ni `requirements.txt`: el portal no depende de servicios, base de datos ni paquetes Python; `start.py` usa la biblioteca estándar y solo sirve archivos estáticos en `127.0.0.1:34182` cuando se necesita HTTP. En Windows se puede ejecutar con `py -3 start.py` y en Ubuntu con `python3 start.py`.
+- Un despliegue remoto en Coolify sí podría justificar un contenedor web estático y su Compose, pero no forma parte del flujo local ni debe añadir bases de datos o servicios que la aplicación no usa. Los botones que abren Godot dependen del entorno DevBrain local y no se habilitan por servir el portal en un contenedor remoto.
