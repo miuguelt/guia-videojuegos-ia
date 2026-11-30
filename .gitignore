@@ -106,3 +106,7 @@ PROJECT_GENOME.md
 conversations/
 memory-bank/
 # --- end DevBrain rastros de agentes IA ---
+
+# --- DevBrain repo hygiene (managed block) ---
+.pytest_cache/
+# --- end DevBrain repo hygiene ---
