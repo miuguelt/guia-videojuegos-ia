@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Módulo 8 de la guía de videojuegos con IA: cómo pasar un juego 2D a 3D en Godot 4 con movimiento relativo a la cámara, modelos .glb, animación, presupuesto de fotograma y activos generados con inteligencia artificial." />
   <title>Módulo 8 · El Salto de 2D a 3D Paso a Paso</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
   <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/layout.css" />
@@ -45,9 +46,9 @@
           <li><a class="sidebar-link" href="modulo-6-construccion-centinela.html" data-nav-module="6"><span>6. Construir Centinela</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-7-gamefeel-depuracion.html" data-nav-module="7"><span>7. Game Feel y Debug</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link is-active" href="modulo-8-salto-2d-a-3d.html" data-nav-module="8" aria-current="page"><span>8. Salto de 2D a 3D</span><span class="badge" data-nav-status>Pend.</span></a></li>
-          <li><a class="sidebar-link" href="modulo-9-publicacion-multimotor.html" data-nav-module="9"><span>9. Publicar y Transferir</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-10-multijugador-red.html" data-nav-module="10"><span>10. Multijugador en Red</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-11-ia-enemigos-navegacion.html" data-nav-module="11"><span>11. IA de Enemigos</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-9-publicacion-multimotor.html" data-nav-module="9"><span>9. Publicar y Transferir (Cierre)</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="glosario.html"><span>Glosario y Errores</span></a></li>
         </ul>
       </nav>
@@ -388,31 +389,31 @@ _malla_visual.rotation.y = lerp_angle(_malla_visual.rotation.y, objetivo, peso)<
               <tbody>
                 <tr>
                   <td><strong>Meshy</strong></td>
-                  <td>Malla con materiales PBR desde texto o desde una imagen.</td>
+                  <td>Malla con materiales <strong>PBR</strong> (<em>Physically Based Rendering</em>: brillo, rugosidad y relieve realistas) desde texto o imagen.</td>
                   <td><code>.glb</code>, <code>.fbx</code>, <code>.obj</code></td>
-                  <td>Sí, con créditos mensuales.</td>
-                  <td>La salida del plan gratuito se entrega bajo <strong>CC BY 4.0</strong>: permite vender el juego, pero <strong>exige dar crédito</strong>. <code>[POR CONFIRMAR]</code></td>
+                  <td>Sí, con créditos y descargas mensuales limitadas.</td>
+                  <td><strong>Verificado (2026-12-01):</strong> el plan gratuito entrega bajo <strong>CC BY 4.0</strong> (permite uso comercial, pero <strong>exige atribución visible</strong> a Meshy y sin exclusividad); propiedad privada y sin créditos visibles solo en plan de pago.</td>
                 </tr>
                 <tr>
                   <td><strong>Tripo</strong></td>
-                  <td>Malla desde texto o imagen, con rigging de varios tipos de cuerpo.</td>
+                  <td>Malla desde texto o imagen, con <em>rigging</em> (esqueleto interno de huesos para animar) de varios tipos de cuerpo.</td>
                   <td><code>.glb</code>, <code>.fbx</code></td>
-                  <td>Sí, con créditos.</td>
-                  <td>El plan gratuito es <strong>solo para uso no comercial</strong>: para publicar necesitas plan de pago. <code>[POR CONFIRMAR]</code></td>
+                  <td>Sí, con créditos y salidas públicas.</td>
+                  <td><strong>Verificado (2026-12-01):</strong> el plan gratuito genera activos públicos sin exclusividad comercial (uso exploratorio/práctica); modelos privados y derechos comerciales requieren plan de pago (Pro o superior).</td>
                 </tr>
                 <tr>
-                  <td><strong>Rodin</strong></td>
-                  <td>Malla con topología de cuadriláteros más limpia, mejor para animar.</td>
+                  <td><strong>Rodin</strong> (Hyper3D)</td>
+                  <td>Malla con topología de cuadriláteros (caras de 4 lados ordenadas para deformar mejor al animar).</td>
                   <td><code>.glb</code>, <code>.fbx</code></td>
-                  <td>Sí, pocos activos privados.</td>
-                  <td>La licencia comercial llega con los planes de pago. <code>[POR CONFIRMAR]</code></td>
+                  <td>Sí, créditos iniciales de evaluación.</td>
+                  <td><strong>Verificado (2026-12-01):</strong> los derechos de exportación comercial dependen de suscripción paga (Creator o Business); el plan gratuito es solo para prueba y evaluación.</td>
                 </tr>
                 <tr>
                   <td><strong>Mixamo</strong> (Adobe)</td>
                   <td>Esqueleto automático y biblioteca de animaciones de personaje.</td>
                   <td><code>.fbx</code> — <strong>no acepta ni entrega <code>.glb</code></strong></td>
-                  <td>Sí, sin costo.</td>
-                  <td>Gratuito, pero solo rigea <strong>bípedos humanoides</strong>. <code>[POR CONFIRMAR]</code></td>
+                  <td>Sí, gratuito con Adobe ID.</td>
+                  <td><strong>Verificado (2026-12-01):</strong> libre de regalías para uso personal y comercial dentro de juegos compilados (sin atribución obligatoria), pero prohíbe redistribuir archivos <code>.fbx</code> sueltos o entrenar IA; solo arma esqueleto para <strong>bípedos humanoides</strong>.</td>
                 </tr>
                 <tr>
                   <td><strong>Rigify</strong> (Blender)</td>
@@ -429,15 +430,15 @@ _malla_visual.rotation.y = lerp_angle(_malla_visual.rotation.y, objetivo, peso)<
             <h3>El nivel gratuito de un generador puede no darte derechos comerciales</h3>
             <p>Esta es la trampa que más proyectos estudiantiles ha dejado sin publicar, y no aparece en ningún mensaje de error. Dos ejemplos reales de la tabla anterior:</p>
             <ul class="steps-list">
-              <li>Una malla del plan gratuito de <strong>Meshy</strong> sí puedes venderla, pero bajo CC BY 4.0 tienes que <strong>dar crédito visible</strong>. Si no incluyes la atribución, estás incumpliendo la licencia aunque hayas pagado cero.</li>
-              <li>Una malla del plan gratuito de <strong>Tripo</strong> sirve para practicar, pero <strong>no para un juego que publiques o vendas</strong>. Enterarse de esto el día del lanzamiento significa rehacer todos los modelos.</li>
+              <li>Una malla del plan gratuito de <strong>Meshy</strong> sí puedes venderla, pero bajo CC BY 4.0 tienes que <strong>dar crédito visible</strong> (y además no tienes exclusividad sobre la malla). Si no incluyes la atribución, incumples la licencia aunque hayas pagado cero.</li>
+              <li>Una malla del plan gratuito de <strong>Tripo</strong> o <strong>Rodin</strong> sirve para practicar, pero <strong>no te da exclusividad ni derechos comerciales completos</strong> para publicar o vender. Enterarse de esto el día del lanzamiento significa rehacer todos los modelos.</li>
             </ul>
-            <p><strong>Tres cosas que esta guía no puede decidir por ti.</strong> Primero, los términos cambian con frecuencia y las comparaciones que circulan en internet suelen venir de los propios proveedores o de sitios con comisión: por eso cada celda de la tabla lleva <code>[POR CONFIRMAR]</code> y debes verificarla en la página oficial antes de publicar. Segundo, quién es el dueño de lo que genera un modelo entrenado con obra de otros es un asunto legal abierto que varía según el país. Tercero, nada de esto sustituye la regla práctica: si el juego va a salir al público, deja constancia escrita del origen y la licencia de cada activo, con la fecha en que lo consultaste.</p>
+            <p><strong>Tres cosas que esta guía no puede decidir por ti.</strong> Primero, los términos de servicio cambian con frecuencia: la tabla se verificó contra las páginas oficiales el <strong>2026-12-01</strong>, pero antes de lanzar un juego comercial debes confirmar nuevamente los términos vigentes de tu plan. Segundo, quién es el dueño de lo que genera un modelo entrenado con obra de otros es un asunto legal abierto que varía según el país. Tercero, nada de esto sustituye la regla práctica: si el juego va a salir al público, deja constancia escrita del origen y la licencia de cada activo, con la fecha en que lo consultaste.</p>
             <p>Para un trabajo formativo, lo más seguro sigue siendo combinar bancos <strong>CC0</strong> (Kenney, Quaternius), piezas que modeles tú con Blender y activos de IA cuya licencia hayas verificado y anotado.</p>
           </div>
 
           <h3>Protocolo «malla de IA → producción»</h3>
-          <p>Siete pasos verificables entre el archivo que descargas y la escena de tu juego. Si te salta uno, lo vas a notar: el modelo entrará gigante, acostado, enterrado o costando diez veces lo que debería.</p>
+          <p>Siete pasos verificables entre el archivo que descargas y la escena de tu juego. Si te saltas uno, lo vas a notar: el modelo entrará gigante, acostado, enterrado o costando diez veces lo que debería.</p>
           <ul class="steps-list">
             <li><strong>1. Registra origen y licencia</strong> antes de tocar el archivo: herramienta, plan usado, licencia, fecha de consulta. Dos minutos ahora; horas de rehacer después.</li>
             <li><strong>2. Reduce los triángulos</strong> con el modificador <em>Decimate</em> hasta entrar en tu presupuesto. Una malla de IA suele traer cientos de miles de triángulos donde el estilo del juego necesita unos cientos.</li>

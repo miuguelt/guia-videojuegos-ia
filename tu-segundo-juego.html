@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Los seis hitos de tu propio videojuego: el proyecto que construyes en paralelo a Centinela del Faro, con criterio observable y un punto de guardado por hito." />
   <title>Tu Segundo Juego · Los 6 Hitos de tu Propio Videojuego</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
   <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/layout.css" />
@@ -45,9 +46,9 @@
           <li><a class="sidebar-link" href="modulo-6-construccion-centinela.html" data-nav-module="6"><span>6. Construir Centinela</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-7-gamefeel-depuracion.html" data-nav-module="7"><span>7. Game Feel y Debug</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-8-salto-2d-a-3d.html" data-nav-module="8"><span>8. Salto de 2D a 3D</span><span class="badge" data-nav-status>Pend.</span></a></li>
-          <li><a class="sidebar-link" href="modulo-9-publicacion-multimotor.html" data-nav-module="9"><span>9. Publicar y Transferir</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-10-multijugador-red.html" data-nav-module="10"><span>10. Multijugador en Red</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-11-ia-enemigos-navegacion.html" data-nav-module="11"><span>11. IA de Enemigos</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-9-publicacion-multimotor.html" data-nav-module="9"><span>9. Publicar y Transferir (Cierre)</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="glosario.html"><span>Glosario y Errores</span></a></li>
         </ul>
       </nav>
@@ -216,6 +217,21 @@
             <a class="btn" href="primeros-pasos-godot.html#proyecto-blanco-titulo">Prefiero crearlo a mano paso a paso</a>
           </div>
           <p class="visual-lab-status" data-download-status role="status">Al descomprimir, abre Godot 4 → Importar → elige project.godot.</p>
+        </article>
+
+        <article class="card-subtle" aria-labelledby="prueba-fuego-hito2-titulo">
+          <h3 id="prueba-fuego-hito2-titulo">Prueba de fuego sin mirar la solución (Hito 0 → Hito 2)</h3>
+          <p>Antes de pasar al Hito 3, comprueba que puedes llevar <code>plantilla-juego-propio/</code> hasta un personaje que se mueve y choca con un muro sin abrir <code>centinela-del-faro/</code>:</p>
+          <ol class="steps-list">
+            <li><strong>Crea la escena del jugador:</strong> en <strong>Escena</strong> elige <em>Otro nodo</em> → <code>CharacterBody2D</code>, renómbralo <code>Jugador</code>, añádele un hijo <code>ColorRect</code> (32×32 px para verlo de inmediato) y un hijo <code>CollisionShape2D</code> con <em>RectangleShape2D</em>, y guarda en <code>res://scenes/entidades/jugador.tscn</code>.</li>
+            <li><strong>Activa su capa física:</strong> selecciona <code>Jugador</code> → <strong>Inspector → Collision</strong>, marca <em>Layer 2 (Jugador)</em> y <em>Mask 1 (Muros)</em>.</li>
+            <li><strong>Adjunta el movimiento:</strong> adjunta <code>res://scripts/jugador.gd</code> con un prompt <strong>CRTT+L</strong> que use <code>Input.get_vector("mover_izquierda", "mover_derecha", "mover_arriba", "mover_abajo")</code> y <code>move_and_slide()</code> dentro de <code>_physics_process(delta)</code>.</li>
+            <li><strong>Prueba el choque con <code>F6</code>:</strong> crea <code>res://scenes/niveles/prueba.tscn</code> (<code>Node2D</code>), instancia <code>jugador.tscn</code>, añade un <code>StaticBody2D</code> en <em>Layer 1 (Muros)</em> con su <code>CollisionShape2D</code> y presiona <code>F6</code>.</li>
+          </ol>
+          <div class="callout callout-warn">
+            <strong>Si algo falla en esta prueba, revisa primero estos cuatro puntos:</strong>
+            <p>(1) <em>No se mueve:</em> revisa en <em>Mapa de entrada</em> que los 4 nombres de acción coincidan letra por letra en minúsculas. (2) <em>Atraviesa el muro:</em> confirma que el muro esté en <em>Layer 1</em> y el jugador tenga activa <em>Mask 1</em>. (3) <em>Aviso amarillo en el árbol:</em> al <code>CollisionShape2D</code> le falta elegir una forma (<em>RectangleShape2D</em>) en el Inspector. (4) <em>No ves al jugador:</em> centra su posición en <code>(120, 120)</code> y añade un <code>ColorRect</code> visible.</p>
+          </div>
         </article>
       </section>
 

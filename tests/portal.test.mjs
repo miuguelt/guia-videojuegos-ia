@@ -469,13 +469,24 @@ test("6. Integridad de las 17 páginas HTML, ilustraciones SVG, manifest/registr
 
     assert.match(html, /<html lang="es-CO">/i);
     assert.match(html, /<meta name="viewport"/i);
+    assert.match(html, /<link rel="icon" type="image\/svg\+xml" href="img\/favicon\.svg" \/>/i, `${file} debe enlazar favicon.svg`);
     assert.match(html, /devbrain-prose\.css/i);
     assert.match(html, /devbrain-prose\.js/i);
     assert.match(html, /href="glosario\.html"/i);
     assert.doesNotMatch(html, /https?:\/\/cdn|fonts\.googleapis/i);
     assert.doesNotMatch(html, /<script[^>]+type="module"/i);
     assert.doesNotMatch(html, /dossier/i);
-    assert.doesNotMatch(html, /\b(pulsar|pulsa|pulse|ordenador|fichero|rat[oó]n|computadora|coche)\b/i);
+    assert.doesNotMatch(html, /\b(pulsar|pulsa|pulse|pulsas|ordenador|fichero|rat[oó]n|computadora|coche)\b/i);
+
+    const idxM8 = html.indexOf('href="modulo-8-salto-2d-a-3d.html"');
+    const idxM10 = html.indexOf('href="modulo-10-multijugador-red.html"');
+    const idxM11 = html.indexOf('href="modulo-11-ia-enemigos-navegacion.html"');
+    const idxM9 = html.indexOf('href="modulo-9-publicacion-multimotor.html"');
+    assert.ok(
+      idxM8 > 0 && idxM8 < idxM10 && idxM10 < idxM11 && idxM11 < idxM9,
+      `${file} debe listar en el menú lateral el orden recomendado M8 -> M10 -> M11 -> M9 (Cierre)`
+    );
+    assert.match(html, /9\. Publicar y Transferir \(Cierre\)/i, `${file} debe marcar M9 como cierre en el menú`);
 
     const imgMatches = [...html.matchAll(/<img[^>]+src="([^"]+)"[^>]*alt="([^"]*)"/gi)];
     if (file !== "glosario.html") {
@@ -519,6 +530,15 @@ test("6. Integridad de las 17 páginas HTML, ilustraciones SVG, manifest/registr
   const mod6Html = fs.readFileSync(path.join(ROOT_DIR, "modulo-6-construccion-centinela.html"), "utf8");
   assert.match(mod6Html, /mini-centinela-engine\.js/);
   assert.match(mod6Html, /mini-centinela-ui\.js/);
+
+  assert.ok(fs.existsSync(path.join(ROOT_DIR, "img", "favicon.svg")), "Falta img/favicon.svg");
+  const indexHtml = fs.readFileSync(path.join(ROOT_DIR, "index.html"), "utf8");
+  assert.match(indexHtml, /Mapa rápido de páginas según tu necesidad/i);
+  const tsjHtml = fs.readFileSync(path.join(ROOT_DIR, "tu-segundo-juego.html"), "utf8");
+  assert.match(tsjHtml, /Prueba de fuego sin mirar la solución \(Hito 0 → Hito 2\)/i);
+  const mod8Html = fs.readFileSync(path.join(ROOT_DIR, "modulo-8-salto-2d-a-3d.html"), "utf8");
+  assert.doesNotMatch(mod8Html, /\brigea\b|Si te salta uno/i);
+  assert.match(mod8Html, /Verificado \(2026-12-01\)/i);
 });
 
 test("7. Registro UMD offline en contexto navegador y generador determinista de activos", () => {

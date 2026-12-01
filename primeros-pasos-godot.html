@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Arranque desde cero: instalar Godot 4, abrir Centinela del Faro, reconocer el editor, crear tu propio proyecto en blanco con su primera escena y destrabar los fallos del primer arranque." />
   <title>Primeros Pasos con Godot 4 · Cómo Usar la Herramienta desde Cero</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
   <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/layout.css" />
@@ -45,9 +46,9 @@
           <li><a class="sidebar-link" href="modulo-6-construccion-centinela.html" data-nav-module="6"><span>6. Construir Centinela</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-7-gamefeel-depuracion.html" data-nav-module="7"><span>7. Game Feel y Debug</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-8-salto-2d-a-3d.html" data-nav-module="8"><span>8. Salto de 2D a 3D</span><span class="badge" data-nav-status>Pend.</span></a></li>
-          <li><a class="sidebar-link" href="modulo-9-publicacion-multimotor.html" data-nav-module="9"><span>9. Publicar y Transferir</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-10-multijugador-red.html" data-nav-module="10"><span>10. Multijugador en Red</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-11-ia-enemigos-navegacion.html" data-nav-module="11"><span>11. IA de Enemigos</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-9-publicacion-multimotor.html" data-nav-module="9"><span>9. Publicar y Transferir (Cierre)</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="glosario.html"><span>Glosario y Errores</span></a></li>
         </ul>
       </nav>
@@ -235,13 +236,18 @@
 
         <article class="card-subtle">
           <h3>Atajo: parte de la plantilla en blanco en lugar de configurarlo todo</h3>
-          <p>Crear el proyecto a mano es útil una vez, para saber qué hay detrás. Pero tu juego necesita además las <strong>6 acciones del Mapa de Entrada</strong> y los <strong>5 nombres de capas de física</strong>, sin los cuales el movimiento no responde y el Inspector solo muestra casillas numeradas. Eso no se aprende nada repitiéndolo: la carpeta <code class="tech-value">plantilla-juego-propio/</code> ya lo trae configurado, con las carpetas vacías y un <code>PROJECT_CONTEXT.md</code> con huecos por llenar.</p>
+          <p>Crear el proyecto a mano es útil una vez, para saber qué hay detrás. Pero tu juego necesita además las <strong>6 acciones del Mapa de Entrada</strong> y los <strong>5 nombres de capas de física</strong>, sin los cuales el movimiento no responde y el Inspector solo muestra casillas numeradas. Repetir ese ajuste a mano no añade aprendizaje nuevo: la carpeta <code class="tech-value">plantilla-juego-propio/</code> ya lo trae configurado, con las carpetas vacías y un <code>PROJECT_CONTEXT.md</code> con huecos por llenar.</p>
           <div class="btn-row">
             <button type="button" class="btn btn-primary" data-download-plantilla>Descargar plantilla-juego-propio.zip</button>
             <a class="btn" href="tu-segundo-juego.html">Ver los 6 hitos de tu juego propio →</a>
           </div>
           <p class="visual-lab-status" data-download-status role="status">Trae el renderizador, la resolución, el Mapa de Entrada y las capas ya definidos. La escena principal y el Autoload quedan sin definir a propósito: los haces tú en los hitos 1 y 6.</p>
         </article>
+
+        <div class="callout callout-ok">
+          <strong>Comprobación rápida antes de pasar al Módulo 1:</strong>
+          <p>Ya estás listo para avanzar cuando compruebas estas tres cosas: (1) al presionar <code>F6</code> ves aparecer el ícono en tu ventana sin mensajes rojos en <strong>Depurador / Salida</strong>, (2) ubicas en dos segundos los paneles <strong>Escena</strong>, <strong>FileSystem</strong> e <strong>Inspector</strong>, y (3) distingues cuándo usar <code>F6</code> (probar solo la escena abierta) frente a <code>F5</code> (lanzar el juego completo).</p>
+        </div>
       </section>
 
       <section class="card" aria-labelledby="flujo-ia-herramienta-titulo">
@@ -296,7 +302,7 @@
               </tr>
               <tr>
                 <td><strong>ERR-10</strong></td>
-                <td>Pulsas <code>F5</code> y aparece «no se ha definido ninguna escena principal».</td>
+                <td>Presionas <code>F5</code> y aparece «no se ha definido ninguna escena principal».</td>
                 <td>El proyecto no sabe por dónde empezar. Es lo normal en un proyecto nuevo y en la plantilla, donde se deja sin definir a propósito.</td>
                 <td>Acepta el diálogo para usar la escena actual, o fíjala en <em>Proyecto → Configuración del proyecto → Aplicación → Ejecutar</em>. Mientras construyes una sola pieza, usa <code>F6</code>, que no necesita escena principal.</td>
               </tr>

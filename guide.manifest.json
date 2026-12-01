@@ -48,7 +48,7 @@
   "project": {
     "caseStudy": "Centinela del Faro: aventura de acción 2D con vista superior (Top-Down) en dos zonas costeras con cristales de energía, drones patrulleros, HUD, audio local y guardado en JSON",
     "challenge": "Pasar desde nivel cero en videojuegos —apoyándose en lógica web previa— a dirigir un agente de IA para construir, probar, pulir y exportar Centinela del Faro en Godot 4 sin escribir código manual desde cero, consolidando un molde reutilizable para cualquier juego y motor.",
-    "finalProduct": "Proyecto jugable centinela-del-faro/ completo en Godot 4.7 o superior (2 niveles, escenas .tscn, scripts GDScript 4, sprites PNG y audio WAV locales) junto con los 9 hitos verificados en el Portafolio de Evidencias.",
+    "finalProduct": "Proyecto jugable centinela-del-faro/ completo en Godot 4.7 o superior (3 niveles, escenas .tscn, scripts GDScript 4, sprites PNG y audio WAV locales) junto con los 11 hitos verificados en el Portafolio de Evidencias.",
     "deliverablesRegistry": "deliverables.registry.json",
     "checkpoints": [
       {
@@ -149,22 +149,24 @@
     "knowledge": [
       "Tabla de traducción de conceptos Web/CRUD a bucle de juego (H01)",
       "Registro de decisión técnica comparando los 8 motores del mercado (H02)",
-      "Plano medido de transición 2D a 3D con presupuesto de fotograma y registro de licencias de activos (H08)"
+      "Plano medido de transición 2D a 3D con presupuesto de fotograma y registro de licencias de activos (H08)",
+      "Modelo de autoridad de servidor, validación de @rpc y sincronización en red con ENet (H10)"
     ],
     "performance": [
       "GDD de 1 página con corte vertical acotado (H03)",
       "Especificación coherente de estilo visual, licencias y audio (H04)",
       "Workspace inicializado con Git, PROJECT_CONTEXT.md y prompts CRTT+L (H05)",
-      "Calibración de balance jugable y diagnóstico de errores con V.E.R.A. (H07)"
+      "Calibración de balance jugable y diagnóstico de errores con V.E.R.A. (H07)",
+      "Diseño táctico de enemigos con NavigationAgent2D, RayCast2D y pausa de alerta justa (H11)"
     ],
     "product": [
-      "Proyecto jugable Centinela del Faro en Godot 4 con dos niveles y guardado JSON (H06)",
+      "Proyecto jugable Centinela del Faro en Godot 4 con tres niveles y guardado JSON (H06)",
       "Lista de publicación verificada y plano de transferencia multimotor consolidado en el Portafolio de Evidencias (H09)"
     ]
   },
   "assessment": {
     "instruments": [
-      "9 simuladores interactivos con evaluación determinista en 4 estados (válido, inválido, vacío y reinicio)",
+      "11 simuladores interactivos con evaluación determinista en 4 estados (válido, inválido, vacío y reinicio)",
       "Listas de verificación V.E.R.A. integradas en la Fase 4 de cada módulo",
       "Proyecto verificable en Godot 4 (centinela-del-faro/) con pruebas de integridad de escenas, scripts y activos",
       "Portafolio de Evidencias consolidado y exportable en Markdown desde el navegador"

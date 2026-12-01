@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Ruta completa de 11 módulos para crear videojuegos desde cero dirigiendo inteligencia artificial, pensada para desarrolladores web: desde el game loop hasta publicar el juego Centinela del Faro hecho en Godot 4." />
   <title>Guía Práctica: Creación de Videojuegos desde Cero en la Era de la IA</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
   <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/layout.css" />
@@ -45,9 +46,9 @@
           <li><a class="sidebar-link" href="modulo-6-construccion-centinela.html" data-nav-module="6"><span>6. Construir Centinela</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-7-gamefeel-depuracion.html" data-nav-module="7"><span>7. Game Feel y Debug</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-8-salto-2d-a-3d.html" data-nav-module="8"><span>8. Salto de 2D a 3D</span><span class="badge" data-nav-status>Pend.</span></a></li>
-          <li><a class="sidebar-link" href="modulo-9-publicacion-multimotor.html" data-nav-module="9"><span>9. Publicar y Transferir</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-10-multijugador-red.html" data-nav-module="10"><span>10. Multijugador en Red</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-11-ia-enemigos-navegacion.html" data-nav-module="11"><span>11. IA de Enemigos</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-9-publicacion-multimotor.html" data-nav-module="9"><span>9. Publicar y Transferir (Cierre)</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="glosario.html"><span>Glosario y Errores</span></a></li>
         </ul>
       </nav>
@@ -68,7 +69,7 @@
           <a class="btn" href="modulo-1-del-crud-al-gameloop.html">3. Ir al Módulo 1</a>
           <a class="btn" href="glosario.html">Glosario simple</a>
         </div>
-              <p class="badge">Material revisado en noviembre de 2026 · Verificado con Godot Engine 4.7 y Blender 5.3 · Las condiciones de licencia y los precios de las herramientas de IA cambian: confírmalos en la página oficial de cada una antes de publicar.</p>
+              <p class="badge">Material revisado en diciembre de 2026 · Verificado con Godot Engine 4.7 y Blender 5.3 · Las condiciones de licencia y los precios de las herramientas de IA cambian: confírmalos en la página oficial de cada una antes de publicar.</p>
       </section>
 
       <figure class="figure-slot editorial-figure">
@@ -95,6 +96,45 @@
             <h3>Cada módulo tiene 4 pestañas</h3>
             <p><strong>Pestaña 1:</strong> explicación en lenguaje claro. <strong>Pestaña 2:</strong> error típico vs. forma correcta. <strong>Pestaña 3:</strong> simulador interactivo y prompts. <strong>Pestaña 4:</strong> lista de chequeo y notas.</p>
           </article>
+        </div>
+
+        <div class="table-scroll" aria-label="Mapa rápido de páginas según tu necesidad">
+          <table>
+            <thead>
+              <tr>
+                <th>Qué necesitas ahora</th>
+                <th>Página recomendada</th>
+                <th>Qué encuentras ahí</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Nunca he abierto Godot 4</strong></td>
+                <td><a href="primeros-pasos-godot.html">Primeros Pasos: Godot 4</a></td>
+                <td>Instalación, los 5 paneles del editor, tu primera escena y los 5 fallos del primer arranque.</td>
+              </tr>
+              <tr>
+                <td><strong>Aprender en orden y practicar</strong></td>
+                <td><a href="modulo-1-del-crud-al-gameloop.html">Módulos 1–8 → 10–11 → 9 (Cierre)</a></td>
+                <td>11 módulos progresivos con simuladores interactivos, prompts CRTT+L y verificación V.E.R.A.</td>
+              </tr>
+              <tr>
+                <td><strong>Armar mi propio videojuego</strong></td>
+                <td><a href="tu-segundo-juego.html">Tu Segundo Juego</a></td>
+                <td>Plantilla en blanco (<code>plantilla-juego-propio.zip</code>), 6 hitos observables y autocomprobación paso a paso.</td>
+              </tr>
+              <tr>
+                <td><strong>Me salió un error o no entiendo una sigla</strong></td>
+                <td><a href="glosario.html">Glosario y Errores</a></td>
+                <td>26 conceptos traducidos desde desarrollo web y 13 errores frecuentes resueltos.</td>
+              </tr>
+              <tr>
+                <td><strong>Lanzar un juego propio o dictar clase</strong></td>
+                <td><a href="ruta-profesional.html">Ruta Profesional</a> · <a href="guia-docente.html">Guía del Docente</a></td>
+                <td>Las 7 fases del ciclo de vida con plantillas descargables, y guion de aula para instructores.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -284,9 +324,9 @@
           <article class="card-subtle"><h3><a href="modulo-6-construccion-centinela.html">Módulo 6 · Construir Centinela</a></h3><p>Paso a paso desde la línea 1: jugador animado, capas físicas, cristales, drones con FSM (máquina de estados), HUD, zonas y JSON.</p></article>
           <article class="card-subtle"><h3><a href="modulo-7-gamefeel-depuracion.html">Módulo 7 · Game Feel y Debug</a></h3><p>Pulido de sensaciones, balanceo justo, playtesting y diagnóstico de errores con IA.</p></article>
           <article class="card-subtle"><h3><a href="modulo-8-salto-2d-a-3d.html">Módulo 8 · El Salto de 2D a 3D</a></h3><p>Equivalencias 2D→3D, Blender con formato .glb, cámaras SpringArm3D e iluminación.</p></article>
-          <article class="card-subtle"><h3><a href="modulo-9-publicacion-multimotor.html">Módulo 9 · Publicar y Transferir</a></h3><p>Exportación a Windows/itch.io/Web y traducción de tu arquitectura a otros motores.</p></article>
           <article class="card-subtle"><h3><a href="modulo-10-multijugador-red.html">Módulo 10 · Multijugador en Red</a></h3><p>ENetMultiplayerPeer, autoridad de servidor, @rpc seguros y sincronización a 20 Hz.</p></article>
           <article class="card-subtle"><h3><a href="modulo-11-ia-enemigos-navegacion.html">Módulo 11 · IA de Enemigos</a></h3><p>NavigationAgent2D (A*), línea de visión con RayCast2D y estados tácticos con aviso.</p></article>
+          <article class="card-subtle"><h3><a href="modulo-9-publicacion-multimotor.html">Módulo 9 · Publicar y Transferir (Cierre)</a></h3><p>Exportación a Windows/itch.io/Web y traducción de tu arquitectura a otros motores.</p></article>
           <article class="card-subtle"><h3><a href="glosario.html">Glosario y Errores Comunes</a></h3><p>26 conceptos web→videojuegos y solución directa a los 13 fallos más frecuentes, incluidos los 5 del primer arranque.</p></article>
         </div>
       </section>

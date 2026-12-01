@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Icono de Guía Videojuegos con IA">
+  <rect width="64" height="64" rx="14" fill="#2f6f5e"/>
+  <path d="M32 10 L42 26 L38 26 L44 52 L20 52 L26 26 L22 26 Z" fill="#f3f7f4"/>
+  <circle cx="32" cy="21" r="4.5" fill="#e9b949"/>
+  <path d="M12 21 L22 18 L22 24 Z" fill="#e9b949" opacity="0.85"/>
+  <path d="M52 21 L42 18 L42 24 Z" fill="#e9b949" opacity="0.85"/>
+  <rect x="16" y="50" width="32" height="4" rx="2" fill="#9bc7b8"/>
+</svg>

@@ -233,3 +233,13 @@ Entrada, la suite de **43 aserciones** tenía **0 referencias** en el portal, y 
   - Se añadió 1 diagrama técnico SVG con variables `var(--...)` dentro de `[data-godot-hands-on]` en cada uno de los 11 módulos (`M1`–`M11`), más el mapa conceptual de las 6 piezas de Godot 4 en `glosario.html` y la línea de tiempo visual del Hito 0 al Hito 6 en `tu-segundo-juego.html`.
 - **Diseño dedicado de lectura y copia rápida (`css/components.css`, `js/ui/portal-ui.js`):**
   - Tarjeta acentuada para `[data-godot-hands-on]`, insignia de tiempo estimado (`.hands-on-header`), círculos numerados en pasos, teclas físicas `<kbd>` y función `enhanceHandsOnCodeBlocks()` para dotar de botón **Copiar código** a cada bloque GDScript 4 sin usar `setTimeout`.
+
+## Iteración 14 · 2026-12-01 (Claridad pedagógica ampliada, orden recomendado en menú lateral, licencias oficiales verificadas y `favicon.svg`)
+- **Navegación lateral coherente en las 17 páginas HTML:** se ubicó `9. Publicar y Transferir (Cierre)` después de `10. Multijugador en Red` y `11. IA de Enemigos` (respetando el flujo pedagógico `M1–M8 → M10–M11 → cierre M9` sin cambiar las URLs existentes), se reordenó igual el grid de tarjetas en `index.html` y se promovió `Siguiente: Ruta Profesional →` como acción primaria en el cierre de `modulo-9-publicacion-multimotor.html`.
+- **Orientación desde cero y autocomprobación (`index.html`, `primeros-pasos-godot.html`, `tu-segundo-juego.html`):**
+  - Se añadió en `index.html` el **Mapa rápido de páginas según tu necesidad** para distinguir al primer vistazo rampa de inicio, módulos, juego propio, glosario y ruta profesional/docente.
+  - Se incorporó la **Comprobación rápida antes de pasar al Módulo 1** en `primeros-pasos-godot.html` y se corrigieron giros `es-CO` (`Pulsas` → `Presionas`).
+  - Se añadió la **Prueba de fuego sin mirar la solución (Hito 0 → Hito 2)** en `tu-segundo-juego.html` con pasos exactos en el editor y 4 diagnósticos inmediatos.
+- **Licencias verificadas y micro-glosas en lenguaje llano (`modulo-4-arte-ui-audio.html`, `modulo-8-salto-2d-a-3d.html`):**
+  - Se verificaron en fuentes oficiales (`2026-12-01`) las condiciones de uso comercial y plan gratuito de Meshy, Tripo, Hyper3D Rodin y Adobe Mixamo, se explicaron *PBR*, *rigging* y *topología de cuadriláteros* en lenguaje llano y se corrigieron las erratas `rigea` y `Si te salta uno`.
+- **Cero `404` por favicon (`img/favicon.svg` + 18 páginas HTML):** se creó el icono SVG offline en paleta Verde Salvia y se enlazó en todas las páginas del portal y en `downloads/gdd-centinela-del-faro.html`, con validación automatizada en `tests/portal.test.mjs`.
