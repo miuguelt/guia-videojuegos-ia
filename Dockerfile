@@ -18,6 +18,8 @@ COPY modulo-7-gamefeel-depuracion.html /usr/share/nginx/html/
 COPY modulo-8-salto-2d-a-3d.html /usr/share/nginx/html/
 COPY modulo-9-publicacion-multimotor.html /usr/share/nginx/html/
 COPY primeros-pasos-godot.html /usr/share/nginx/html/
+COPY ruta-profesional.html /usr/share/nginx/html/
+COPY tu-segundo-juego.html /usr/share/nginx/html/
 COPY devbrain-prose.css /usr/share/nginx/html/
 COPY devbrain-prose.js /usr/share/nginx/html/
 COPY guide.manifest.json /usr/share/nginx/html/

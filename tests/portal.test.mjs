@@ -446,13 +446,26 @@ test("6. Integridad de las 17 páginas HTML, ilustraciones SVG, manifest/registr
 
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, "guide.manifest.json"), "utf8"));
   const registry = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, "deliverables.registry.json"), "utf8"));
+  const dockerfile = fs.readFileSync(path.join(ROOT_DIR, "Dockerfile"), "utf8");
   assert.equal(manifest.project.checkpoints.length, 11);
   assert.equal(registry.artifacts.length, 11);
 
   for (const file of htmlFiles) {
     const fullPath = path.join(ROOT_DIR, file);
     assert.ok(fs.existsSync(fullPath), `Falta ${file}`);
+    assert.ok(
+      dockerfile.split(/\r?\n/).includes(`COPY ${file} /usr/share/nginx/html/`),
+      `${file} debe incluirse en la imagen Docker`
+    );
     const html = fs.readFileSync(fullPath, "utf8");
+    for (const [, href] of html.matchAll(/href="([^"]+\.html)(?:#[^"]*)?"/gi)) {
+      if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(href)) continue;
+      const target = href.split(/[?#]/, 1)[0];
+      assert.ok(
+        fs.existsSync(path.resolve(ROOT_DIR, path.dirname(file), target)),
+        `Enlace local roto en ${file}: ${href}`
+      );
+    }
 
     assert.match(html, /<html lang="es-CO">/i);
     assert.match(html, /<meta name="viewport"/i);
