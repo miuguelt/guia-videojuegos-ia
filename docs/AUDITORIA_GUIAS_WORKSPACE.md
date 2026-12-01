@@ -1,6 +1,6 @@
 # Auditoría reconstruida del workspace de guías
 
-**Fecha de revisión:** 2026-12-01  
+**Fecha de revisión:** 2026-12-01
 **Estado:** reconstrucción parcial basada en evidencia local; no es una recuperación literal del informe original.
 
 ## Alcance y fuentes
