@@ -71,7 +71,7 @@
   <!-- Nodo 1: Leer entrada -->
   <rect x="646" y="114" width="144" height="46" rx="10" fill="#356048" stroke="#1b2a22" stroke-width="2"/>
   <text x="718" y="134" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">1. Leer entrada</text>
-  <text x="718" y="151" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" fill="#e6f4ec">Teclado, ratón o mando</text>
+  <text x="718" y="151" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" fill="#e6f4ec">Teclado, mouse o mando</text>
 
   <!-- Nodo 2: Física + delta -->
   <rect x="778" y="240" width="136" height="48" rx="10" fill="#ffffff" stroke="#256445" stroke-width="2.5"/>
