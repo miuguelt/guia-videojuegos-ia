@@ -153,7 +153,7 @@
     const input = document.getElementById("lab5-prompt");
     if (!input) return;
     const valid = [
-      "Contexto: Proyecto Centinela del Faro en Godot 4.3 con PROJECT_CONTEXT.md.",
+      "Contexto: Proyecto Centinela del Faro en Godot 4.7 con PROJECT_CONTEXT.md.",
       "Rol: Actúa como programador senior de GDScript 4.",
       "Tarea: Crea res://scripts/jugador.gd para mover en 8 direcciones con CharacterBody2D.",
       "Tono: Claro y en español de Colombia (es-CO).",
@@ -232,23 +232,45 @@
     const poly = document.getElementById("lab8-poly");
     const lights = document.getElementById("lab8-lights");
     if (!fmt || !poly || !lights) return;
-    const read = () => ({ modelFormat: fmt.value, polyCountK: poly.value, dynamicLights: lights.value });
+    const platform = document.getElementById("lab8-platform");
+    const calls = document.getElementById("lab8-drawcalls");
+    const materials = document.getElementById("lab8-materials");
+    const valorDe = (campo) => (campo ? campo.value : undefined);
+    const read = () => ({
+      modelFormat: fmt.value,
+      polyCountK: poly.value,
+      dynamicLights: lights.value,
+      targetPlatform: platform ? platform.value : "laptop",
+      drawCalls: valorDe(calls),
+      uniqueMaterials: valorDe(materials)
+    });
+    const fijar = (campo, valor) => {
+      if (campo) campo.value = valor;
+    };
     onClick("lab8-run", () => showResult(box, scl.evaluate2dTo3dLab(read(), "eval"), 8));
     onClick("lab8-bad", () => {
       fmt.value = "blend";
       poly.value = "950";
       lights.value = "18";
+      fijar(platform, "web");
+      fijar(calls, "4200");
+      fijar(materials, "260");
       showResult(box, scl.evaluate2dTo3dLab(read(), "eval"), 8);
     });
     onClick("lab8-empty", () => {
       poly.value = "";
       lights.value = "";
+      fijar(calls, "");
+      fijar(materials, "");
       showResult(box, scl.evaluate2dTo3dLab(read(), "eval"), 8);
     });
     onClick("lab8-reset", () => {
       fmt.value = "glb";
       poly.value = "42";
       lights.value = "2";
+      fijar(platform, "laptop");
+      fijar(calls, "300");
+      fijar(materials, "12");
       showResult(box, scl.evaluate2dTo3dLab({}, "reset"), 8);
     });
   }

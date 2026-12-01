@@ -1,4 +1,4 @@
-# ADR-001: Adopción de Portal Educativo Offline-First
+# ADR-002: Adopción de Portal Educativo Offline-First
 
 - **Fecha:** 2026-11-21
 - **Estado:** Aceptado

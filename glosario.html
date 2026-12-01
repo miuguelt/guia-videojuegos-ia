@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Glosario filtrable de términos de desarrollo de videojuegos, diccionario de siglas y solución a los bloqueos más comunes al trabajar con Godot 4 e inteligencia artificial." />
   <title>Glosario CRUD → Videojuegos y Errores Frecuentes</title>
   <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
   <link rel="stylesheet" href="css/tokens.css" />
@@ -33,6 +34,8 @@
         <ul class="sidebar-nav">
           <li><a class="sidebar-link" href="index.html"><span>Inicio · Ruta Completa</span></a></li>
           <li><a class="sidebar-link" href="primeros-pasos-godot.html"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="tu-segundo-juego.html"><span>Tu Segundo Juego</span></a></li>
+          <li><a class="sidebar-link" href="ruta-profesional.html"><span>Ruta Profesional</span></a></li>
           <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
           <li><a class="sidebar-link" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
@@ -57,6 +60,48 @@
         <h1>Glosario práctico y solución rápida a los errores más frecuentes</h1>
         <p>Consulta al instante cualquier término del mundo de los videojuegos traducido desde tu experiencia previa en desarrollo web y bases de datos, o abre el solucionador de errores cuando algo falle en Godot 4.</p>
       </section>
+
+      <figure class="figure-slot">
+        <svg role="img" aria-label="Mapa conceptual de las 6 piezas de un videojuego en Godot 4: Game Loop, Escenas y Nodos, Física y Colisiones, Señales desacopladas, Arte y Audio, y Guardado JSON" viewBox="0 0 840 245">
+          <rect x="20" y="20" width="245" height="90" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+          <text x="36" y="48" fill="var(--accent-strong)" font-size="13" font-weight="700">1. Game Loop (60 FPS)</text>
+          <text x="36" y="70" fill="var(--text-main)" font-size="12">_physics_process(delta)</text>
+          <text x="36" y="90" fill="var(--text-muted)" font-size="11">Equivale al ciclo del servidor en tiempo real</text>
+
+          <rect x="295" y="20" width="245" height="90" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+          <text x="311" y="48" fill="var(--accent-strong)" font-size="13" font-weight="700">2. Escenas (.tscn) y Nodos</text>
+          <text x="311" y="70" fill="var(--text-main)" font-size="12">CharacterBody2D, Area2D, Label</text>
+          <text x="311" y="90" fill="var(--text-muted)" font-size="11">Equivale a componentes reutilizables</text>
+
+          <rect x="570" y="20" width="250" height="90" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+          <text x="586" y="48" fill="var(--accent-strong)" font-size="13" font-weight="700">3. Física (Layer / Mask)</text>
+          <text x="586" y="70" fill="var(--text-main)" font-size="12">CollisionShape2D + move_and_slide()</text>
+          <text x="586" y="90" fill="var(--text-muted)" font-size="11">Controla qué toca a qué sin atravesar</text>
+
+          <line x1="265" y1="65" x2="295" y2="65" stroke="var(--accent)" stroke-width="2"></line>
+          <line x1="540" y1="65" x2="570" y2="65" stroke="var(--accent)" stroke-width="2"></line>
+          <line x1="418" y1="110" x2="418" y2="135" stroke="var(--accent)" stroke-width="2"></line>
+
+          <rect x="20" y="135" width="245" height="90" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"></rect>
+          <text x="36" y="163" fill="var(--ok)" font-size="13" font-weight="700">4. Señales (Signals)</text>
+          <text x="36" y="185" fill="var(--text-main)" font-size="12">emit() → .connect(funcion)</text>
+          <text x="36" y="205" fill="var(--text-muted)" font-size="11">Comunica nodos sin acoplar rutas</text>
+
+          <rect x="295" y="135" width="245" height="90" rx="10" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2"></rect>
+          <text x="311" y="163" fill="var(--warn)" font-size="13" font-weight="700">5. Arte, HUD y Audio</text>
+          <text x="311" y="185" fill="var(--text-main)" font-size="12">AnimatedSprite2D + Buses + CanvasLayer</text>
+          <text x="311" y="205" fill="var(--text-muted)" font-size="11">Identidad visual y respuesta clara</text>
+
+          <rect x="570" y="135" width="250" height="90" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+          <text x="586" y="163" fill="var(--accent-strong)" font-size="13" font-weight="700">6. Estado y Guardado JSON</text>
+          <text x="586" y="185" fill="var(--text-main)" font-size="12">Autoload EstadoJuego + user://save.json</text>
+          <text x="586" y="205" fill="var(--text-muted)" font-size="11">Persistencia local segura entre zonas</text>
+
+          <line x1="265" y1="180" x2="295" y2="180" stroke="var(--accent)" stroke-width="2"></line>
+          <line x1="540" y1="180" x2="570" y2="180" stroke="var(--accent)" stroke-width="2"></line>
+        </svg>
+        <figcaption>Mapa visual: cómo se conectan las 6 piezas clave de cualquier juego hecho en Godot 4.</figcaption>
+      </figure>
 
       <section class="card" aria-labelledby="glosario-buscador-titulo">
         <h2 id="glosario-buscador-titulo">Buscador filtrable de 26 términos clave</h2>
@@ -89,7 +134,7 @@
         <div class="grid-cards">
           <article class="card-subtle">
             <h3>Marco MDA (Mecánicas → Dinámicas → Estética)</h3>
-            <p>Modelo para diseñar de atrás hacia adelante o validar en orden: reglas exactas del juego (Mecánicas), comportamiento emergente durante la partida (Dinámicas) y emoción que vive quien juega (Estética).</p>
+            <p>Sigla de <em>Mechanics, Dynamics, Aesthetics</em>. Modelo para diseñar de atrás hacia adelante o validar en orden: reglas exactas del juego (Mecánicas), comportamiento emergente durante la partida (Dinámicas) y emoción que vive quien juega (Estética, <em>Aesthetics</em>).</p>
           </article>
           <article class="card-subtle">
             <h3>Bucle riesgo-recompensa</h3>
@@ -100,22 +145,100 @@
             <p>Secuencia segura para cualquier mapa: 1) zona segura para aprender controles, 2) primer reto aislado sin peligro letal, 3) combinación con riesgo-recompensa y 4) clímax y baliza de salida.</p>
           </article>
           <article class="card-subtle">
+            <h3><em>Greyboxing</em> (Bloqueo geométrico)</h3>
+            <p>Técnica para prototipar niveles usando cajas o rectángulos simples con colisión (<code>StaticBody2D</code> + <code>ColorRect</code> en 2D, o <code>CSGBox3D</code> en 3D) antes de agregar arte final, validando pasillos, ritmo y saltos desde el primer minuto.</p>
+          </article>
+          <article class="card-subtle">
             <h3>Inspector y anotación <code>@export</code></h3>
             <p>Panel derecho de Godot 4 donde ajustas propiedades sin editar código. Toda variable declarada con <code>@export var</code> en un script <code>.gd</code> aparece editable allí por escena.</p>
           </article>
           <article class="card-subtle">
             <h3>Árbol de Escenas y FileSystem (<code>res://</code>)</h3>
-            <p>El Árbol de Escenas muestra la jerarquía de nodos de la escena abierta (equivalente al DOM de un componente), mientras FileSystem lista archivos reales del proyecto bajo la raíz <code>res://</code>.</p>
+            <p>El Árbol de Escenas muestra la jerarquía de nodos de la escena abierta (equivalente al <strong>DOM</strong>, <em>Document Object Model</em>, de un componente web), mientras FileSystem lista archivos reales del proyecto bajo la raíz <code>res://</code>.</p>
           </article>
           <article class="card-subtle">
             <h3><code>NavigationAgent2D</code> y <code>RayCast2D</code></h3>
-            <p>Nodos de Godot 4 para IA de enemigos: el primero calcula rutas <code>A*</code> rodeando muros dentro de un mapa navegable; el segundo lanza un rayo de línea de visión para detectar obstáculos.</p>
+            <p>Nodos de Godot 4 para IA de enemigos: el primero calcula rutas <code>A*</code> («A-estrella», camino óptimo) rodeando muros dentro de un mapa navegable; el segundo lanza un rayo de línea de visión para detectar obstáculos.</p>
           </article>
         </div>
       </section>
 
+      <section class="card" aria-labelledby="glosario-siglas-titulo">
+        <h2 id="glosario-siglas-titulo">Diccionario rápido de siglas y acrónimos usados en la guía</h2>
+        <p>Consulta aquí qué significan todas las siglas que aparecen en los 11 módulos, ordenadas alfabéticamente:</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Sigla</th>
+                <th>Nombre completo</th>
+                <th>Qué significa en palabras simples</th>
+                <th>Módulos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>A*</strong></td><td>Algoritmo A-estrella (<em>A-star</em>)</td><td>Método de búsqueda que encuentra la ruta más corta rodeando obstáculos.</td><td>M11</td></tr>
+              <tr><td><strong>AAA</strong></td><td>Triple A (<em>Triple-A</em>)</td><td>Videojuegos y estudios de superproducción con presupuestos muy altos.</td><td>M2</td></tr>
+              <tr><td><strong>ADR</strong></td><td><em>Architecture Decision Record</em></td><td>Registro breve que documenta qué tecnología elegiste y por qué.</td><td>M2</td></tr>
+              <tr><td><strong>API</strong></td><td><em>Application Programming Interface</em></td><td>Conjunto de funciones y reglas que expone un motor o servicio para usarlo desde código.</td><td>M1, M2, M5</td></tr>
+              <tr><td><strong>BFS</strong></td><td><em>Breadth-First Search</em></td><td>Búsqueda en anchura paso a paso usada para comprobar si un nivel tiene camino hacia la salida.</td><td>M3</td></tr>
+              <tr><td><strong>CC0</strong></td><td><em>Creative Commons Zero</em></td><td>Licencia de dominio público: puedes usar y publicar el recurso gratis sin restricciones.</td><td>M4, M8</td></tr>
+              <tr><td><strong>COOP / COEP</strong></td><td><em>Cross-Origin Opener / Embedder Policy</em></td><td>Cabeceras de seguridad web que exigen los navegadores si activas hilos paralelos (<code>SharedArrayBuffer</code>).</td><td>M9</td></tr>
+              <tr><td><strong>CRTT+L</strong></td><td>Contexto, Rol, Tarea, Tono y Límites</td><td>Método de cinco pilares en orden para redactar instrucciones claras a la IA.</td><td>Todos</td></tr>
+              <tr><td><strong>CRUD</strong></td><td><em>Create, Read, Update, Delete</em></td><td>Ciclo clásico de aplicaciones de datos: Crear, Leer, Actualizar y Borrar registros.</td><td>M1</td></tr>
+              <tr><td><strong>CSS</strong></td><td><em>Cascading Style Sheets</em></td><td>Hojas de estilo en cascada usadas para dar presentación visual en web.</td><td>M1</td></tr>
+              <tr><td><strong>DOM</strong></td><td><em>Document Object Model</em></td><td>Árbol de etiquetas y elementos que representa una página en el navegador.</td><td>M1</td></tr>
+              <tr><td><strong>ECS</strong></td><td><em>Entity Component System</em></td><td>Arquitectura (como la de Bevy) que separa entidades, datos y sistemas lógicos.</td><td>M2</td></tr>
+              <tr><td><strong>FBX</strong></td><td><em>Filmbox</em></td><td>Formato propietario de Autodesk para modelos 3D; en Godot se prefiere <code>.glb</code>.</td><td>M8</td></tr>
+              <tr><td><strong>FPS</strong></td><td><em>Frames Per Second</em></td><td>Cuadros o fotogramas dibujados en pantalla cada segundo (ej. 60 FPS).</td><td>M1, M7, M8</td></tr>
+              <tr><td><strong>FSM</strong></td><td><em>Finite State Machine</em></td><td>Máquina de estados finitos que separa modos de un enemigo (ej. Patrulla, Persecución, Retorno).</td><td>M6, M11</td></tr>
+              <tr><td><strong>GDD</strong></td><td><em>Game Design Document</em></td><td>Documento de Diseño de Videojuego: plano breve con bucle central, controles, victoria y derrota.</td><td>M3</td></tr>
+              <tr><td><strong>GL / OpenGL</strong></td><td><em>Open Graphics Library</em></td><td>Estándar gráfico abierto usado por el renderizador compatible <code>GL Compatibility</code> de Godot 4.</td><td>M2, M5</td></tr>
+              <tr><td><strong>glTF / .glb</strong></td><td><em>GL Transmission Format</em></td><td>Estándar abierto 3D; su archivo binario <code>.glb</code> empaqueta malla, texturas y materiales juntos.</td><td>M8</td></tr>
+              <tr><td><strong>GML</strong></td><td><em>GameMaker Language</em></td><td>Lenguaje propio del motor GameMaker para programar juegos 2D.</td><td>M2</td></tr>
+              <tr><td><strong>GPU</strong></td><td><em>Graphics Processing Unit</em></td><td>Unidad de procesamiento gráfico (tarjeta de video) encargada de dibujar escenas 2D y 3D.</td><td>M2, M8</td></tr>
+              <tr><td><strong>GUID</strong></td><td><em>Globally Unique Identifier</em></td><td>Identificador único largo generado internamente por editores como Unity en sus escenas.</td><td>M2</td></tr>
+              <tr><td><strong>HTML5</strong></td><td><em>HyperText Markup Language</em> v5</td><td>Estándar web moderno con Canvas y audio para jugar directo en navegador.</td><td>M2, M9</td></tr>
+              <tr><td><strong>HTTP</strong></td><td><em>HyperText Transfer Protocol</em></td><td>Protocolo de peticiones y respuestas entre navegador y servidor web.</td><td>M1, M9</td></tr>
+              <tr><td><strong>HUD</strong></td><td><em>Heads-Up Display</em></td><td>Interfaz fija superpuesta sobre el juego que muestra vidas, puntos, objetivo y pausa.</td><td>M1, M4, M6</td></tr>
+              <tr><td><strong>Hz</strong></td><td>Hercios (<em>Hertz</em>)</td><td>Veces por segundo que se actualiza un monitor (60 Hz, 144 Hz) o la red multijugador (20 Hz).</td><td>M1, M10</td></tr>
+              <tr><td><strong>IA</strong></td><td>Inteligencia Artificial</td><td>Tanto los asistentes externos que ayudan a programar como la lógica táctica de enemigos.</td><td>Todos</td></tr>
+              <tr><td><strong>IDE</strong></td><td><em>Integrated Development Environment</em></td><td>Entorno de Desarrollo Integrado (como VS Code, Cursor o Antigravity) para editar proyectos.</td><td>Inicio, M5</td></tr>
+              <tr><td><strong>JSON</strong></td><td><em>JavaScript Object Notation</em></td><td>Formato de texto estructurado en pares clave-valor ideal para guardar partidas locales.</td><td>M1, M6</td></tr>
+              <tr><td><strong>LAN</strong></td><td><em>Local Area Network</em></td><td>Red de área local para conectar jugadores en el mismo hogar o aula sin internet externo.</td><td>M10</td></tr>
+              <tr><td><strong>MDA</strong></td><td><em>Mechanics, Dynamics, Aesthetics</em></td><td>Marco de diseño: Mecánicas (reglas), Dinámicas (comportamiento) y Estética (emoción).</td><td>M3</td></tr>
+              <tr><td><strong>MIT</strong></td><td>Licencia del <em>Massachusetts Institute of Technology</em></td><td>Licencia libre muy permisiva que te permite publicar y vender juegos sin pagar regalías.</td><td>M2</td></tr>
+              <tr><td><strong>MP3 / OGG / WAV</strong></td><td>Formatos de audio digital</td><td><strong>WAV</strong> (<em>Waveform</em>): sin compresión y disparo instantáneo para efectos; <strong>OGG</strong>: libre y liviano para música; <strong>MP3</strong>: comprimido con micro-silencio inicial.</td><td>M4</td></tr>
+              <tr><td><strong>MVP / PRD</strong></td><td><em>Minimum Viable Product</em> / <em>Product Requirements Document</em></td><td>Producto Mínimo Viable y Documento de Requisitos, equivalentes web al corte vertical y al GDD.</td><td>Glosario</td></tr>
+              <tr><td><strong>PBR</strong></td><td><em>Physically Based Rendering</em></td><td>Renderizado basado en físicas reales de luz, color base y rugosidad de materiales 3D.</td><td>M8</td></tr>
+              <tr><td><strong>.pck</strong></td><td><em>Pack</em> (paquete de recursos)</td><td>Archivo binario generado al exportar en Godot que empaqueta escenas, sprites y scripts.</td><td>M9</td></tr>
+              <tr><td><strong>PNG</strong></td><td><em>Portable Network Graphics</em></td><td>Formato de imagen sin pérdida ideal para sprites porque conserva bordes nítidos y transparencia.</td><td>M4, M8</td></tr>
+              <tr><td><strong>QA</strong></td><td><em>Quality Assurance</em></td><td>Aseguramiento de calidad: pruebas sistemáticas para detectar fallos y desbalances.</td><td>M7</td></tr>
+              <tr><td><strong>RAM</strong></td><td><em>Random Access Memory</em></td><td>Memoria principal rápida del computador donde vive el juego mientras está abierto.</td><td>M1, M2</td></tr>
+              <tr><td><strong>REST</strong></td><td><em>Representational State Transfer</em></td><td>Estilo común de APIs web basadas en rutas HTTP sobre recursos.</td><td>M1, M10</td></tr>
+              <tr><td><strong>RGBA</strong></td><td><em>Red, Green, Blue, Alpha</em></td><td>Modelo de color de tres canales básicos más un cuarto canal (<em>Alpha</em>) de transparencia.</td><td>M4</td></tr>
+              <tr><td><strong>RPC</strong></td><td><em>Remote Procedure Call</em></td><td>Llamada a Procedimiento Remoto: mensaje en red (<code>@rpc</code>) para ejecutar o pedir acciones entre servidor y clientes.</td><td>M10</td></tr>
+              <tr><td><strong>RPG</strong></td><td><em>Role-Playing Game</em></td><td>Juego de rol con progresión de personaje, estadísticas o combate por turnos.</td><td>M3, M9</td></tr>
+              <tr><td><strong>RTX</strong></td><td>Línea NVIDIA RTX</td><td>Tarjetas gráficas dedicadas orientadas a 3D avanzado y trazado de rayos.</td><td>M2</td></tr>
+              <tr><td><strong>SPA</strong></td><td><em>Single-Page Application</em></td><td>Aplicación web estática de una sola página cargada en el navegador.</td><td>Glosario</td></tr>
+              <tr><td><strong>SQL</strong></td><td><em>Structured Query Language</em></td><td>Lenguaje estándar para consultar y modificar bases de datos relacionales.</td><td>M1</td></tr>
+              <tr><td><strong>TS / JS</strong></td><td><em>TypeScript / JavaScript</em></td><td>Lenguajes principales de la web y de motores como Phaser 3 (TS añade tipado estático a JS).</td><td>M2, M9</td></tr>
+              <tr><td><strong>UDP</strong></td><td><em>User Datagram Protocol</em></td><td>Protocolo de red ligero y veloz usado por videojuegos en tiempo real para evitar esperas largas.</td><td>M10</td></tr>
+              <tr><td><strong>UI / UX</strong></td><td><em>User Interface / User Experience</em></td><td><strong>UI</strong>: botones, textos y menús visibles; <strong>UX</strong>: qué tan claro y cómodo resulta usarlos.</td><td>M4</td></tr>
+              <tr><td><strong>V.E.R.A.</strong></td><td>Verificar, Examinar, Revisar y Atribuir</td><td>Lista humana de control después de recibir cualquier código o recurso de la IA.</td><td>Todos</td></tr>
+              <tr><td><strong>VR</strong></td><td><em>Virtual Reality</em></td><td>Realidad virtual con visores inmersivos.</td><td>M2</td></tr>
+              <tr><td><strong>WASD</strong></td><td>Teclas <code>W</code>, <code>A</code>, <code>S</code>, <code>D</code></td><td>Combinación estándar en teclado de PC para mover un personaje en cuatro o más direcciones.</td><td>Inicio, M3</td></tr>
+              <tr><td><strong>WASM</strong></td><td><em>WebAssembly</em></td><td>Formato binario rápido que permite ejecutar el motor Godot dentro del navegador web.</td><td>M9</td></tr>
+              <tr><td><strong>WCAG AA</strong></td><td><em>Web Content Accessibility Guidelines</em> (nivel AA)</td><td>Estándar internacional de accesibilidad visual que exige contraste suficiente para leer sin fatiga.</td><td>M4</td></tr>
+              <tr><td><strong>YAML</strong></td><td><em>YAML Ain't Markup Language</em></td><td>Formato de texto por indentación usado para archivos de configuración o metadatos.</td><td>M2</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <section class="card" aria-labelledby="errores-frecuentes-titulo">
-        <h2 id="errores-frecuentes-titulo">Los 8 bloqueos más comunes al trabajar con Godot 4 e IA (y cómo resolverlos)</h2>
+        <h2 id="errores-frecuentes-titulo">Los 13 bloqueos más comunes al trabajar con Godot 4 e IA (y cómo resolverlos)</h2>
+        <p>Los ocho primeros aparecen mientras construyes. Los cinco últimos (<code>ERR-09</code> a <code>ERR-13</code>) son los del primer arranque, y están explicados con más detalle en <a href="primeros-pasos-godot.html#primer-arranque-titulo">Primeros Pasos con Godot 4</a>.</p>
         <details class="accordion-card" open>
           <summary>ERR-01 · Error: Invalid call. Nonexistent function 'move_and_slide' o demasiados argumentos</summary>
           <p><strong>Causa:</strong> La IA generó código de Godot 3 pasando la velocidad como argumento o sobre un nodo <code>Node2D</code> en vez de <code>CharacterBody2D</code>.</p>
@@ -155,6 +278,31 @@
           <summary>ERR-08 · El juego funciona en Windows pero falla al subirlo a itch.io / Web</summary>
           <p><strong>Causa:</strong> Diferencias entre mayúsculas y minúsculas en rutas <code>res://</code> (Windows las ignora, pero la web y Linux distinguen <code>Guardiana.png</code> de <code>guardiana.png</code>).</p>
           <p><strong>Solución:</strong> Usa exclusivamente minúsculas y guiones bajos (<code>snake_case</code>) en todos los archivos y carpetas.</p>
+        </details>
+        <details class="accordion-card">
+          <summary>ERR-09 · «Windows protegió su PC» al abrir Godot, o el antivirus borra el ejecutable</summary>
+          <p><strong>Causa:</strong> Godot se distribuye como programa portable sin instalador ni firma de editor conocido, y SmartScreen desconfía de cualquier ejecutable nuevo sin reputación. No indica que el archivo esté infectado.</p>
+          <p><strong>Solución:</strong> <strong>Más información → Ejecutar de todas formas</strong>. Descárgalo solo de <code>godotengine.org/download</code>; si viene de otro sitio, bórralo en lugar de darle la excepción.</p>
+        </details>
+        <details class="accordion-card">
+          <summary>ERR-10 · Al presionar F5 aparece «no se ha definido ninguna escena principal»</summary>
+          <p><strong>Causa:</strong> El proyecto no tiene fijado por dónde empezar. Es lo normal en un proyecto nuevo y en <code>plantilla-juego-propio/</code>, donde se deja sin definir a propósito.</p>
+          <p><strong>Solución:</strong> Acepta el diálogo para usar la escena actual, o fíjala en <em>Proyecto → Configuración del proyecto → Aplicación → Ejecutar</em>. Mientras pruebas una sola pieza, usa <code>F6</code>, que no necesita escena principal.</p>
+        </details>
+        <details class="accordion-card">
+          <summary>ERR-11 · Godot avisa que el proyecto se creó con otra versión y ofrece convertirlo</summary>
+          <p><strong>Causa:</strong> La versión 4.x instalada no es la que generó el proyecto. La conversión reescribe los archivos <code>.tscn</code> y no siempre es reversible.</p>
+          <p><strong>Solución:</strong> Cierra sin convertir, copia la carpeta como respaldo y abre la copia. Esta guía se verificó con <strong>Godot 4.7</strong>: instala esa versión antes de aceptar una conversión.</p>
+        </details>
+        <details class="accordion-card">
+          <summary>ERR-12 · Todo sale sin textura y la consola repite «Failed loading resource»</summary>
+          <p><strong>Causa:</strong> Falta <code>.godot/</code>, la caché donde el motor guarda imágenes y sonidos ya convertidos. El <code>.gitignore</code> la excluye, así que un proyecto recién clonado o descomprimido llega siempre sin ella.</p>
+          <p><strong>Solución:</strong> No toques los archivos. Godot reimporta solo al abrir: espera a que termine la barra de progreso de abajo a la derecha y reinicia el editor. Si persiste, cierra Godot, borra <code>.godot/</code> y vuelve a abrir.</p>
+        </details>
+        <details class="accordion-card">
+          <summary>ERR-13 · «Mixed use of tabs and spaces for indentation» al pegar código de un chat</summary>
+          <p><strong>Causa:</strong> En GDScript la sangría es sintaxis, igual que las llaves en JavaScript o PHP, y el editor de Godot trabaja con tabulaciones. El navegador pegó espacios. No es un fallo de la IA ni del código que entregó.</p>
+          <p><strong>Solución:</strong> En el editor de <strong>Script</strong>, menú <em>Editar → Sangrado → Convertir sangría en tabulaciones</em> (<em>Edit → Indentation → Convert Indent to Tabs</em>) y guarda con <code>Ctrl+S</code>. No lo corrijas línea por línea.</p>
         </details>
       </section>
 

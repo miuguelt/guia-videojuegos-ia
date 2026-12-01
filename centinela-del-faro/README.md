@@ -3,7 +3,7 @@
 Videojuego 2D vista superior (*Top-Down*) incluido como ejemplo ejecutable de la guía educativa **Creación de Videojuegos desde Cero en la Era de la IA**.
 
 ## Cómo abrirlo y jugar en 5 pasos
-1. Descarga **Godot Engine 4.3+** (versión estándar GDScript) desde [godotengine.org](https://godotengine.org/).
+1. Descarga **Godot Engine 4.7 o superior** (versión estándar GDScript) desde [godotengine.org](https://godotengine.org/).
 2. Abre Godot y haz clic en **Importar**.
 3. Selecciona el archivo `project.godot` dentro de esta carpeta `centinela-del-faro/`.
 4. Haz clic en **Importar y editar**.

@@ -37,7 +37,9 @@ body {
 
 .portal-shell {
   display: grid;
-  grid-template-columns: 1fr;
+  /* En movil la unica pista tambien necesita minimo cero: de lo contrario el
+     contenido mas ancho de la pagina arrastra todo el armazon. */
+  grid-template-columns: minmax(0, 1fr);
   min-height: 100vh;
 }
 
@@ -156,8 +158,20 @@ body {
 .grid-two,
 .ia-lanes {
   display: grid;
-  grid-template-columns: 1fr;
+  /* minmax(0, 1fr) y no 1fr: una pista 1fr toma como minimo el ancho de su
+     contenido, y un bloque de codigo largo desbordaria la pagina. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
+}
+
+/* Un item de rejilla toma como tamano minimo el de su contenido. Sin esto, un
+   bloque de codigo largo ensancha la columna y arrastra toda la pagina a
+   desplazamiento horizontal en pantallas estrechas (Regla 7.4). */
+.grid-cards > *,
+.grid-two > *,
+.ia-lanes > *,
+.engine-grid > * {
+  min-inline-size: 0;
 }
 
 .engine-grid {

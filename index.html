@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ruta completa de 11 módulos para crear videojuegos desde cero dirigiendo inteligencia artificial, pensada para desarrolladores web: desde el game loop hasta publicar el juego Centinela del Faro hecho en Godot 4." />
   <title>Guía Práctica: Creación de Videojuegos desde Cero en la Era de la IA</title>
   <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
   <link rel="stylesheet" href="css/tokens.css" />
@@ -33,6 +34,8 @@
         <ul class="sidebar-nav">
           <li><a class="sidebar-link is-active" href="index.html" aria-current="page"><span>Inicio · Ruta Completa</span></a></li>
           <li><a class="sidebar-link" href="primeros-pasos-godot.html"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="tu-segundo-juego.html"><span>Tu Segundo Juego</span></a></li>
+          <li><a class="sidebar-link" href="ruta-profesional.html"><span>Ruta Profesional</span></a></li>
           <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
           <li><a class="sidebar-link" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
@@ -55,7 +58,7 @@
       <section class="hero-banner">
         <span class="badge">Ruta autoguiada · 100 % offline-first · Del desarrollo web CRUD al videojuego completo</span>
         <h1>Aprende a crear videojuegos desde cero dirigiendo Inteligencia Artificial</h1>
-        <p>Si alguna vez has hecho un formulario, una página web o una consulta a base de datos, ya tienes la lógica base. Aquí empiezas desde <strong>cero absoluto en videojuegos</strong>: primero juegas y ves qué ocurre en pantalla, luego aprendes a usar el editor gratuito <strong>Godot 4</strong> sin perderte entre botones, y por último diriges asistentes de IA con el método <strong>CRTT+L</strong> y la verificación <strong>V.E.R.A.</strong> para construir <em>Centinela del Faro</em> y tus propios juegos.</p>
+        <p>Si alguna vez has hecho un formulario, una página web o una consulta a base de datos (el clásico ciclo web <strong>CRUD</strong>: Crear, Leer, Actualizar y Borrar registros), ya tienes la lógica base. Aquí empiezas desde <strong>cero absoluto en videojuegos</strong>: primero juegas y ves qué ocurre en pantalla, luego aprendes a usar el editor gratuito <strong>Godot 4</strong> sin perderte entre botones, y por último diriges asistentes de inteligencia artificial (<strong>IA</strong>) con el método <strong>CRTT+L</strong> y la verificación <strong>V.E.R.A.</strong> para construir <em>Centinela del Faro</em> y tus propios juegos.</p>
         <div class="callout">
           <strong>Aviso único sobre materiales de práctica:</strong> Todos los ejemplos, escenarios de juego, activos visuales/sonoros y datos de partida guardada incluidos en este portal y en la carpeta <code>centinela-del-faro/</code> se prepararon únicamente para aprender y no contienen información real ni claves privadas.
         </div>
@@ -65,7 +68,13 @@
           <a class="btn" href="modulo-1-del-crud-al-gameloop.html">3. Ir al Módulo 1</a>
           <a class="btn" href="glosario.html">Glosario simple</a>
         </div>
+              <p class="badge">Material revisado en noviembre de 2026 · Verificado con Godot Engine 4.7 y Blender 5.3 · Las condiciones de licencia y los precios de las herramientas de IA cambian: confírmalos en la página oficial de cada una antes de publicar.</p>
       </section>
+
+      <figure class="figure-slot editorial-figure">
+        <img src="img/hero-faro-editorial.png" alt="Ilustración editorial del faro costero de Centinela del Faro con la guardiana, cristales luminosos y drones patrulleros." />
+        <figcaption>Centinela del Faro: el proyecto base real en Godot 4 que explorarás, modificarás y usarás como molde para tu propio juego.</figcaption>
+      </figure>
 
       <section class="card" aria-labelledby="por-donde-empezar-titulo">
         <h2 id="por-donde-empezar-titulo">Por dónde empezar en 5 minutos (sin saber nada de videojuegos)</h2>
@@ -201,7 +210,7 @@
             <text x="815" y="102" fill="var(--text-main)" font-size="12">Transferir</text>
             <text x="815" y="132" fill="var(--text-muted)" font-size="11">itch.io / Unity / Web</text>
           </svg>
-          <figcaption>Diagrama 0.1. Progresión completa en 5 etapas (M1–M8 → M10–M11 → cierre en M9) durante 30 horas sugeridas de estudio práctico y verificable.</figcaption>
+          <figcaption>Diagrama 0.1. Progresión completa en 5 etapas (M1–M8 → M10–M11 → cierre en M9) durante 33 horas sugeridas de estudio práctico y verificable.</figcaption>
         </figure>
       </section>
 
@@ -211,7 +220,7 @@
         <div class="grid-two">
           <article class="callout callout-ok">
             <h3>Tramo 1 · Tronco común (esta guía: Godot 4 + Game Design)</h3>
-            <p>Abarca los 11 módulos y 30 horas de este portal. Es autosuficiente para diseñar mecánicas y niveles, producir gráficos y audio, construir videojuegos 2D/3D con IA, añadir red tradicional o enemigos tácticos y publicar en Windows, Web o itch.io.</p>
+            <p>Abarca los 11 módulos y 33 horas de este portal. Es autosuficiente para diseñar mecánicas y niveles, producir gráficos y audio, construir videojuegos 2D/3D con IA, añadir red tradicional o enemigos tácticos y publicar en Windows, Web o itch.io.</p>
           </article>
           <article class="callout">
             <h3>Tramo 2 opcional · Videojuegos Web3 con reglas y activos verificables</h3>
@@ -229,15 +238,15 @@
         <div class="grid-cards">
           <article class="card-subtle">
             <h3>1. Qué instalar gratis</h3>
-            <p>Descarga <strong>Godot Engine 4.3+ (Standard)</strong> (~130 MB) y <strong>Git para Windows</strong>. Sigue el paso a paso en <a href="primeros-pasos-godot.html">Primeros Pasos: Godot 4</a> y presiona <strong>F5</strong> para jugar.</p>
+            <p>Descarga <strong>Godot Engine 4.7 o superior (Standard)</strong> (~130 MB) y <strong>Git para Windows</strong>. Sigue el paso a paso en <a href="primeros-pasos-godot.html">Primeros Pasos: Godot 4</a> y presiona <strong>F5</strong> para jugar.</p>
           </article>
           <article class="card-subtle">
             <h3>2. Flujo con IA (2 carriles)</h3>
-            <p>Puedes dirigir un <strong>agente IA en tu IDE</strong> (Antigravity, Cursor, VS Code) leyendo <code class="tech-value">PROJECT_CONTEXT.md</code> o usar <strong>chat web</strong> (ChatGPT, Gemini, Claude) pegando los bloques paso a paso.</p>
+            <p>Puedes dirigir un <strong>agente IA en tu IDE</strong> (Entorno de Desarrollo Integrado, como Antigravity, Cursor o VS Code) leyendo <code class="tech-value">PROJECT_CONTEXT.md</code> o usar <strong>chat web</strong> (ChatGPT, Gemini, Claude) pegando los bloques paso a paso.</p>
           </article>
           <article class="card-subtle">
             <h3>3. Tu molde para cualquier idea</h3>
-            <p>En el Módulo 9 verás cómo convertir exactamente esta arquitectura en plataformas, RPG, roguelite o trasladarla hacia Unity, Unreal Engine 5 o Phaser 3.</p>
+            <p>En el Módulo 9 verás cómo convertir exactamente esta arquitectura en plataformas, RPG (juego de rol), roguelite o trasladarla hacia Unity, Unreal Engine 5 o Phaser 3.</p>
           </article>
         </div>
         <figure class="figure-slot">
@@ -263,20 +272,22 @@
       <section class="card" aria-labelledby="mapa-modulos-titulo">
         <h2 id="mapa-modulos-titulo">Acceso directo a los 11 módulos, tutorial Godot 4, guía docente y glosario</h2>
         <div class="grid-cards">
-          <article class="card-subtle"><h3><a href="primeros-pasos-godot.html">Primeros Pasos · Godot 4 desde Cero</a></h3><p>Descarga, importación de project.godot, mapa de paneles y primer experimento en 3 minutos.</p></article>
+          <article class="card-subtle"><h3><a href="primeros-pasos-godot.html">Primeros Pasos · Godot 4 desde Cero</a></h3><p>Instalación, importación de project.godot, mapa de paneles, tu primer proyecto en blanco y los 5 fallos del primer arranque.</p></article>
+          <article class="card-subtle"><h3><a href="tu-segundo-juego.html">Tu Segundo Juego · Los 6 Hitos Propios</a></h3><p>El proyecto que construyes en paralelo: criterio observable por hito, plantilla en blanco y el hilo completo de los 11 módulos.</p></article>
+          <article class="card-subtle"><h3><a href="ruta-profesional.html">Ruta Profesional · Del Concepto al Juego Publicado</a></h3><p>El paso final: las 7 fases del ciclo de vida con criterios de salida, autoevaluaciones, ejemplos de bien y mal hecho, y plantillas para tu próximo proyecto.</p></article>
           <article class="card-subtle"><h3><a href="guia-docente.html">Guía del Docente · Acompañante de Clase</a></h3><p>Guion sesión a sesión para instructores principiantes, preguntas clave y errores de aula.</p></article>
           <article class="card-subtle"><h3><a href="modulo-1-del-crud-al-gameloop.html">Módulo 1 · Del CRUD al Game Loop</a></h3><p>60 FPS, deltaTime, física, señales y por qué no necesitas base de datos SQL al iniciar.</p></article>
           <article class="card-subtle"><h3><a href="modulo-2-motores-mercado.html">Módulo 2 · 8 Motores del Mercado</a></h3><p>Comparativa honesta de Godot 4, Phaser, GDevelop, Bevy, Unity, Unreal, GameMaker y Construct 3.</p></article>
-          <article class="card-subtle"><h3><a href="modulo-3-gdd-vertical-slice.html">Módulo 3 · GDD y Corte Vertical</a></h3><p>Diseña en 1 página y evita el error clásico de pedir un mundo abierto gigante a la IA.</p></article>
-          <article class="card-subtle"><h3><a href="modulo-4-arte-ui-audio.html">Módulo 4 · Arte, UI y Audio</a></h3><p>Sprites con IA consistente, bancos gratuitos CC0, HUD y efectos WAV sin saber dibujar.</p></article>
-          <article class="card-subtle"><h3><a href="modulo-5-entorno-ia-git.html">Módulo 5 · Godot 4, Git e IA</a></h3><p>Workspace limpio, puntos de guardado Git, PROJECT_CONTEXT.md y método CRTT+L.</p></article>
-          <article class="card-subtle"><h3><a href="modulo-6-construccion-centinela.html">Módulo 6 · Construir Centinela</a></h3><p>Paso a paso desde la línea 1: jugador animado, capas físicas, cristales, drones FSM, HUD, zonas y JSON.</p></article>
+          <article class="card-subtle"><h3><a href="modulo-3-gdd-vertical-slice.html">Módulo 3 · GDD y Corte Vertical</a></h3><p>Diseña en 1 página con un GDD (Documento de Diseño de Videojuego) y evita pedir un mundo abierto gigante a la IA.</p></article>
+          <article class="card-subtle"><h3><a href="modulo-4-arte-ui-audio.html">Módulo 4 · Arte, UI y Audio</a></h3><p>Sprites con IA consistente, bancos gratuitos CC0 (dominio público), HUD (interfaz en pantalla) y efectos WAV sin saber dibujar.</p></article>
+          <article class="card-subtle"><h3><a href="modulo-5-entorno-ia-git.html">Módulo 5 · Godot 4, Git e IA</a></h3><p>Espacio de trabajo limpio, puntos de guardado Git, PROJECT_CONTEXT.md y método CRTT+L.</p></article>
+          <article class="card-subtle"><h3><a href="modulo-6-construccion-centinela.html">Módulo 6 · Construir Centinela</a></h3><p>Paso a paso desde la línea 1: jugador animado, capas físicas, cristales, drones con FSM (máquina de estados), HUD, zonas y JSON.</p></article>
           <article class="card-subtle"><h3><a href="modulo-7-gamefeel-depuracion.html">Módulo 7 · Game Feel y Debug</a></h3><p>Pulido de sensaciones, balanceo justo, playtesting y diagnóstico de errores con IA.</p></article>
           <article class="card-subtle"><h3><a href="modulo-8-salto-2d-a-3d.html">Módulo 8 · El Salto de 2D a 3D</a></h3><p>Equivalencias 2D→3D, Blender con formato .glb, cámaras SpringArm3D e iluminación.</p></article>
           <article class="card-subtle"><h3><a href="modulo-9-publicacion-multimotor.html">Módulo 9 · Publicar y Transferir</a></h3><p>Exportación a Windows/itch.io/Web y traducción de tu arquitectura a otros motores.</p></article>
           <article class="card-subtle"><h3><a href="modulo-10-multijugador-red.html">Módulo 10 · Multijugador en Red</a></h3><p>ENetMultiplayerPeer, autoridad de servidor, @rpc seguros y sincronización a 20 Hz.</p></article>
           <article class="card-subtle"><h3><a href="modulo-11-ia-enemigos-navegacion.html">Módulo 11 · IA de Enemigos</a></h3><p>NavigationAgent2D (A*), línea de visión con RayCast2D y estados tácticos con aviso.</p></article>
-          <article class="card-subtle"><h3><a href="glosario.html">Glosario y Errores Comunes</a></h3><p>26 conceptos web→videojuegos y solución directa a los 8 fallos más frecuentes.</p></article>
+          <article class="card-subtle"><h3><a href="glosario.html">Glosario y Errores Comunes</a></h3><p>26 conceptos web→videojuegos y solución directa a los 13 fallos más frecuentes, incluidos los 5 del primer arranque.</p></article>
         </div>
       </section>
 

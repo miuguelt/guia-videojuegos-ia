@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Módulo 1: del CRUD y las peticiones HTTP al game loop a 60 cuadros por segundo, deltaTime, árbol de nodos, señales y guardado local en JSON sin servidor." />
   <title>Módulo 1 · Del CRUD al Game Loop</title>
   <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
   <link rel="stylesheet" href="css/tokens.css" />
@@ -33,6 +34,8 @@
         <ul class="sidebar-nav">
           <li><a class="sidebar-link" href="index.html"><span>Inicio · Ruta Completa</span></a></li>
           <li><a class="sidebar-link" href="primeros-pasos-godot.html"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="tu-segundo-juego.html"><span>Tu Segundo Juego</span></a></li>
+          <li><a class="sidebar-link" href="ruta-profesional.html"><span>Ruta Profesional</span></a></li>
           <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
           <li><a class="sidebar-link is-active" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1" aria-current="page"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
@@ -55,10 +58,10 @@
       <section class="hero-banner">
         <span class="badge">Módulo 1 de 11 · Cambio de paradigma mental</span>
         <h1>Cómo funciona un videojuego por dentro si vienes del desarrollo web CRUD</h1>
-        <p>En una aplicación web de gestión el sistema permanece en reposo hasta que alguien presiona un botón y dispara una petición HTTP contra la base de datos. Un videojuego funciona al revés: ejecuta un ciclo continuo decenas de veces por segundo para simular movimiento, física, colisiones, enemigos y sonido aunque no toques ninguna tecla.</p>
+        <p>En una aplicación web tradicional de gestión (llamada <strong>CRUD</strong>: <em>Create, Read, Update, Delete</em> — Crear, Leer, Actualizar y Borrar datos) el sistema permanece en reposo hasta que alguien presiona un botón y dispara una petición <strong>HTTP</strong> (<em>HyperText Transfer Protocol</em>, el protocolo de comunicación web) contra la base de datos. Un videojuego funciona al revés: ejecuta un ciclo continuo decenas de veces por segundo para simular movimiento, física, colisiones, enemigos y sonido aunque no toques ninguna tecla.</p>
         <div class="summary-strip">
           <strong>En 30 segundos · Qué dominarás en este módulo</strong>
-          <p>Entenderás qué es el <em>Game Loop</em> a 60 FPS, para qué sirve <code>deltaTime</code>, qué reemplaza al DOM y a SQL dentro de un juego, y comprobarás en vivo qué ocurre cuando un movimiento olvida el tiempo entre fotogramas.</p>
+          <p>Entenderás qué es el <em>Game Loop</em> a 60 <strong>FPS</strong> (<em>Frames Per Second</em>, cuadros por segundo), para qué sirve <code>deltaTime</code>, qué reemplaza al <strong>DOM</strong> (<em>Document Object Model</em>, la estructura de elementos de una página web) y a <strong>SQL</strong> (<em>Structured Query Language</em>, el lenguaje de consultas a bases de datos) dentro de un juego, y comprobarás en vivo qué ocurre cuando un movimiento olvida el tiempo entre fotogramas.</p>
         </div>
       </section>
 
@@ -73,7 +76,7 @@
         <div id="m1-fase-1" class="phase-panel" role="tabpanel">
           <div class="concept-plain-box">
             <strong>En palabras simples (antes de ver código)</strong>
-            <p>Un <strong>fotograma</strong> es una foto de la pantalla. Un videojuego dibuja 60 fotos por segundo (60 FPS) como un folioscopio animado: en cada foto mira qué tecla tienes hundida, mueve a la guardiana unos milímetros según el tiempo transcurrido (<code>deltaTime</code>), revisa si chocó con un muro o un cristal y actualiza el dibujo. Por eso el juego sigue vivo aunque no hagas clic.</p>
+            <p>Un <strong>fotograma</strong> es una foto de la pantalla. Un videojuego dibuja 60 fotos por segundo (60 <strong>FPS</strong>, cuadros por segundo) como un folioscopio animado: en cada foto mira qué tecla tienes hundida, mueve a la guardiana unos milímetros según el tiempo transcurrido (<code>deltaTime</code>), revisa si chocó con un muro o un cristal y actualiza el dibujo. Por eso el juego sigue vivo aunque no hagas clic.</p>
           </div>
           <div class="phase-jump-bar">
             <span><strong>¿Quieres comprobarlo ahora?</strong> Mira la carrera en vivo entre 30, 60 y 144 FPS en el Simulador 1.</span>
@@ -99,7 +102,7 @@
                 <tr>
                   <td>Base de datos PostgreSQL / MySQL</td>
                   <td><strong>Estado en RAM + Archivo JSON</strong></td>
-                  <td>Las vidas y cristales viven en memoria (<code>EstadoJuego</code>) y se guardan en <code>user://save.json</code>.</td>
+                  <td>Las vidas y cristales viven en memoria principal (<strong>RAM</strong>, <em>Random Access Memory</em>) dentro de <code>EstadoJuego</code> y se guardan en <code>user://save.json</code> (formato de texto <strong>JSON</strong>, <em>JavaScript Object Notation</em>).</td>
                 </tr>
                 <tr>
                   <td>Componentes React / etiquetas DOM</td>
@@ -109,12 +112,12 @@
                 <tr>
                   <td>EventEmitter / Webhooks internos</td>
                   <td><strong>Señales (<em>Signals</em>)</strong></td>
-                  <td>El cristal emite <code>recolectado</code> sin saber cómo está programado el HUD.</td>
+                  <td>El cristal emite <code>recolectado</code> sin saber cómo está programado el <strong>HUD</strong> (<em>Heads-Up Display</em>, la interfaz superpuesta de estado).</td>
                 </tr>
                 <tr>
                   <td>Barra fija CSS (<code>position: fixed</code>)</td>
                   <td><strong>HUD en <code>CanvasLayer</code></strong></td>
-                  <td>Muestra vidas, cristales y pausa sobre la cámara del juego.</td>
+                  <td>Muestra vidas, cristales y pausa sobre la cámara del juego sin desplazarse con el mapa.</td>
                 </tr>
               </tbody>
             </table>
@@ -151,7 +154,7 @@
 
           <div class="callout callout-warn">
             <h3>Cuándo NO usar una base de datos SQL en un videojuego</h3>
-            <p><strong>No montes PostgreSQL ni APIs REST</strong> para guardar la posición del personaje por cuadro ni el avance de un juego de un jugador. Mover consultas de red dentro del bucle de 60 FPS congela la pantalla. Usa memoria rápida durante la partida y un archivo local JSON (como <code>user://save.json</code>) al completar zonas o pausar; reserva servidores remotos solo para multijugador en línea o tablas de récords globales.</p>
+            <p><strong>No montes PostgreSQL ni APIs REST</strong> (interfaces de programación web bajo arquitectura <em>Representational State Transfer</em>) para guardar la posición del personaje por cuadro ni el avance de un juego de un jugador. Mover consultas de red dentro del bucle de 60 FPS congela la pantalla. Usa memoria rápida durante la partida y un archivo local JSON (como <code>user://save.json</code>) al completar zonas o pausar; reserva servidores remotos solo para multijugador en línea o tablas de récords globales.</p>
           </div>
 
           <details class="accordion-card">
@@ -192,7 +195,7 @@
                 <button type="button" class="btn" data-quiz-option data-why="Exacto: 210 px/s × 2 s = 420 píxeles en cualquier monitor.">Exactamente 420 píxeles en ambos</button>
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: la frecuencia del monitor no frena el avance cuando usas deltaTime.">La mitad en 144 Hz</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="quiz-question" data-quiz-question data-correct="0">
               <p><strong>2.</strong> En un juego 2D en Godot, ¿hacia dónde apunta el eje <code>+Y</code>?</p>
@@ -201,7 +204,7 @@
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: en 2D de pantalla +Y apunta hacia abajo; +Y hacia arriba es en 3D.">Hacia arriba en la pantalla</button>
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: la profundidad corresponde al eje Z en 3D.">Hacia el fondo de la pantalla</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="quiz-question" data-quiz-question data-correct="2">
               <p><strong>3.</strong> ¿Dónde conviene guardar vidas y posición mientras juegas una partida local?</p>
@@ -210,7 +213,7 @@
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: escribir al disco 60 veces por segundo desgasta y frena el fotograma.">Sobrescribiendo un JSON cada 16 ms</button>
                 <button type="button" class="btn" data-quiz-option data-why="Exacto: en RAM durante el juego y en JSON local al completar zonas o pausar.">En memoria RAM y guardar en JSON por hitos</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="lab-result" data-quiz-summary data-state="reset" role="status"><p></p></div>
           </section>
@@ -239,6 +242,17 @@ func _physics_process(_delta: float) -&gt; void:
 	move_and_slide()</code></pre>
             </article>
           </div>
+
+          <div class="callout callout-warn">
+            <strong>Esos nombres entre comillas no existen todavía en un proyecto nuevo.</strong>
+            <p><code>"mover_izquierda"</code> y sus tres compañeras son <em>acciones del Mapa de Entrada</em>, y hay que declararlas una vez en la configuración del proyecto antes de que <code>Input.get_vector()</code> devuelva algo distinto de cero. En <em>Centinela del Faro</em> ya están declaradas, así que el código de arriba corre tal cual. En tu propio proyecto, no: si lo pruebas ahí sin haberlas creado, el personaje no se mueve y <strong>no aparece ningún error en rojo</strong>, que es lo que vuelve este fallo tan difícil de encontrar. Se declaran en el <a href="modulo-5-entorno-ia-git.html">Módulo 5</a> y se resuelven de una vez en el Hito 0 del <a href="modulo-6-construccion-centinela.html">Módulo 6</a>.</p>
+          </div>
+
+          <div class="callout">
+            <strong>Cuál de los dos usar, en una regla.</strong>
+            <p>Las dos funciones corren solas en cada vuelta del bucle, pero no al mismo ritmo. <code>_physics_process(delta)</code> corre a <strong>paso fijo</strong>, el mismo intervalo siempre, y es donde va todo lo que empuja cuerpos o mide colisiones: movimiento, fuerzas, disparos. <code>_process(delta)</code> corre <strong>una vez por fotograma dibujado</strong>, tantas veces como alcance la pantalla, y es donde va lo que solo se mira: animaciones de interfaz, temporizadores visuales, el flotar de un cristal. La regla práctica: <em>si el resultado puede chocar con algo, va en <code>_physics_process</code>; si solo se ve, va en <code>_process</code>.</em> Mover un cuerpo físico desde <code>_process</code> produce temblores y atravesamientos ocasionales que aparecen solo en algunos equipos.</p>
+          </div>
+
           <figure class="figure-slot">
             <img src="img/m1-crud-vs-gameloop.svg" alt="Comparativa esquemática entre aplicación web de formularios y tablas SQL a la izquierda frente a ciclo continuo 60 FPS de videojuego a la derecha." />
             <figcaption>Figura 1.1. De eventos aislados en web al pulso continuo del Game Loop.</figcaption>
@@ -316,9 +330,9 @@ Límites: No propongas instalar servidores PostgreSQL ni APIs externas para un j
           </section>
 
           <section class="exercise-ladder" aria-labelledby="m1-ejercicios-titulo">
-            <h3 id="m1-ejercicios-titulo">Escalera de práctica en 3 niveles (A → B → C)</h3>
+            <h3 id="m1-ejercicios-titulo">Escalera de 3 ejercicios · Del game loop ajeno al tuyo</h3>
             <div class="grid-cards">
-              <article class="exercise-step">
+              <article class="exercise-step card-subtle">
                 <span class="badge">Ejercicio A · Desarmar el ejemplo</span>
                 <h4>Inspecciona el bucle y la memoria en <code>centinela-del-faro/</code></h4>
                 <p>Abre <code>centinela-del-faro/scripts/jugador.gd</code> y <code>scripts/autoload/estado_juego.gd</code>. Localiza qué ocurre dentro de <code>_physics_process(delta)</code> 60 veces por segundo y qué claves se conservan solo en RAM frente a <code>user://save.json</code>.</p>
@@ -327,11 +341,11 @@ Límites: No propongas instalar servidores PostgreSQL ni APIs externas para un j
                   <p>En <code>jugador.gd</code>, <code>_physics_process(delta)</code> lee <code>Input.get_vector(...)</code>, multiplica por <code>velocidad</code>, llama a <code>move_and_slide()</code> y descuenta <code>_invulnerable_restante</code>. En <code>estado_juego.gd</code>, las variables en RAM son <code>vida_actual</code> y <code>cristales_totales</code>, mientras <code>guardar_partida()</code> persiste 4 claves en JSON: <code>nivel_actual</code>, <code>cristales</code>, <code>vida</code> y <code>mejor_puntaje</code>.</p>
                 </details>
               </article>
-              <article class="exercise-step">
+              <article class="exercise-step card-subtle">
                 <span class="badge">Ejercicio B · Modificar con pistas</span>
                 <h4>Completa este prompt CRTT+L incompleto</h4>
                 <p>Pista: falta especificar <strong>Tarea</strong> (añadir un cronómetro en RAM) y <strong>Límites</strong> (prohibir consultas SQL/red en el bucle). Complétalo antes de enviarlo:</p>
-                <pre><code>Contexto: Trabajo en centinela-del-faro/scripts/autoload/estado_juego.gd con Godot 4.3.
+                <pre><code>Contexto: Trabajo en centinela-del-faro/scripts/autoload/estado_juego.gd con Godot 4.7.
 Rol: Actúa como arquitecto de estado para videojuegos 2D.
 Tarea: [Completa aquí: pide sumar tiempo_partida en segundos usando delta sin bloquear fotogramas].
 Tono: Claro y en español de Colombia (es-CO).
@@ -341,12 +355,69 @@ Límites: [Completa aquí: prohíbe guardar cada fotograma en disco o usar servi
                   <p><strong>Tarea:</strong> Agrega la variable <code>var tiempo_partida: float = 0.0</code> en RAM y una función <code>acumular_tiempo(delta: float)</code> llamada desde <code>nivel_base.gd</code> mientras no haya pausa.<br /><strong>Límites:</strong> Prohibido escribir en <code>user://save.json</code> dentro de <code>_process()</code> y prohibido usar bases de datos SQL o red.</p>
                 </details>
               </article>
-              <article class="exercise-step">
+              <article class="exercise-step card-subtle">
                 <span class="badge badge-ok">Ejercicio C · Tu segundo juego paralelo</span>
                 <h4>Define el Game Loop y guardado de tu idea propia</h4>
                 <p>En una nota aparte (luego la llevarás a la estación H01), anota para tu segundo juego paralelo desde cero: qué actualiza en cada fotograma de 60 FPS y qué 3 datos mínimos guardará en su archivo local JSON al finalizar una zona.</p>
               </article>
             </div>
+          </section>
+
+          <section class="card-subtle" data-godot-hands-on aria-labelledby="m1-manos-titulo">
+            <div class="hands-on-header">
+              <h3 id="m1-manos-titulo">Manos a la obra en Godot 4 · Comprueba <code>deltaTime</code> en vivo en el editor</h3>
+              <span class="badge">5 min en Godot 4</span>
+            </div>
+            <p>Antes de terminar este módulo, abre <code>centinela-del-faro/</code> en Godot 4 y verifica con tus propios ojos cómo funciona el Game Loop dentro de <code>jugador.gd</code>.</p>
+            <figure class="figure-slot">
+              <svg role="img" aria-label="Flujo de cada fotograma físico en Godot 4: Input.get_vector entrega dirección normalizada, se multiplica por velocidad y move_and_slide aplica delta automáticamente" viewBox="0 0 840 160">
+                <rect x="15" y="28" width="185" height="96" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+                <text x="29" y="58" fill="var(--accent-strong)" font-size="13" font-weight="700">1. Leer teclas</text>
+                <text x="29" y="80" fill="var(--text-main)" font-size="12">Input.get_vector(...)</text>
+                <text x="29" y="100" fill="var(--text-muted)" font-size="11">Normaliza diagonales</text>
+                <line x1="200" y1="76" x2="230" y2="76" stroke="var(--accent)" stroke-width="2.5"></line>
+
+                <rect x="230" y="28" width="185" height="96" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+                <text x="244" y="58" fill="var(--accent-strong)" font-size="13" font-weight="700">2. Fijar velocity</text>
+                <text x="244" y="80" fill="var(--text-main)" font-size="12">direccion * velocidad</text>
+                <text x="244" y="100" fill="var(--text-muted)" font-size="11">Píxeles por segundo</text>
+                <line x1="415" y1="76" x2="445" y2="76" stroke="var(--accent)" stroke-width="2.5"></line>
+
+                <rect x="445" y="28" width="190" height="96" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+                <text x="459" y="58" fill="var(--accent-strong)" font-size="13" font-weight="700">3. move_and_slide()</text>
+                <text x="459" y="80" fill="var(--text-main)" font-size="12">Aplica delta interno</text>
+                <text x="459" y="100" fill="var(--text-muted)" font-size="11">60 veces por segundo</text>
+                <line x1="635" y1="76" x2="665" y2="76" stroke="var(--ok)" stroke-width="2.5"></line>
+
+                <rect x="665" y="28" width="160" height="96" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"></rect>
+                <text x="679" y="58" fill="var(--ok)" font-size="13" font-weight="700">4. Mundo estable</text>
+                <text x="679" y="80" fill="var(--text-main)" font-size="12">Igual a 30 / 60 / 144</text>
+                <text x="679" y="100" fill="var(--text-muted)" font-size="11">FPS y sin atravesar</text>
+              </svg>
+              <figcaption>Diagrama práctico 1: así viaja tu pulsación de tecla hasta el movimiento físico dentro de <code>_physics_process</code>.</figcaption>
+            </figure>
+            <ol class="steps-list">
+              <li>En el panel <strong>FileSystem</strong>, haz doble clic en <code>scenes/entidades/jugador.tscn</code> y luego presiona el icono de pergamino junto a <code>Jugador</code> para abrir <code>scripts/jugador.gd</code>.</li>
+              <li>Ubica la línea <code>@export var velocidad: float = 210.0</code> y el método <code>func _physics_process(delta: float) -&gt; void:</code>.</li>
+              <li>En el panel <strong>Inspector</strong> de la derecha, cambia <strong>Velocidad</strong> de <code>210</code> a <code>340</code> sin tocar el código y guarda con <kbd>Ctrl+S</kbd>.</li>
+              <li>Presiona <kbd>F5</kbd> para ejecutar el juego y comprueba que la velocidad sube de forma fluida y estable sin romper las colisiones con los muros.</li>
+            </ol>
+            <pre><code>func _physics_process(_delta: float) -&gt; void:
+	var direccion: Vector2 = Input.get_vector("mover_izquierda", "mover_derecha", "mover_arriba", "mover_abajo")
+	velocity = direccion * velocidad
+	move_and_slide() # Godot 4 multiplica internamente velocity por delta</code></pre>
+            <article class="prompt-box">
+              <div class="prompt-box-header">
+                <strong>Prompt CRTT+L #3 · Crear tu propio bucle de movimiento estable en Godot 4</strong>
+                <button type="button" class="btn" data-copy-target="#prompt-m1-3">Copiar prompt</button>
+              </div>
+              <pre><code id="prompt-m1-3">Contexto: Estoy iniciando mi proyecto propio en Godot 4.7 (plantilla-juego-propio) con una escena jugador.tscn basada en CharacterBody2D y acciones mover_arriba, mover_abajo, mover_izquierda y mover_derecha.
+Rol: Actúa como instructor senior de Godot 4 para desarrolladores web.
+Tarea: Escribe res://scripts/jugador.gd usando _physics_process(delta) para mover al personaje a velocidad constante en píxeles por segundo e indícame en 4 pasos dónde asignarle su CollisionShape2D y probarlo con F6.
+Tono: Claro, paso a paso y en español de Colombia (es-CO).
+Límites: Usa sintaxis exclusiva de Godot 4 (@export, CharacterBody2D, move_and_slide() sin argumentos) y evita lógica de base de datos o red.</code></pre>
+            </article>
+            <p><strong>Comprobación observable (F5 / F6):</strong> al moverte en diagonal con <code>W+D</code> o las flechas, la velocidad se mantiene uniforme gracias a <code>Input.get_vector()</code> y no se acelera de más.</p>
           </section>
         </div>
 
@@ -367,7 +438,7 @@ Límites: [Completa aquí: prohíbe guardar cada fotograma en disco o usar servi
             </div>
             <div class="btn-row">
               <button type="button" class="btn" data-evidence-save>Guardar en Portafolio</button>
-              <span data-evidence-status></span>
+              <span data-evidence-status role="status"></span>
             </div>
           </div>
 
@@ -376,6 +447,12 @@ Límites: [Completa aquí: prohíbe guardar cada fotograma en disco o usar servi
             <a class="btn btn-primary" href="modulo-2-motores-mercado.html">Continuar al Módulo 2 · 8 Motores →</a>
           </div>
         </div>
+      </section>
+
+      <section class="card" data-comprender-mejor aria-label="Para comprender mejor">
+        <h2>Para comprender mejor</h2>
+        <p>Una aplicación web es como un mesero: espera a que alguien pida y luego responde. Un juego es como un director de orquesta: marca el compás 60 veces por segundo aunque nadie toque nada. Por eso el movimiento se multiplica por <code>delta</code>: es el tiempo real de cada compás.</p>
+        <div class="callout callout-ok"><strong>¿Cómo sé que lo hice bien?</strong><p>Si cambias los FPS del proyecto (por ejemplo, de 60 a 30) y tu personaje recorre la misma distancia en un segundo, aplicaste bien <code>delta</code>.</p></div>
       </section>
 
       <footer class="portal-footer">
@@ -387,6 +464,7 @@ Límites: [Completa aquí: prohíbe guardar cada fotograma en disco o usar servi
 
   <script defer src="devbrain-prose.js" data-devbrain-prose-runtime></script>
   <script defer src="js/data/guide-catalog.js"></script>
+  <script defer src="js/registro-entregables.js"></script>
   <script defer src="js/core/store.js"></script>
   <script defer src="js/core/simulators-foundation.js"></script>
   <script defer src="js/core/simulators-production.js"></script>

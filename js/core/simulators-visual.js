@@ -271,6 +271,87 @@
     };
   }
 
+  const SKETCH_GLYPHS = {
+    inicio: "P",
+    salida: "E",
+    cristal: "C",
+    dron: "D",
+    muro: "#",
+    vacio: "."
+  };
+
+  /**
+   * Convierte una rejilla 8x5 en un boceto ASCII + JSON de coordenadas
+   * listo para pegar en un prompt CRTT+L de prototipado controlado.
+   */
+  function exportLevelGridSketch(input, tileSizePx = 120) {
+    const evalResult = evaluateLevelGrid(input);
+    const rawCells = Array.isArray(input)
+      ? input
+      : input && Array.isArray(input.cells)
+        ? input.cells
+        : null;
+
+    if (!rawCells || rawCells.length !== LEVEL_COLS * LEVEL_ROWS || evalResult.status === "vacio") {
+      return {
+        status: "vacio",
+        title: "Sin boceto exportable",
+        message: "Coloca al menos un elemento en la rejilla 8×5 antes de exportar el boceto para IA.",
+        ascii: "",
+        json: "",
+        validForEngine: false
+      };
+    }
+
+    const tile = Number.isFinite(Number(tileSizePx)) && Number(tileSizePx) >= 32 ? Math.round(Number(tileSizePx)) : 120;
+    const rowsAscii = [];
+    const entities = {
+      inicio: null,
+      salida: null,
+      cristales: [],
+      drones: [],
+      muros: []
+    };
+
+    for (let r = 0; r < LEVEL_ROWS; r += 1) {
+      let rowStr = "";
+      for (let c = 0; c < LEVEL_COLS; c += 1) {
+        const raw = String(rawCells[r * LEVEL_COLS + c] || "vacio").trim().toLowerCase();
+        const kind = VALID_CELL_TYPES.has(raw) ? raw : "vacio";
+        rowStr += SKETCH_GLYPHS[kind];
+        const pos = { col: c, fila: r, x: Math.round(c * tile + tile / 2), y: Math.round(r * tile + tile / 2) };
+        if (kind === "inicio") entities.inicio = pos;
+        else if (kind === "salida") entities.salida = pos;
+        else if (kind === "cristal") entities.cristales.push(pos);
+        else if (kind === "dron") entities.drones.push(pos);
+        else if (kind === "muro") entities.muros.push(pos);
+      }
+      rowsAscii.push(rowStr);
+    }
+
+    const ascii = rowsAscii.join("\n");
+    const payload = {
+      grid: { cols: LEVEL_COLS, rows: LEVEL_ROWS, tile_px: tile },
+      validado_bfs: evalResult.status === "valido",
+      leyenda: { P: "inicio", E: "salida", C: "cristal", D: "dron", "#": "muro", ".": "vacio" },
+      ascii: rowsAscii,
+      entidades: entities
+    };
+
+    return {
+      status: evalResult.status,
+      title: evalResult.status === "valido"
+        ? "Boceto ASCII + JSON listo para IA"
+        : "Boceto exportado con advertencias de diseño",
+      message: evalResult.status === "valido"
+        ? "Pega este bloque en el Prompt CRTT+L #3 (Paso 2) para generar los bloques StaticBody2D sin inventar rutas."
+        : `${evalResult.message} Corrige esos puntos antes de pasarlo a Godot.`,
+      ascii,
+      json: JSON.stringify(payload, null, 2),
+      validForEngine: evalResult.status === "valido"
+    };
+  }
+
   /* =========================================================
      M6: Cadena visual de colisión y señales en Godot 4
      ========================================================= */
@@ -479,7 +560,7 @@
      ========================================================= */
   function computeSpringArmProjection(angleDeg, wallDistance, maxLength) {
     if (angleDeg === "reset") {
-      return computeSpringArmProjection(28, 3.2, 5.0);
+      return computeSpringArmProjection(28, 3.0, 5.0);
     }
     if (
       angleDeg === null ||
@@ -846,6 +927,7 @@
     stepDeltaVisualState,
     createLevelGridState,
     evaluateLevelGrid,
+    exportLevelGridSketch,
     computeSignalFlowStep,
     createFeelArenaState,
     stepFeelArena,

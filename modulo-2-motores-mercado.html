@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Módulo 2: comparación de ocho motores de videojuegos libres y privativos por licencia, requisitos de equipo y compatibilidad real con asistentes de inteligencia artificial." />
   <title>Módulo 2 · Comparativa de 8 Motores Libres y Privativos</title>
   <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
   <link rel="stylesheet" href="css/tokens.css" />
@@ -33,6 +34,8 @@
         <ul class="sidebar-nav">
           <li><a class="sidebar-link" href="index.html"><span>Inicio · Ruta Completa</span></a></li>
           <li><a class="sidebar-link" href="primeros-pasos-godot.html"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="tu-segundo-juego.html"><span>Tu Segundo Juego</span></a></li>
+          <li><a class="sidebar-link" href="ruta-profesional.html"><span>Ruta Profesional</span></a></li>
           <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
           <li><a class="sidebar-link" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link is-active" href="modulo-2-motores-mercado.html" data-nav-module="2" aria-current="page"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
@@ -89,10 +92,10 @@
               <text x="28" y="126" fill="var(--text-muted)" font-size="12">detecta rutas rotas y propone parches exactos.</text>
 
               <rect x="430" y="20" width="400" height="130" rx="12" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2"></rect>
-              <text x="448" y="52" fill="var(--warn)" font-size="14" font-weight="700">Asistencia parcial (Binarios o GUIDs complejos)</text>
+              <text x="448" y="52" fill="var(--warn)" font-size="14" font-weight="700">Asistencia parcial (Binarios o GUIDs)</text>
               <text x="448" y="80" fill="var(--text-main)" font-size="12">Unity (.unity/.prefab) · Unreal (.uasset) · Construct 3</text>
               <text x="448" y="106" fill="var(--text-muted)" font-size="12">La IA ayuda con scripts C# o C++, pero las escenas</text>
-              <text x="448" y="126" fill="var(--text-muted)" font-size="12">y nodos visuales siguen conectándose a mano en el editor.</text>
+              <text x="448" y="126" fill="var(--text-muted)" font-size="12">y nodos con identificadores internos (GUID) se conectan en el editor.</text>
             </svg>
             <figcaption>Diagrama 2.1. Cuanto más legible es el proyecto en texto plano, más autonomía gana tu agente IA.</figcaption>
           </figure>
@@ -139,10 +142,10 @@
                 <tr><td><strong>Godot 4</strong></td><td>Libre (MIT)</td><td>GDScript 4 / C#</td><td>Bajo</td><td>5/5</td><td>Liviano, 2D real, texto plano ideal para IA</td><td>Consolas cerradas vía terceros</td></tr>
                 <tr><td><strong>Phaser 3</strong></td><td>Libre (MIT)</td><td>TypeScript / JS</td><td>Muy bajo</td><td>5/5</td><td>Cero descargas, 100 % web desde el día 1</td><td>Sin editor visual ni 3D nativo</td></tr>
                 <tr><td><strong>GDevelop</strong></td><td>Libre (núcleo MIT)</td><td>Eventos visuales</td><td>Muy bajo</td><td>3/5</td><td>Muy fácil sin escribir sintaxis al principio</td><td>Difícil mantener lógica grande con IA</td></tr>
-                <tr><td><strong>Bevy</strong></td><td>Libre (MIT/Apache)</td><td>Rust (ECS)</td><td>Medio</td><td>3/5</td><td>Arquitectura ECS pura y gran rendimiento</td><td>Sin editor visual estable y API cambiante</td></tr>
+                <tr><td><strong>Bevy</strong></td><td>Libre (MIT/Apache)</td><td>Rust (ECS)</td><td>Medio</td><td>3/5</td><td>Arquitectura ECS (Entidades y Componentes) pura y gran rendimiento</td><td>Sin editor visual estable y API cambiante</td></tr>
                 <tr><td><strong>Unity</strong></td><td>Privativo</td><td>C#</td><td>Medio-alto</td><td>4/5</td><td>Estándar móvil/indie, enorme tienda de activos</td><td>Editor pesado y términos sujetos a cambios</td></tr>
-                <tr><td><strong>Unreal Engine 5</strong></td><td>Privativo</td><td>Blueprints / C++</td><td>Muy alto</td><td>2/5</td><td>Gráficos 3D fotorrealistas nivel AAA</td><td>Inviable en PC modesto; Blueprints binarios</td></tr>
-                <tr><td><strong>GameMaker</strong></td><td>Privativo</td><td>GML / Visual</td><td>Bajo</td><td>4/5</td><td>Flujo veloz dedicado a juegos 2D arcade</td><td>No apto para 3D moderno; cerrado</td></tr>
+                <tr><td><strong>Unreal Engine 5</strong></td><td>Privativo</td><td>Blueprints / C++</td><td>Muy alto</td><td>2/5</td><td>Gráficos 3D fotorrealistas nivel AAA (gran estudio)</td><td>Inviable en PC modesto; Blueprints binarios</td></tr>
+                <tr><td><strong>GameMaker</strong></td><td>Privativo</td><td>GML (GameMaker Language) / Visual</td><td>Bajo</td><td>4/5</td><td>Flujo veloz dedicado a juegos 2D arcade</td><td>No apto para 3D moderno; cerrado</td></tr>
                 <tr><td><strong>Construct 3</strong></td><td>Privativo (suscripción)</td><td>Eventos / JS</td><td>Muy bajo</td><td>2/5</td><td>Abre en cualquier navegador al instante</td><td>Límite estricto gratis; difícil con agentes IA</td></tr>
               </tbody>
             </table>
@@ -150,12 +153,12 @@
 
           <div class="callout callout-warn">
             <h3>Cuándo NO elegir el motor equivocado para empezar</h3>
-            <p><strong>No empieces con Unreal Engine 5 ni con Bevy</strong> si tu objetivo es lanzar tu primer juego 2D o 3D estilizado aprendiendo junto a la IA desde un portátil estándar. Elegir un motor pensado para estudios AAA o compilaciones Rust complejas multiplica la fricción y frena tus avances en la primera semana.</p>
+            <p><strong>No empieces con Unreal Engine 5 ni con Bevy</strong> si tu objetivo es lanzar tu primer juego 2D o 3D estilizado aprendiendo junto a la IA desde un portátil estándar sin <strong>GPU</strong> (<em>Graphics Processing Unit</em>, tarjeta gráfica dedicada). Elegir un motor pensado para estudios <strong>AAA</strong> (superproducciones de alto presupuesto) o arquitectura <strong>ECS</strong> (<em>Entity Component System</em>, Sistema de Entidades y Componentes en Rust) multiplica la fricción y frena tus avances en la primera semana.</p>
           </div>
 
           <details class="accordion-card">
             <summary>Licencias sin letra pequeña: MIT libre frente a modelos comerciales y regalías</summary>
-            <p>Con una licencia libre <strong>MIT</strong> (como Godot 4 o Phaser 3), el código fuente de tu juego es 100 % tuyo: nunca pagas porcentajes por ventas ni dependes de cambios de suscripción. En motores privativos (Unity, Unreal, GameMaker, Construct 3), aunque suelen tener planes gratuitos iniciales, debes verificar siempre en su sitio oficial las reglas vigentes si superas ciertos ingresos anuales o publicas en consolas.</p>
+            <p>Con una licencia libre <strong>MIT</strong> (licencia abierta permisiva originada en el Instituto Tecnológico de Massachusetts, usada en Godot 4 y Phaser 3), el código fuente de tu juego es 100 % tuyo: nunca pagas porcentajes por ventas ni dependes de cambios de suscripción. En motores privativos (Unity, Unreal, GameMaker, Construct 3), aunque suelen tener planes gratuitos iniciales, debes verificar siempre en su sitio oficial las reglas vigentes si superas ciertos ingresos anuales o publicas en consolas.</p>
           </details>
 
           <section class="quiz-card" data-quiz-block aria-labelledby="m2-quiz-titulo">
@@ -170,7 +173,7 @@
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: tener más gigabytes de instalador no mejora la compatibilidad con IA.">Porque pesan más de 50 GB en disco</button>
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: ambos requieren estructura y archivos claros, no ausencias de reglas.">Porque no usan archivos ni carpetas</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="quiz-question" data-quiz-question data-correct="2">
               <p><strong>2.</strong> Si tu computador tiene 8 GB de RAM sin GPU dedicada y quieres hacer un juego 2D rápido en navegador sin editor visual, ¿qué motor libre encaja directo?</p>
@@ -179,7 +182,7 @@
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: Bevy usa Rust y requiere compilaciones más pesadas sin editor visual.">Bevy (Rust)</button>
                 <button type="button" class="btn" data-quiz-option data-why="Exacto: Phaser 3 corre directo en el navegador usando TypeScript/JS con cero instalación pesada.">Phaser 3 (TypeScript / JS)</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="quiz-question" data-quiz-question data-correct="1">
               <p><strong>3.</strong> ¿Qué debes hacer cuando la IA menciona precios o porcentajes de regalías de un motor comercial?</p>
@@ -188,7 +191,7 @@
                 <button type="button" class="btn" data-quiz-option data-why="Exacto: marca cualquier tarifa variable como [POR CONFIRMAR] y consulta la web oficial.">Marcarlos [POR CONFIRMAR] y consultar la página oficial</button>
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: la licencia sí afecta si decides comercializar el juego.">Ignorar la licencia al publicar</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="lab-result" data-quiz-summary data-state="reset" role="status"><p></p></div>
           </section>
@@ -219,7 +222,7 @@
           <div class="ia-lanes">
             <article class="ia-lane-card is-primary-lane">
               <span class="badge badge-ok">Carril principal · Agente IA en IDE</span>
-              <p>Guarda tu decisión como un pequeño archivo de arquitectura (<code>ADR-motor.md</code>) dentro de tu repositorio para que la IA la recuerde siempre.</p>
+              <p>Guarda tu decisión como un pequeño registro de arquitectura llamado <strong>ADR</strong> (<em>Architecture Decision Record</em>, Registro de Decisión de Arquitectura, por ejemplo <code>ADR-motor.md</code>) dentro de tu repositorio para que la IA la recuerde siempre.</p>
             </article>
             <article class="ia-lane-card">
               <span class="badge">Carril alternativo · Chat web</span>
@@ -244,7 +247,7 @@ Límites: No recomiendes motores sobredimensionados para mi equipo y marca cualq
               <strong>Prompt CRTT+L #2 · Redactar el ADR de elección de Godot 4</strong>
               <button type="button" class="btn" data-copy-target="#prompt-m2-2">Copiar prompt</button>
             </div>
-            <pre><code id="prompt-m2-2">Contexto: Elegí Godot Engine 4.3 (GL Compatibility) para construir Centinela del Faro y luego trasladar los conceptos si necesito Unity o web.
+            <pre><code id="prompt-m2-2">Contexto: Elegí Godot Engine 4.7 (GL Compatibility) para construir Centinela del Faro y luego trasladar los conceptos si necesito Unity o web.
 Rol: Actúa como arquitecto de software.
 Tarea: Redacta un registro de decisión técnica (ADR) breve de 15 líneas con el porqué de Godot 4, las alternativas consideradas y qué criterios dispararían migrar a otro motor en el futuro.
 Tono: Técnico, limpio y en español de Colombia (es-CO).
@@ -253,7 +256,7 @@ Límites: Mantén las cifras de mercado variables como [POR CONFIRMAR].</code></
 
           <section class="lab-card" data-classification="simulación" aria-labelledby="lab2-titulo">
             <div class="lab-header">
-              <h3 id="lab2-titulo">Simulador 2 · Selector inteligente de motor y generador de prompt ADR</h3>
+              <h3 id="lab2-titulo">Simulador 2 · Selector inteligente de motor y generador de prompt ADR (Registro de Decisión de Arquitectura)</h3>
               <span class="badge">Clasificación: simulación local</span>
             </div>
             <p>Combina tus restricciones reales para validar qué motor se ajusta mejor y detectar combinaciones inviables antes de instalar nada.</p>
@@ -282,7 +285,7 @@ Límites: Mantén las cifras de mercado variables como [POR CONFIRMAR].</code></
                   <option value="">-- Selecciona --</option>
                   <option value="modesto">Modesto (sin GPU dedicada, 8 GB RAM)</option>
                   <option value="medio" selected>Estándar (16 GB RAM, gráfica integrada/básica)</option>
-                  <option value="potente">Potente (GPU RTX dedicada, +16 GB RAM)</option>
+                  <option value="potente">Potente (tarjeta gráfica NVIDIA RTX dedicada, +16 GB RAM)</option>
                 </select>
               </div>
               <div class="lab-field">
@@ -307,19 +310,60 @@ Límites: Mantén las cifras de mercado variables como [POR CONFIRMAR].</code></
             </div>
           </section>
 
-          <section class="exercise-ladder" aria-labelledby="m2-ejercicios-titulo">
-            <h3 id="m2-ejercicios-titulo">Escalera de práctica en 3 niveles (A → B → C)</h3>
+          <section class="lab-card" data-classification="simulación" aria-labelledby="lab2-engines-titulo">
+            <div class="lab-header">
+              <h3 id="lab2-engines-titulo">Comparador visual · Qué motor encaja con tu situación</h3>
+              <span class="badge">Clasificación: simulación visual</span>
+            </div>
+            <p>La pregunta «cuál es el mejor motor» no tiene respuesta; «cuál encaja conmigo» sí. Declara tus tres condiciones y compara el ajuste de los ocho motores. El cálculo pesa la dimensión que necesitas, el equipo que tienes, tu meta y qué tan bien puede la IA leer y escribir ese motor.</p>
             <div class="grid-cards">
-              <article class="exercise-step">
+              <div class="lab-field">
+                <label for="lab2-fit-dimension">Tu juego será</label>
+                <select id="lab2-fit-dimension">
+                  <option value="" selected>Elige una opción</option>
+                  <option value="2d">2D</option>
+                  <option value="3d">3D</option>
+                </select>
+              </div>
+              <div class="lab-field">
+                <label for="lab2-fit-equipo">Equipo del que dispones</label>
+                <select id="lab2-fit-equipo">
+                  <option value="" selected>Elige una opción</option>
+                  <option value="bajo">Portátil sin tarjeta gráfica dedicada</option>
+                  <option value="medio">Equipo intermedio</option>
+                  <option value="alto">Equipo potente con tarjeta dedicada</option>
+                </select>
+              </div>
+              <div class="lab-field">
+                <label for="lab2-fit-meta">Para qué lo estás haciendo</label>
+                <select id="lab2-fit-meta">
+                  <option value="" selected>Elige una opción</option>
+                  <option value="aprender">Aprender sin frustrarme</option>
+                  <option value="publicar">Publicar algo pronto</option>
+                  <option value="empleo">Buscar empleo en estudios</option>
+                </select>
+              </div>
+            </div>
+            <canvas id="lab2-engines-canvas" class="visual-lab-canvas" width="600" height="250" aria-label="Gráfico de barras con el porcentaje de ajuste de los ocho motores para el perfil elegido"></canvas>
+            <div class="lab-result" id="lab2-engines-status" data-state="reset" role="status">
+              <strong>Comparador listo</strong>
+              <p>Elige dimensión, equipo y meta para ver el ajuste de cada motor.</p>
+            </div>
+          </section>
+
+          <section class="exercise-ladder" aria-labelledby="m2-ejercicios-titulo">
+            <h3 id="m2-ejercicios-titulo">Escalera de 3 ejercicios · De comparar motores a sustentar el tuyo</h3>
+            <div class="grid-cards">
+              <article class="exercise-step card-subtle">
                 <span class="badge">Ejercicio A · Desarmar el ejemplo</span>
                 <h4>Audita texto plano real en <code>centinela-del-faro/</code></h4>
-                <p>Abre <code>centinela-del-faro/project.godot</code> y <code>PROJECT_CONTEXT.md</code> como texto simple. Identifica dónde se declara la versión <code>4.3</code>, el renderizador <code>GL Compatibility</code> y las acciones de teclado sin archivos binarios cerrados.</p>
+                <p>Abre <code>centinela-del-faro/project.godot</code> y <code>PROJECT_CONTEXT.md</code> como texto simple. Identifica dónde se declara la versión <code>4.7</code>, el renderizador <code>GL Compatibility</code> (basado en OpenGL para funcionar en cualquier computador) y las acciones de teclado sin archivos binarios cerrados.</p>
                 <details class="solution-details">
                   <summary>Ver solución explicada (Ejercicio A)</summary>
-                  <p>En <code>project.godot</code>, la sección <code>[application]</code> declara <code>config/features=PackedStringArray("4.3", "GL Compatibility")</code> y la sección <code>[input]</code> lista las acciones <code>mover_arriba</code>, <code>mover_abajo</code>, <code>mover_izquierda</code>, <code>mover_derecha</code> y <code>pausar</code>. Todo en texto legible para cualquier editor o IA.</p>
+                  <p>En <code>project.godot</code>, la sección <code>[application]</code> declara <code>config/features=PackedStringArray("4.7", "GL Compatibility")</code> y la sección <code>[input]</code> lista las acciones <code>mover_arriba</code>, <code>mover_abajo</code>, <code>mover_izquierda</code>, <code>mover_derecha</code>, <code>pausar</code> y <code>saltar</code>. Todo en texto legible para cualquier editor o IA.</p>
                 </details>
               </article>
-              <article class="exercise-step">
+              <article class="exercise-step card-subtle">
                 <span class="badge">Ejercicio B · Modificar con pistas</span>
                 <h4>Completa este prompt CRTT+L incompleto</h4>
                 <p>Pista: define con precisión <strong>Tarea</strong> (comparar Godot 4 frente a Phaser 3 para web) y <strong>Límites</strong> (descartar motores pesados y marcar tarifas cambiantes como <code>[POR CONFIRMAR]</code>):</p>
@@ -333,12 +377,66 @@ Límites: [Completa aquí: prohíbe recomendar Unreal Engine 5 y exige marcar pr
                   <p><strong>Tarea:</strong> Compara Godot 4 (exportación HTML5) frente a Phaser 3 en peso de descarga final, lenguaje usado por la IA y facilidad para editar escenas.<br /><strong>Límites:</strong> Prohibido recomendar Unreal Engine 5 para este portátil y marca cualquier tarifa comercial como <code>[POR CONFIRMAR]</code>.</p>
                 </details>
               </article>
-              <article class="exercise-step">
+              <article class="exercise-step card-subtle">
                 <span class="badge badge-ok">Ejercicio C · Tu segundo juego paralelo</span>
                 <h4>Redacta la decisión de motor de tu proyecto propio</h4>
                 <p>Escoge el motor para tu segundo juego paralelo desde cero (por ejemplo Godot 4 o Phaser 3) y redacta un registro breve de 6 líneas explicando por qué encaja con tu equipo y qué te haría cambiarlo en el futuro.</p>
               </article>
             </div>
+          </section>
+
+          <section class="card-subtle" data-godot-hands-on aria-labelledby="m2-manos-titulo">
+            <div class="hands-on-header">
+              <h3 id="m2-manos-titulo">Manos a la obra en Godot 4 · Inspecciona por qué la IA entiende tus archivos</h3>
+              <span class="badge">4 min en Godot 4</span>
+            </div>
+            <p>Comprueba en dos minutos la ventaja práctica de Godot 4 frente a motores con escenas binarias opacas: todo lo que ves en el editor está guardado en texto plano legible.</p>
+            <figure class="figure-slot">
+              <svg role="img" aria-label="Relación bidireccional entre el archivo de texto plano jugador.tscn, el historial Git y el árbol visual del editor Godot 4" viewBox="0 0 840 160">
+                <rect x="20" y="25" width="235" height="105" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+                <text x="36" y="54" fill="var(--accent-strong)" font-size="13" font-weight="700">Archivo .tscn (Texto plano)</text>
+                <text x="36" y="76" fill="var(--text-main)" font-size="12">[node name="Jugador"]</text>
+                <text x="36" y="96" fill="var(--text-muted)" font-size="11">script = ExtResource(...)</text>
+                <text x="36" y="114" fill="var(--text-muted)" font-size="11">Legible por ti y por la IA</text>
+                <line x1="255" y1="77" x2="295" y2="77" stroke="var(--accent)" stroke-width="2.5"></line>
+
+                <rect x="295" y="25" width="245" height="105" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+                <text x="311" y="54" fill="var(--accent-strong)" font-size="13" font-weight="700">Control con Git diff + IA</text>
+                <text x="311" y="76" fill="var(--text-main)" font-size="12">Ves cada línea modificada</text>
+                <text x="311" y="96" fill="var(--text-muted)" font-size="11">Cero archivos binarios opacos</text>
+                <text x="311" y="114" fill="var(--text-muted)" font-size="11">Revertible en segundos</text>
+                <line x1="540" y1="77" x2="580" y2="77" stroke="var(--ok)" stroke-width="2.5"></line>
+
+                <rect x="580" y="25" width="240" height="105" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"></rect>
+                <text x="596" y="54" fill="var(--ok)" font-size="13" font-weight="700">Árbol en Godot 4</text>
+                <text x="596" y="76" fill="var(--text-main)" font-size="12">Escena viva + Inspector</text>
+                <text x="596" y="96" fill="var(--text-muted)" font-size="11">Prueba inmediata con F6</text>
+                <text x="596" y="114" fill="var(--text-muted)" font-size="11">Sin esperar compilación</text>
+              </svg>
+              <figcaption>Diagrama práctico 2: el mismo texto plano que auditas en Git se dibuja como nodos en Godot 4.</figcaption>
+            </figure>
+            <ol class="steps-list">
+              <li>Abre en tu editor de código (VS Code o Bloc de notas) el archivo <code>centinela-del-faro/project.godot</code> y revisa las secciones <code>[application]</code> y <code>[input]</code>.</li>
+              <li>Ahora abre <code>centinela-del-faro/scenes/entidades/jugador.tscn</code> como texto sin cerrar Godot 4.</li>
+              <li>Identifica la cabecera <code>[gd_scene ... format=3]</code>, las dependencias <code>[ext_resource ...]</code> y los bloques <code>[node name="..."]</code>.</li>
+              <li>Abre el mismo <code>jugador.tscn</code> en Godot 4 y presiona <kbd>F6</kbd>: verás cómo el editor y los archivos de texto representan exactamente el mismo árbol de nodos.</li>
+            </ol>
+            <pre><code>[gd_scene load_steps=5 format=3]
+[ext_resource type="Script" path="res://scripts/jugador.gd" id="1_script"]
+[node name="Jugador" type="CharacterBody2D"]
+script = ExtResource("1_script")</code></pre>
+            <article class="prompt-box">
+              <div class="prompt-box-header">
+                <strong>Prompt CRTT+L #3 · Auditar la configuración real de un proyecto Godot 4</strong>
+                <button type="button" class="btn" data-copy-target="#prompt-m2-3">Copiar prompt</button>
+              </div>
+              <pre><code id="prompt-m2-3">Contexto: Abrí mi proyecto propio en Godot 4.7 y quiero verificar que las escenas y ajustes base sean limpios para trabajar asistido por IA y Git.
+Rol: Actúa como arquitecto técnico de motores de videojuegos.
+Tarea: Revisa los campos clave de project.godot (resolución 960x540, renderer gl_compatibility, mapa de entrada) y explica cómo leer una escena .tscn en texto plano antes de aceptarla en un commit.
+Tono: Directo y en español de Colombia (es-CO).
+Límites: Prohibido sugerir escenas en format=2 de Godot 3 o editar archivos internos dentro de la carpeta .godot/.</code></pre>
+            </article>
+            <p><strong>Comprobación observable:</strong> puedes abrir cualquier <code>.tscn</code> en texto plano, entender qué script y qué imágenes usa, y verificar cada cambio con <code>git diff</code> antes de abrir Godot.</p>
           </section>
         </div>
 
@@ -359,7 +457,7 @@ Límites: [Completa aquí: prohíbe recomendar Unreal Engine 5 y exige marcar pr
             </div>
             <div class="btn-row">
               <button type="button" class="btn" data-evidence-save>Guardar en Portafolio</button>
-              <span data-evidence-status></span>
+              <span data-evidence-status role="status"></span>
             </div>
           </div>
 
@@ -370,15 +468,22 @@ Límites: [Completa aquí: prohíbe recomendar Unreal Engine 5 y exige marcar pr
         </div>
       </section>
 
+      <section class="card" data-comprender-mejor aria-label="Para comprender mejor">
+        <h2>Para comprender mejor</h2>
+        <p>Elegir motor es como elegir vehículo para un viaje: una moto, un bus o un camión sirven, pero no para la misma carga. Primero defines el viaje (género, plataforma, equipo, licencia) y después el vehículo.</p>
+        <div class="callout callout-ok"><strong>¿Cómo sé que lo hice bien?</strong><p>Si puedes escribir en tres líneas por qué tu motor encaja con tu juego, citando plataforma, licencia y curva de aprendizaje, y por qué descartaste otro, la elección está sustentada.</p></div>
+      </section>
+
       <footer class="portal-footer">
         <a class="btn" href="modulo-1-del-crud-al-gameloop.html">← Módulo 1</a>
-        <a class="btn btn-primary" href="modulo-3-gdd-vertical-slice.html">Módulo 3 · GDD y Vertical Slice →</a>
+        <a class="btn btn-primary" href="modulo-3-gdd-vertical-slice.html">Módulo 3 · GDD y Corte Vertical →</a>
       </footer>
     </main>
   </div>
 
   <script defer src="devbrain-prose.js" data-devbrain-prose-runtime></script>
   <script defer src="js/data/guide-catalog.js"></script>
+  <script defer src="js/registro-entregables.js"></script>
   <script defer src="js/core/store.js"></script>
   <script defer src="js/core/simulators-foundation.js"></script>
   <script defer src="js/core/simulators-production.js"></script>
@@ -387,5 +492,7 @@ Límites: [Completa aquí: prohíbe recomendar Unreal Engine 5 y exige marcar pr
   <script defer src="js/ui/portal-ui.js"></script>
   <script defer src="js/ui/labs-ui.js"></script>
   <script defer src="js/ui/quiz-ui.js"></script>
+  <script defer src="js/core/simulators-visual-extra.js"></script>
+  <script defer src="js/ui/visual-labs-extra-ui.js"></script>
 </body>
 </html>

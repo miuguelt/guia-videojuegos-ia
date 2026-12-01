@@ -102,7 +102,7 @@
     if (missing.length > 0 || !hasEngineVersion || usesLegacyGodot3) {
       const notes = [];
       if (missing.length > 0) notes.push(`faltan pilares CRTT+L (${missing.join(", ")})`);
-      if (!hasEngineVersion) notes.push("falta fijar la versión exacta del motor (ej. Godot 4.3)");
+      if (!hasEngineVersion) notes.push("falta fijar la versión exacta del motor (ej. Godot 4.7)");
       if (usesLegacyGodot3) notes.push("menciona APIs obsoletas de Godot 3 sin prohibirlas");
       return {
         status: "invalido",

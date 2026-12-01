@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GDD de Centinela del Faro · Documento de Diseño de Juego</title>
+  <style>
+    :root { --tinta: #1f2a2a; --suave: #5b6b68; --acento: #3f6f5e; --fondo: #fbfaf6; --borde: #d7dcd5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, "Segoe UI", sans-serif; color: var(--tinta); background: var(--fondo); line-height: 1.6; }
+    main { inline-size: 100%; padding: clamp(1rem, 4vw, 3rem); }
+    h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin: 0 0 .25rem; color: var(--acento); }
+    h2 { font-size: clamp(1.15rem, 2vw, 1.4rem); margin: 2rem 0 .5rem; border-block-end: 2px solid var(--borde); padding-block-end: .25rem; }
+    p, li { inline-size: 100%; text-align: start; overflow-wrap: break-word; hyphens: none; }
+    .meta { color: var(--suave); }
+    .aviso { border: 1px solid var(--borde); border-inline-start: 4px solid var(--acento); padding: .75rem 1rem; background: #fff; }
+    .tabla { overflow-x: auto; }
+    table { inline-size: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid var(--borde); padding: .5rem; text-align: start; vertical-align: top; }
+    th { background: #eef2ec; }
+    code { font-family: Consolas, monospace; background: #eef2ec; padding: 0 .25rem; border-radius: 4px; }
+    .acciones { margin-block: 1rem; }
+    .acciones a { color: var(--acento); }
+    @media (min-width: 48rem) { p, li { text-align: justify; text-align-last: start; } }
+    @media print {
+      body { background: #fff; }
+      main { padding: 0; }
+      .acciones { display: none; }
+      h2 { break-after: avoid; }
+      table, .aviso { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Centinela del Faro · GDD</h1>
+    <p class="meta">Documento de Diseño de Juego (GDD) de una página ampliada · Juego de ejemplo de la guía «Videojuegos desde Cero con IA» · Versión 1.0 · Motor: Godot 4.7 o superior con GDScript 4.</p>
+    <p class="acciones"><a href="../modulo-3-gdd-vertical-slice.html">← Volver al Módulo 3</a> · Para guardarlo en PDF, usa <strong>Imprimir → Guardar como PDF</strong> en tu navegador. · <a href="plantilla-gdd.md" download>Descargar la plantilla en blanco (Markdown)</a></p>
+    <p class="aviso">Este documento es un modelo de estudio. Léelo como referencia de forma y nivel de detalle, no como texto para copiar: tu GDD debe describir tu propio juego.</p>
+
+    <h2>1. Concepto en una frase</h2>
+    <p>Una guardiana recorre un faro costero en vista cenital, recoge cristales de energía y esquiva drones patrulleros para encender la baliza de salida.</p>
+
+    <h2>2. Público y plataforma</h2>
+    <ul>
+      <li><strong>Público:</strong> personas que empiezan a jugar o a desarrollar, sesiones cortas de 5 a 10 minutos.</li>
+      <li><strong>Plataforma:</strong> escritorio (Windows y Linux) y navegador, publicada en itch.io.</li>
+      <li><strong>Referentes:</strong> sigilo cenital sencillo; se toma la lectura de patrullas y el riesgo de acercarse a un objetivo vigilado.</li>
+    </ul>
+
+    <h2>3. Bucle central (30 segundos)</h2>
+    <p>Moverse por el muelle → leer la ruta del dron → decidir si arriesgar un rodeo por un cristal expuesto → recoger el cristal → repetir hasta encender la baliza y cruzarla.</p>
+
+    <h2>4. Vista, cámara y controles</h2>
+    <ul>
+      <li><strong>Vista:</strong> 2D cenital (top-down), resolución base 960 × 540.</li>
+      <li><strong>Cámara:</strong> <code>Camera2D</code> suavizada que acompaña a la guardiana.</li>
+      <li><strong>Controles:</strong> <code>WASD</code> o flechas para moverse en 8 direcciones con vector normalizado; <code>Esc</code> o <code>P</code> para pausar.</li>
+    </ul>
+
+    <h2>5. Mecánicas, dinámicas y estética (MDA)</h2>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Capa</th><th>Contenido</th></tr></thead>
+        <tbody>
+          <tr><td>Mecánicas</td><td>Moverse en 8 direcciones, recoger cristales (<code>Area2D</code> con señal <code>recolectado</code>), esquivar el radio de patrulla, cruzar la baliza cuando quedan 0 cristales.</td></tr>
+          <tr><td>Dinámicas</td><td>Leer la ruta del dron detrás de un muro, arriesgar un rodeo por un cristal expuesto y aprovechar la invulnerabilidad de 1,1 s tras un golpe.</td></tr>
+          <tr><td>Estética</td><td>Tensión táctica controlada y satisfacción al escuchar el tono ascendente cuando la baliza se ilumina.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>6. Victoria y derrota (medibles)</h2>
+    <ul>
+      <li><strong>Victoria:</strong> reunir todos los cristales de las 2 zonas (<code>zona_muelle</code> y <code>zona_torre</code>) y cruzar la baliza.</li>
+      <li><strong>Derrota:</strong> quedarse sin las 3 vidas. Cada contacto con un dron resta 1 vida.</li>
+      <li><strong>Persistencia:</strong> mejor puntaje y nivel actual en <code>user://save.json</code>, validados antes de cargarse.</li>
+    </ul>
+
+    <h2>7. Enemigo: dron patrullero</h2>
+    <p>Máquina de estados con tres estados: <strong>PATRULLA</strong> (recorre su ruta), <strong>PERSECUCION</strong> (cuando la guardiana entra en su radio) y <strong>RETORNO</strong> (cuando ella se aleja).</p>
+
+    <h2>8. Diseño de nivel (regla de 4 pasos)</h2>
+    <ol>
+      <li>Zona segura inicial para aprender a moverse.</li>
+      <li>Primer cristal accesible detrás de un muro sencillo: enseña la meta antes del peligro.</li>
+      <li>Cristales centrales que exigen leer el ritmo del dron y elegir ruta.</li>
+      <li>Clímax y salida: el último cristal enciende la baliza.</li>
+    </ol>
+
+    <h2>9. Arte, interfaz y audio</h2>
+    <ul>
+      <li><strong>Arte:</strong> sprites 2D sobre cuadrícula fija, paleta costera limitada; cada activo con origen y licencia anotados.</li>
+      <li><strong>HUD:</strong> <code>CanvasLayer</code> con vidas y cristales en vivo, escuchando señales de <code>EstadoJuego</code>.</li>
+      <li><strong>Audio:</strong> efectos WAV para recoger, recibir daño y encender la baliza.</li>
+    </ul>
+
+    <h2>10. Corte vertical</h2>
+    <p>Un nivel completo con arte, audio, HUD, victoria y derrota vale más que 15 mapas vacíos. El primer entregable jugable es <code>zona_muelle</code> cerrada de principio a fin.</p>
+
+    <h2>11. Fuera del alcance</h2>
+    <ul>
+      <li>Multijugador, tienda, inventario, diálogos y generación procedural.</li>
+      <li>Más de 2 zonas en la versión 1.0. El salto a 3D se estudia aparte (Módulo 8).</li>
+    </ul>
+
+    <h2>12. Micro-hitos de construcción</h2>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Hito</th><th>Entrega</th><th>Cómo compruebo que funciona</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>Proyecto, Mapa de Entrada y capas de física.</td><td>Las 6 acciones aparecen en Proyecto → Configuración → Mapa de Entrada.</td></tr>
+          <tr><td>1</td><td>Autoload <code>estado_juego.gd</code>.</td><td>Al iniciar, vidas = 3 y la partida se guarda y se lee.</td></tr>
+          <tr><td>2</td><td>Jugador <code>CharacterBody2D</code> con cámara.</td><td>Con F5, se mueve en 8 direcciones a la misma velocidad.</td></tr>
+          <tr><td>3</td><td>Escenario y muros <code>StaticBody2D</code>.</td><td>La guardiana se detiene al chocar.</td></tr>
+          <tr><td>4</td><td>Cristales con señal <code>recolectado</code>.</td><td>El cristal suena, desaparece y suma en el contador.</td></tr>
+          <tr><td>5</td><td>Dron con máquina de estados.</td><td>Persigue al entrar en su radio y regresa al salir.</td></tr>
+          <tr><td>6</td><td>HUD y pausa.</td><td>Vidas y cristales cambian en vivo; Esc o P pausa.</td></tr>
+          <tr><td>7</td><td>Baliza y Nivel 2.</td><td>La baliza solo se abre con 0 cristales restantes.</td></tr>
+          <tr><td>8</td><td>Menú principal y pantalla final.</td><td>Partida nueva, continuar, victoria, derrota y reinicio limpio.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>13. Riesgos y verificación</h2>
+    <ul>
+      <li><strong>Riesgo:</strong> velocidad diagonal mayor que la recta. <strong>Control:</strong> vector normalizado con <code>Input.get_vector()</code> y prueba automatizada.</li>
+      <li><strong>Riesgo:</strong> código de IA con sintaxis de Godot 3. <strong>Control:</strong> revisión V.E.R.A. antes de cada commit.</li>
+      <li><strong>Pruebas:</strong> suite sin interfaz <code>tests/test_jugabilidad.gd</code> más 3 pruebas de juego con personas.</li>
+    </ul>
+  </main>
+</body>
+</html>

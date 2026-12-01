@@ -194,31 +194,38 @@
         btn.addEventListener("click", () => triggerLocalOpen("folder"));
       });
 
-      document.querySelectorAll("[data-download-centinela]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const bundle = globalScope.CentinelaBundle;
-          const packer = globalScope.ZipBundle;
-          if (!bundle || !packer || !Array.isArray(bundle.files)) {
-            if (downloadStatusEl) {
-              downloadStatusEl.textContent = "No se encontró el paquete integrado; abre la carpeta centinela-del-faro/ directamente.";
+      function bindBundleDownload(attribute, globalName, folderName, fallbackFilename) {
+        document.querySelectorAll(`[${attribute}]`).forEach((btn) => {
+          const scopedStatusEl = btn.closest("article, section");
+          const statusTarget = (scopedStatusEl && scopedStatusEl.querySelector("[data-download-status]")) || downloadStatusEl;
+          btn.addEventListener("click", () => {
+            const bundle = globalScope[globalName];
+            const packer = globalScope.ZipBundle;
+            if (!bundle || !packer || !Array.isArray(bundle.files)) {
+              if (statusTarget) {
+                statusTarget.textContent = `No se encontró el paquete integrado; abre la carpeta ${folderName} directamente.`;
+              }
+              return;
             }
-            return;
-          }
-          const zipBytes = packer.buildZipBytes(bundle.files);
-          const blob = new Blob([zipBytes], { type: "application/zip" });
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement("a");
-          link.href = url;
-          link.download = bundle.filename || "centinela-del-faro.zip";
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          URL.revokeObjectURL(url);
-          if (downloadStatusEl) {
-            downloadStatusEl.textContent = `Descarga iniciada (${bundle.files.length} archivos). Descomprime e importa project.godot en Godot 4.`;
-          }
+            const zipBytes = packer.buildZipBytes(bundle.files);
+            const blob = new Blob([zipBytes], { type: "application/zip" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = bundle.filename || fallbackFilename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            if (statusTarget) {
+              statusTarget.textContent = `Descarga iniciada (${bundle.files.length} archivos). Descomprime e importa project.godot en Godot 4.`;
+            }
+          });
         });
-      });
+      }
+
+      bindBundleDownload("data-download-centinela", "CentinelaBundle", "centinela-del-faro/", "centinela-del-faro.zip");
+      bindBundleDownload("data-download-plantilla", "PlantillaBundle", "plantilla-juego-propio/", "plantilla-juego-propio.zip");
     }
 
     function bindCopyButtons() {
@@ -261,8 +268,76 @@
         });
       });
 
+      function appendList(parent, titulo, items) {
+        if (!Array.isArray(items) || items.length === 0) return;
+        const rotulo = document.createElement("p");
+        const fuerte = document.createElement("strong");
+        fuerte.textContent = titulo;
+        rotulo.appendChild(fuerte);
+        parent.appendChild(rotulo);
+        const lista = document.createElement("ul");
+        lista.className = "steps-list";
+        items.forEach((texto) => {
+          if (!texto) return;
+          const item = document.createElement("li");
+          item.textContent = texto;
+          lista.appendChild(item);
+        });
+        parent.appendChild(lista);
+      }
+
+      function renderRegistryContract(station, evidenceId) {
+        if (!station || station.hasAttribute("data-registry-rendered")) return;
+        const registry = globalScope.DevBrainRegistroEntregables;
+        if (!registry || !Array.isArray(registry.artifacts)) return;
+        const artifact = registry.artifacts.find((item) => item && item.id === evidenceId);
+        if (!artifact) return;
+
+        const bloque = document.createElement("details");
+        bloque.className = "accordion-card";
+        const titulo = document.createElement("summary");
+        titulo.textContent = "Criterio de aceptación y qué debe contener este registro";
+        bloque.appendChild(titulo);
+
+        if (artifact.criterion) {
+          const criterio = document.createElement("p");
+          const etiqueta = document.createElement("strong");
+          etiqueta.textContent = "Se acepta cuando: ";
+          criterio.appendChild(etiqueta);
+          criterio.appendChild(document.createTextNode(artifact.criterion));
+          bloque.appendChild(criterio);
+        }
+
+        const etiquetasCampos = Array.isArray(artifact.fields)
+          ? artifact.fields.map((campo) => (campo && campo.label) || "").filter(Boolean)
+          : [];
+        appendList(bloque, "Tu registro debe incluir:", etiquetasCampos);
+
+        if (!station.querySelector(".checklist-stack")) {
+          appendList(bloque, "Lista de chequeo:", artifact.checklist);
+        }
+
+        if (artifact.instrument) {
+          const instrumento = document.createElement("p");
+          const etiqueta = document.createElement("strong");
+          etiqueta.textContent = "Con qué se comprueba: ";
+          instrumento.appendChild(etiqueta);
+          instrumento.appendChild(document.createTextNode(artifact.instrument));
+          bloque.appendChild(instrumento);
+        }
+
+        const referencia = station.querySelector(".lab-field");
+        if (referencia) {
+          station.insertBefore(bloque, referencia);
+        } else {
+          station.appendChild(bloque);
+        }
+        station.setAttribute("data-registry-rendered", "true");
+      }
+
       document.querySelectorAll("[data-evidence-station]").forEach((station) => {
         const evidenceId = station.getAttribute("data-evidence-station");
+        renderRegistryContract(station, evidenceId);
         const input = station.querySelector("[data-evidence-note]");
         const saveBtn = station.querySelector("[data-evidence-save]");
         const statusEl = station.querySelector("[data-evidence-status]");
@@ -394,10 +469,40 @@
       }
     }
 
+    function enhanceHandsOnCodeBlocks() {
+      let seq = 0;
+      document.querySelectorAll("[data-godot-hands-on] pre > code").forEach((codeEl) => {
+        const preEl = codeEl.parentElement;
+        if (!preEl || preEl.closest(".prompt-box") || preEl.closest("#audio-synth-lab")) return;
+        if (preEl.parentElement && preEl.parentElement.classList.contains("code-block-wrap")) return;
+        seq += 1;
+        if (!codeEl.id) {
+          codeEl.id = `hands-on-code-${seq}`;
+        }
+        const wrap = document.createElement("div");
+        wrap.className = "code-block-wrap";
+        const bar = document.createElement("div");
+        bar.className = "code-copy-bar";
+        const label = document.createElement("span");
+        label.textContent = "Código GDScript 4 / Referencia";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn btn-compact";
+        btn.setAttribute("data-copy-target", `#${codeEl.id}`);
+        btn.textContent = "Copiar código";
+        bar.appendChild(label);
+        bar.appendChild(btn);
+        preEl.parentNode.insertBefore(wrap, preEl);
+        wrap.appendChild(bar);
+        wrap.appendChild(preEl);
+      });
+    }
+
     applyTheme(state.theme);
     renderProgress();
     bindPhaseTabs();
     bindGameLaunchers();
+    enhanceHandsOnCodeBlocks();
     bindCopyButtons();
     bindEvidenceControls();
     bindGlossary();

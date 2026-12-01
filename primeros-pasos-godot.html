@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Arranque desde cero: instalar Godot 4, abrir Centinela del Faro, reconocer el editor, crear tu propio proyecto en blanco con su primera escena y destrabar los fallos del primer arranque." />
   <title>Primeros Pasos con Godot 4 · Cómo Usar la Herramienta desde Cero</title>
   <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
   <link rel="stylesheet" href="css/tokens.css" />
@@ -33,6 +34,8 @@
         <ul class="sidebar-nav">
           <li><a class="sidebar-link" href="index.html"><span>Inicio · Ruta Completa</span></a></li>
           <li><a class="sidebar-link is-active" href="primeros-pasos-godot.html" aria-current="page"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="tu-segundo-juego.html"><span>Tu Segundo Juego</span></a></li>
+          <li><a class="sidebar-link" href="ruta-profesional.html"><span>Ruta Profesional</span></a></li>
           <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
           <li><a class="sidebar-link" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
@@ -55,12 +58,17 @@
       <section class="hero-banner">
         <span class="badge">Manual práctico desde cero · Antes de programar nada</span>
         <h1>Cómo usar Godot 4 y abrir <em>Centinela del Faro</em> paso a paso</h1>
-        <p>Si abriste esta guía y no sabes qué programa abrir primero, dónde está el juego o qué significan los paneles de la pantalla de Godot, empieza aquí. En 10 minutos tendrás el proyecto abierto, entenderás cada zona del editor y harás tu primera modificación segura sin escribir código.</p>
+        <p>Si abriste esta guía y no sabes qué programa abrir primero, dónde está el juego o qué significan los paneles de la pantalla de Godot, empieza aquí. Tendrás el proyecto abierto, entenderás cada zona del editor, harás tu primera modificación segura y crearás tu propio proyecto en blanco con una escena que corre. Al final está la lista de fallos del primer arranque, por si alguno te detiene.</p>
         <div class="callout callout-ok">
           <strong>Qué pieza cumple cada herramienta en este curso:</strong>
-          <p><strong>1. Este portal web</strong> es tu guía de estudio con simuladores interactivos. <strong>2. Godot Engine 4</strong> es el programa donde abres, ves y juegas <em>Centinela del Faro</em>. <strong>3. Tu asistente de IA</strong> (en IDE o chat web) redacta o corrige los archivos cuando tú le das instrucciones claras con <strong>CRTT+L</strong>.</p>
+          <p><strong>1. Este portal web</strong> es tu guía de estudio con simuladores interactivos. <strong>2. Godot Engine 4</strong> es el programa donde abres, ves y juegas <em>Centinela del Faro</em>. <strong>3. Tu asistente de IA</strong> (en tu IDE, es decir, tu Entorno de Desarrollo Integrado, o en chat web) redacta o corrige los archivos cuando tú le das instrucciones claras con <strong>CRTT+L</strong> (Contexto, Rol, Tarea, Tono y Límites).</p>
         </div>
       </section>
+
+      <figure class="figure-slot editorial-figure">
+        <img src="img/primeros-pasos-estudio.png" alt="Ilustración editorial de un escritorio de desarrollo de videojuegos indie con un monitor mostrando una escena 2D de faro y libreta de bocetos." />
+        <figcaption>Tu estación de trabajo: el portal como guía de referencia, Godot 4 para ejecutar en vivo y tu asistente de IA para acelerar cada hito.</figcaption>
+      </figure>
 
       <section class="card" aria-labelledby="abrir-juego-titulo">
         <h2 id="abrir-juego-titulo">Paso 1 · Descarga o abre <em>Centinela del Faro</em> ahora mismo</h2>
@@ -104,7 +112,7 @@
             <h3>1. Qué descargar (y qué NO descargar)</h3>
             <ol class="steps-list">
               <li>Ingresa a <strong>godotengine.org/download</strong> (programa libre y gratuito, ~130 MB).</li>
-              <li>Elige <strong>Godot Engine 4.3 o superior — Standard</strong> (la que usa GDScript). <em>No necesitas la versión .NET</em> para este curso.</li>
+              <li>Elige <strong>Godot Engine 4.7 o superior — Standard</strong> (la que usa GDScript). <em>No necesitas la versión .NET (C#)</em> para este curso.</li>
               <li>Descomprime el archivo descargado en una carpeta sencilla (no requiere instalador) y haz doble clic en <code>Godot_v4.x_win64.exe</code>.</li>
             </ol>
           </article>
@@ -150,7 +158,7 @@
                 <td><strong>2. Escena (Árbol de nodos)</strong></td>
                 <td>Arriba a la izquierda</td>
                 <td>Muestra las piezas que componen la pantalla abierta (igual que etiquetas HTML anidadas).</td>
-                <td>En <code>zona_muelle.tscn</code> ves al <code>Jugador</code>, <code>Muros</code>, <code>Cristales</code>, <code>Drones</code> y el <code>HUD</code>.</td>
+                <td>En <code>zona_muelle.tscn</code> ves al <code>Jugador</code>, <code>Muros</code>, <code>Cristales</code>, <code>Drones</code> y el <code>HUD</code> (la barra de vidas y puntaje).</td>
               </tr>
               <tr>
                 <td><strong>3. Viewport central (<code>2D</code> / <code>3D</code> / <code>Script</code>)</strong></td>
@@ -182,7 +190,7 @@
           <li><strong>Abre el Nivel 1:</strong> en el panel <strong>FileSystem</strong> (abajo a la izquierda), entra a <code>scenes/niveles/</code> y haz doble clic en <code>zona_muelle.tscn</code>.</li>
           <li><strong>Selecciona a la guardiana:</strong> en el panel <strong>Escena</strong> (arriba a la izquierda), haz un clic sobre el nodo <code>Jugador</code>.</li>
           <li><strong>Cambia su velocidad sin código:</strong> mira el panel <strong>Inspector</strong> (a la derecha). Busca la casilla <code>Velocidad</code> (dice <code>210</code>) y cámbiala a <code>340</code>.</li>
-          <li><strong>Guarda y prueba solo esa escena:</strong> presiona <code>Ctrl+S</code> para guardar y luego haz clic en el botón <strong>Ejecutar escena actual (F6)</strong> arriba a la derecha. Muévete con <code>W/A/S/D</code> o las flechas y siente qué rápido camina.</li>
+          <li><strong>Guarda y prueba solo esa escena:</strong> presiona <code>Ctrl+S</code> para guardar y luego haz clic en el botón <strong>Ejecutar escena actual (F6)</strong> arriba a la derecha. Muévete con <code>W/A/S/D</code> (teclas estándar de dirección en PC) o las flechas y siente qué rápido camina.</li>
           <li><strong>Vuelve al balance original:</strong> cierra la ventana del juego (o presiona <code>F8</code>), regresa <code>Velocidad</code> a <code>210</code> y guarda de nuevo con <code>Ctrl+S</code>.</li>
         </ol>
         <div class="callout">
@@ -191,8 +199,53 @@
         </div>
       </section>
 
+      <section class="card" aria-labelledby="proyecto-blanco-titulo">
+        <h2 id="proyecto-blanco-titulo">Paso 5 · Crea tu propio proyecto en blanco y tu primera escena</h2>
+        <p>Todo lo anterior fue abrir un proyecto que ya existía. De aquí en adelante haces el tuyo. Este paso es el que dan por hecho los once módulos: el <strong>Ejercicio C</strong> de cada uno avanza tu segundo juego propio, y empieza exactamente aquí. Son dos tareas distintas: crear el proyecto una sola vez y crear una escena que corra.</p>
+
+        <div class="grid-two">
+          <article class="card-subtle">
+            <h3>1. Crear el proyecto (cuatro decisiones)</h3>
+            <ol class="steps-list">
+              <li>Abre Godot 4. En el <strong>Gestor de Proyectos</strong>, haz clic en <strong>Crear</strong> (no en <em>Importar</em>, que es lo que usaste en el Paso 2).</li>
+              <li><strong>Nombre:</strong> escribe el nombre de tu juego. Es el que aparecerá en la barra de la ventana y en el ejecutable que publiques en el Módulo 9.</li>
+              <li><strong>Carpeta:</strong> haz clic en <strong>Explorar</strong> y elige una carpeta <em>vacía</em>. Godot se niega a crear un proyecto sobre una carpeta con archivos; el botón <strong>Crear carpeta</strong> del mismo diálogo te la crea en el sitio.</li>
+              <li><strong>Renderizador:</strong> elige <strong>Compatibilidad</strong> (<code class="tech-value">GL Compatibility</code>). Es la decisión con más consecuencias de la pantalla: es la única de las tres que corre en portátiles sin tarjeta gráfica dedicada y la única que exporta a navegador en el Módulo 9. <em>Forward+</em> ofrece mejor iluminación y te cierra las dos puertas; puedes cambiarlo después, pero rehaciendo materiales y luces.</li>
+              <li>Haz clic en <strong>Crear y editar</strong>. Verás el mismo editor del Paso 3, esta vez vacío.</li>
+            </ol>
+          </article>
+
+          <article class="card-subtle">
+            <h3>2. Tu primera escena que corre (seis pasos)</h3>
+            <ol class="steps-list">
+              <li><strong>Crea el nodo raíz:</strong> en el panel <strong>Escena</strong>, haz clic en <em>Otro nodo</em>, escribe <code>Node2D</code> y haz clic en <strong>Crear</strong>. Con el nodo seleccionado, presiona <code>F2</code> y renómbralo <code>Mundo</code>.</li>
+              <li><strong>Añade un hijo visible:</strong> con <code>Mundo</code> seleccionado, presiona <code>Ctrl+A</code>, escribe <code>Sprite2D</code> y haz clic en <strong>Crear</strong>. Arrastra <code>icon.svg</code> desde el panel <strong>FileSystem</strong> hasta la propiedad <em>Texture</em> del Inspector. Ya tienes algo en pantalla.</li>
+              <li><strong>Guarda la escena:</strong> presiona <code>Ctrl+S</code>. En el diálogo, usa <strong>Crear carpeta</strong> para armar <code>scenes/niveles/</code> y guarda como <code>mundo.tscn</code>. Una escena no existe como archivo hasta que la guardas.</li>
+              <li><strong>Adjunta un script:</strong> haz clic derecho sobre <code>Mundo</code> y elige <strong>Adjuntar script</strong>. Deja el lenguaje en <em>GDScript</em>, fija la ruta en <code>res://scripts/mundo.gd</code> y haz clic en <strong>Crear</strong>. El ícono de pergamino aparece junto al nodo: eso es lo que viste en <em>Centinela del Faro</em>.</li>
+              <li><strong>Fija la escena principal:</strong> presiona <code>F5</code>. Como todavía no hay ninguna definida, Godot pregunta si quieres usar la actual: acepta. También puedes fijarla a mano en <em>Proyecto → Configuración del proyecto → Aplicación → Ejecutar → Main Scene</em>.</li>
+              <li><strong>Distingue las tres teclas:</strong> <code>F5</code> lanza el juego desde la escena principal, <code>F6</code> ejecuta solo la escena que tengas abierta (es la que más usarás mientras construyes una pieza) y <code>F8</code> detiene.</li>
+            </ol>
+          </article>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>Lo que rompe el primer código que pegues: la sangría de GDScript es tabulación.</strong>
+          <p>En GDScript la sangría no es estética, es sintaxis: marca qué líneas pertenecen a una función, igual que las llaves en JavaScript, PHP o Java. Y el editor de Godot usa <strong>tabulaciones</strong>, no espacios. Cuando copias código de un chat web, muchos navegadores lo pegan con espacios, y Godot responde <code>Mixed use of tabs and spaces for indentation</code> sin decirte en qué línea empezó el problema. Si te pasa, no corrijas línea por línea: en el editor de <strong>Script</strong>, abre el menú <em>Editar → Sangrado → Convertir sangría en tabulaciones</em> (<em>Edit → Indentation → Convert Indent to Tabs</em>) y guarda con <code>Ctrl+S</code>.</p>
+        </div>
+
+        <article class="card-subtle">
+          <h3>Atajo: parte de la plantilla en blanco en lugar de configurarlo todo</h3>
+          <p>Crear el proyecto a mano es útil una vez, para saber qué hay detrás. Pero tu juego necesita además las <strong>6 acciones del Mapa de Entrada</strong> y los <strong>5 nombres de capas de física</strong>, sin los cuales el movimiento no responde y el Inspector solo muestra casillas numeradas. Eso no se aprende nada repitiéndolo: la carpeta <code class="tech-value">plantilla-juego-propio/</code> ya lo trae configurado, con las carpetas vacías y un <code>PROJECT_CONTEXT.md</code> con huecos por llenar.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" data-download-plantilla>Descargar plantilla-juego-propio.zip</button>
+            <a class="btn" href="tu-segundo-juego.html">Ver los 6 hitos de tu juego propio →</a>
+          </div>
+          <p class="visual-lab-status" data-download-status role="status">Trae el renderizador, la resolución, el Mapa de Entrada y las capas ya definidos. La escena principal y el Autoload quedan sin definir a propósito: los haces tú en los hitos 1 y 6.</p>
+        </article>
+      </section>
+
       <section class="card" aria-labelledby="flujo-ia-herramienta-titulo">
-        <h2 id="flujo-ia-herramienta-titulo">Paso 5 · Cómo trabajar entre este portal, Godot 4 y tu asistente de IA</h2>
+        <h2 id="flujo-ia-herramienta-titulo">Paso 6 · Cómo trabajar entre este portal, Godot 4 y tu asistente de IA</h2>
         <div class="grid-two">
           <article class="ia-lane-card is-primary-lane">
             <span class="badge badge-ok">Si usas agente IA en IDE (Antigravity, Cursor, VS Code)</span>
@@ -220,8 +273,64 @@
         </figure>
       </section>
 
+      <section class="card" aria-labelledby="primer-arranque-titulo">
+        <h2 id="primer-arranque-titulo">Paso 7 · Si algo falla en el primer arranque</h2>
+        <p>Estos cinco bloqueos aparecen en el minuto uno y ninguno es culpa tuya ni de tu equipo. Van descritos por su síntoma, porque es lo único que ves cuando ocurren. Los errores que llegan después, ya construyendo, están en el <a href="glosario.html">glosario de errores frecuentes</a>.</p>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Qué ves</th>
+                <th>Qué pasó en realidad</th>
+                <th>Cómo se destraba</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ERR-09</strong></td>
+                <td>«Windows protegió su PC» al abrir <code>Godot_v4.x_win64.exe</code>, o el antivirus lo borra solo.</td>
+                <td>Godot se distribuye como programa portable, sin instalador ni firma de editor conocido, y SmartScreen desconfía de cualquier ejecutable nuevo sin reputación.</td>
+                <td>Haz clic en <strong>Más información</strong> y luego en <strong>Ejecutar de todas formas</strong>. Descárgalo únicamente de <strong>godotengine.org/download</strong>: si lo bajaste de otro sitio, bórralo y vuelve a empezar en lugar de darle la excepción.</td>
+              </tr>
+              <tr>
+                <td><strong>ERR-10</strong></td>
+                <td>Pulsas <code>F5</code> y aparece «no se ha definido ninguna escena principal».</td>
+                <td>El proyecto no sabe por dónde empezar. Es lo normal en un proyecto nuevo y en la plantilla, donde se deja sin definir a propósito.</td>
+                <td>Acepta el diálogo para usar la escena actual, o fíjala en <em>Proyecto → Configuración del proyecto → Aplicación → Ejecutar</em>. Mientras construyes una sola pieza, usa <code>F6</code>, que no necesita escena principal.</td>
+              </tr>
+              <tr>
+                <td><strong>ERR-11</strong></td>
+                <td>Al abrir el proyecto, Godot avisa que se creó con otra versión y ofrece convertirlo.</td>
+                <td>Tienes instalada una versión 4.x distinta de la que generó el proyecto. La conversión reescribe los archivos <code>.tscn</code> y no siempre es reversible.</td>
+                <td>Cierra sin convertir, copia la carpeta como respaldo y abre la copia. Esta guía se verificó con <strong>Godot 4.7</strong>: si puedes, instala esa versión en lugar de convertir el proyecto.</td>
+              </tr>
+              <tr>
+                <td><strong>ERR-12</strong></td>
+                <td>Todo sale en blanco o con rectángulos sin textura, y la consola se llena de <code>Failed loading resource</code>.</td>
+                <td>Falta la carpeta <code>.godot/</code>, la caché donde el motor guarda cada imagen y sonido ya convertidos. El <code>.gitignore</code> la excluye a propósito, así que un proyecto recién clonado o descomprimido siempre llega sin ella.</td>
+                <td>No toques los archivos: Godot reimporta solo al abrir el proyecto. Espera a que termine la barra de progreso de abajo a la derecha y reinicia el editor. Si persiste, cierra Godot, borra <code>.godot/</code> y vuelve a abrir.</td>
+              </tr>
+              <tr>
+                <td><strong>ERR-13</strong></td>
+                <td>Pegas código de un chat y el editor marca <code>Mixed use of tabs and spaces for indentation</code>.</td>
+                <td>GDScript usa la sangría como sintaxis y el editor de Godot trabaja con tabulaciones; el navegador pegó espacios. No es un error de la IA ni del código que te entregó.</td>
+                <td>En el editor de <strong>Script</strong>, menú <em>Editar → Sangrado → Convertir sangría en tabulaciones</em> (<em>Edit → Indentation → Convert Indent to Tabs</em>) y guarda con <code>Ctrl+S</code>. No lo corrijas línea por línea.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-ok">
+          <strong>Antes de pedirle ayuda a la IA, copia el mensaje exacto.</strong>
+          <p>El panel <strong>Depurador / Salida</strong> de abajo trae el archivo y la línea donde se rompió algo. Ese texto literal vale más que cualquier descripción tuya: pégalo completo en el prompt, junto con la versión del motor. El Módulo 7 convierte esto en un protocolo de depuración con la IA.</p>
+        </div>
+      </section>
+
       <footer class="portal-footer">
         <a class="btn" href="index.html">← Volver al Inicio y jugar en navegador</a>
+        <a class="btn" href="glosario.html">Glosario y errores frecuentes</a>
         <a class="btn btn-primary" href="modulo-1-del-crud-al-gameloop.html">Empezar Módulo 1 · Del CRUD al Game Loop →</a>
       </footer>
     </main>
@@ -230,6 +339,7 @@
   <script defer src="devbrain-prose.js" data-devbrain-prose-runtime></script>
   <script defer src="js/data/guide-catalog.js"></script>
   <script defer src="js/data/centinela-bundle.js"></script>
+  <script defer src="js/data/plantilla-bundle.js"></script>
   <script defer src="js/core/zip-bundle.js"></script>
   <script defer src="js/core/store.js"></script>
   <script defer src="js/ui/portal-ui.js"></script>

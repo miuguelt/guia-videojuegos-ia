@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Módulo 6: construcción guiada del juego Centinela del Faro en ocho micro-hitos, con conexión de señales, máquina de estados del dron, HUD y guardado en JSON." />
   <title>Módulo 6 · Construcción Guiada desde la Primera Línea (Centinela del Faro)</title>
   <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
   <link rel="stylesheet" href="css/tokens.css" />
@@ -33,6 +34,8 @@
         <ul class="sidebar-nav">
           <li><a class="sidebar-link" href="index.html"><span>Inicio · Ruta Completa</span></a></li>
           <li><a class="sidebar-link" href="primeros-pasos-godot.html"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="tu-segundo-juego.html"><span>Tu Segundo Juego</span></a></li>
+          <li><a class="sidebar-link" href="ruta-profesional.html"><span>Ruta Profesional</span></a></li>
           <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
           <li><a class="sidebar-link" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
@@ -55,16 +58,17 @@
       <section class="hero-banner">
         <span class="badge">Módulo 6 de 11 · Construcción paso a paso desde la línea 1</span>
         <h1>Cómo se piensa y construye Centinela del Faro de principio a fin usando IA</h1>
-        <p>Este es el corazón práctico de la guía. Verás exactamente cómo nace y se ensambla un videojuego completo en <strong>8 micro-hitos</strong>, pieza por pieza: desde el primer script global de estado hasta las escenas del jugador animado, muros físicos con capas, cristales por señales y partículas, drones patrulleros con máquina de estados, HUD con pausa, audio WAV local, tres zonas jugables (culminando en la Zona 3 táctica del Módulo 11) y guardado JSON. Todo ya funciona en la carpeta <code class="tech-value">centinela-del-faro/</code> para que puedas inspeccionarlo, jugarlo con F5 y recrearlo con tus propios prompts.</p>
+        <p>Este es el corazón práctico de la guía y el único módulo que no se recorre leyendo: aquí <strong>armas el juego en tu propia carpeta</strong>, pieza por pieza, en un hito 0 de preparación y <strong>8 micro-hitos</strong>. Empiezas por el estado global, sigues con el jugador animado, los muros con capas de física, los cristales que avisan por señales, el dron con máquina de estados, el HUD con pausa, la baliza condicional y el guardado en JSON, y terminas con un nivel que se juega de principio a fin. Cada hito cierra con una comprobación que puedes <em>ver ocurrir</em> antes de pasar al siguiente.</p>
+        <p>La carpeta <code class="tech-value">centinela-del-faro/</code> es la respuesta, no el enunciado: está ahí para comparar cuando algo no te cuadre y para desatascarte si un hito se te cierra. Ábrela después de intentar, no antes. Si la tienes al lado desde el principio, el módulo se convierte en copiar archivos, y eso se cobra en el Módulo 7, cuando toque depurar algo que no armaste.</p>
         <div class="summary-strip">
           <strong>En 30 segundos · Qué dominarás en este módulo</strong>
-          <p>Seguirás el orden exacto de construcción desde cero, verás por qué las escenas se conectan mediante señales y no por rutas rígidas, copiarás prompts CRTT+L por micro-hito y validarás el esquema de guardado <code>user://save.json</code> en el Simulador 6.</p>
+          <p>Configurarás un proyecto de Godot desde cero (Mapa de Entrada y capas incluidos), dirigirás a la IA con un prompt CRTT+L por hito, comprobarás cada pieza con <code>F6</code> o <code>F5</code> antes de seguir, entenderás por qué las escenas se conectan mediante señales y no por rutas rígidas, y validarás tu esquema de guardado <code>user://save.json</code> en el Simulador 6.</p>
         </div>
       </section>
 
       <section class="card" data-phase-container>
         <div class="phase-tabs" role="tablist" aria-label="Fases del Módulo 6" data-phase-tabs>
-          <button type="button" class="btn phase-tab" role="tab" aria-selected="true" aria-controls="m6-fase-1">1. Los 8 micro-hitos</button>
+          <button type="button" class="btn phase-tab" role="tab" aria-selected="true" aria-controls="m6-fase-1">1. Hito 0 y los 8 micro-hitos</button>
           <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m6-fase-2">2. Deficiente vs. Profesional</button>
           <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m6-fase-3">3. Taller IA + Validador JSON</button>
           <button type="button" class="btn phase-tab" role="tab" aria-selected="false" aria-controls="m6-fase-4">4. Verificación V.E.R.A.</button>
@@ -72,8 +76,9 @@
 
         <div id="m6-fase-1" class="phase-panel" role="tabpanel">
           <div class="concept-plain-box">
-            <strong>En palabras simples (qué significan Autoload, Señal y Máquina de Estados)</strong>
-            <p>Un <strong>Autoload (<code>EstadoJuego</code>)</strong> es una libreta compartida que nunca se borra cuando cambias de nivel (guarda tus 3 vidas y puntaje). Una <strong>Señal</strong> es un timbre: cuando tocas un cristal, este toca el timbre «recolectado» para avisar al nivel sin saber cómo funciona el marcador. Y una <strong>Máquina de Estados (FSM)</strong> son los modos del dron: <em>Patrulla</em> (va y viene), <em>Persecución</em> (si te ve) y <em>Retorno</em> (si te alejas).</p>
+            <strong>En palabras simples (qué significan Autoload, Señal y Máquina de Estados FSM)</strong>
+            <p>Un <strong>Autoload (<code>EstadoJuego</code>)</strong> es una libreta compartida que nunca se borra cuando cambias de nivel (guarda tus 3 vidas y puntaje). Una <strong>Señal</strong> es un timbre: cuando tocas un cristal, este toca el timbre «recolectado» para avisar al nivel sin saber cómo funciona el marcador. Y una <strong>Máquina de Estados Finitos (FSM, <em>Finite State Machine</em>)</strong> son los modos del dron: <em>Patrulla</em> (va y viene), <em>Persecución</em> (si te ve) y <em>Retorno</em> (si te alejas).</p>
+            <p><strong>Antes de construir, juega la referencia una vez</strong> para saber a qué le estás apuntando. Después ciérrala: a partir de la Fase 3 trabajas en tu propia carpeta y esta solo se abre para comparar.</p>
             <div class="btn-row">
               <button type="button" class="btn btn-primary" data-launch-godot>Abrir y jugar en Godot 4</button>
               <button type="button" class="btn" data-download-centinela>Descargar centinela-del-faro.zip</button>
@@ -85,8 +90,9 @@
             <span><strong>Juega y prueba las señales en vivo:</strong> salta al inspector visual, al mini-juego espejo y al validador JSON.</span>
             <button type="button" class="btn btn-primary" data-jump-phase="m6-fase-3">Jugar Mini-Centinela y Ver Señales →</button>
           </div>
-          <h2>Orden de construcción desde la primera línea (8 micro-hitos verificables)</h2>
+          <h2>Orden de construcción desde la primera línea (un hito 0 de preparación y 8 micro-hitos verificables)</h2>
           <ol class="steps-list">
+            <li><strong>Hito 0 · Proyecto, Mapa de Entrada y capas de física:</strong> antes de la primera línea de código hay que crear el proyecto, declarar las 6 acciones de entrada y nombrar las 5 capas de colisión. Sin esto, el jugador del Hito 2 no se mueve y las colisiones del Hito 4 no se detectan, <em>sin que aparezca ningún error en rojo</em>.</li>
             <li><strong>Hito 1 · Autoload <code>estado_juego.gd</code>:</strong> nace primero el estado global en memoria (vidas = 3, cristales, mejor puntaje, nivel actual) más lectura y escritura segura en <code>user://save.json</code>.</li>
             <li><strong>Hito 2 · Escena <code>jugador.tscn</code> + <code>jugador.gd</code>:</strong> <code>CharacterBody2D</code> con sprite, caja de colisión, cámara suavizada y movimiento normalizado en 8 direcciones.</li>
             <li><strong>Hito 3 · Escenario base y muros <code>StaticBody2D</code>:</strong> suelo baldosado y paredes perimetrales para comprobar con F5 que la guardiana se detiene al chocar.</li>
@@ -96,6 +102,7 @@
             <li><strong>Hito 7 · Baliza de salida + Nivel 2 (<code>zona_torre.tscn</code>):</strong> se desbloquea únicamente cuando recoges todos los cristales de la zona actual.</li>
             <li><strong>Hito 8 · Menú principal y pantalla final:</strong> permiten iniciar partida nueva, continuar desde <code>user://save.json</code>, ver victoria/derrota y reiniciar limpio.</li>
           </ol>
+          <p>Esto no es una invención didáctica para el aula: es la <strong>Fase 4 · Producción por hitos</strong> del ciclo de vida que siguen los estudios reales, con su mismo entregable —un <em>commit</em> jugable por hito— y sus mismos errores típicos. Si quieres ver dónde encaja este módulo dentro del recorrido completo, de la concepción al cierre, está en la <a href="ruta-profesional.html">Ruta Profesional</a>.</p>
 
           <h3>Arquitectura desacoplada de escenas y señales en Centinela del Faro</h3>
           <figure class="figure-slot">
@@ -161,16 +168,25 @@
               </tbody>
             </table>
           </div>
+          <div class="callout callout-ok">
+            <h3>Del boceto con IA a la escena real en Godot</h3>
+            <p>Si vas a diseñar una nueva variante de nivel para tu proyecto, no le pidas a la IA el archivo <code>.tscn</code> definitivo desde cero. Aplica primero el flujo de <em>greyboxing</em> en 2 pasos del <a href="modulo-3-gdd-vertical-slice.html">Módulo 3</a>: valida el boceto ASCII/JSON en el Constructor 8×5, genera bloques simples <code>StaticBody2D</code> + <code>ColorRect</code> para probar con <code>F5</code> que el jugador no se atasque, y solo después reemplaza los rectángulos por baldosas o arte final.</p>
+          </div>
 
-          <h2>Lectura guiada: <code>jugador.gd</code> y <code>dron_patrulla.gd</code></h2>
+          <h2>La respuesta: lectura guiada de <code>jugador.gd</code> y <code>dron_patrulla.gd</code></h2>
+          <p>Esto es la solución del Hito 2 y del Hito 5 ya resueltos, explicada bloque por bloque. Consúltala cuando tu versión no se comporte como esperas o cuando quieras comparar lo que te devolvió la IA con una referencia revisada. <strong>Ábrela después de intentar el hito, no antes:</strong> leer la respuesta primero es lo que convierte este módulo en un recorrido de lectura en lugar de una construcción.</p>
+          <details class="accordion-card">
+            <summary>Ver la lectura guiada de los dos scripts (es la respuesta, no el enunciado)</summary>
           <div class="grid-two">
             <article class="card-subtle">
               <h3>Qué hace cada bloque de <code>scripts/jugador.gd</code></h3>
               <ul class="steps-list">
-                <li><strong>Líneas 1–6:</strong> hereda de <code>CharacterBody2D</code>, declara la señal <code>jugador_herido</code> y expone <code>@export var velocidad = 210.0</code> y <code>tiempo_invulnerable = 1.1</code> para ajustarlos desde el Inspector.</li>
-                <li><strong>Líneas 12–13:</strong> en <code>_ready()</code> se registra con <code>add_to_group("jugador")</code> para que cristales, drones y baliza lo reconozcan sin depender de su nombre de nodo.</li>
-                <li><strong>Líneas 16–25:</strong> <code>_physics_process(delta)</code> lee <code>Input.get_vector(...)</code> en 8 direcciones, calcula <code>velocity</code>, ejecuta <code>move_and_slide()</code> y descuenta la invulnerabilidad.</li>
-                <li><strong>Líneas 28–43:</strong> <code>recibir_dano()</code> ignora golpes mientras <code>_invulnerable_restante &gt; 0.0</code>, avisa a <code>EstadoJuego</code>, emite la señal y alterna <code>modulate.a</code> con <code>sin()</code> para el parpadeo.</li>
+                <li><strong>Líneas 1–11:</strong> hereda de <code>CharacterBody2D</code>, declara la señal <code>jugador_herido</code>, expone <code>@export var velocidad = 210.0</code> y <code>tiempo_invulnerable = 1.1</code> para ajustarlos desde el Inspector, y guarda <code>@onready var _anim</code> con <code>get_node_or_null("AnimatedSprite2D")</code>: si el nodo no existe, la animación se omite sin romper el juego.</li>
+                <li><strong>Líneas 14–15:</strong> en <code>_ready()</code> se registra con <code>add_to_group("jugador")</code> para que cristales, drones y baliza lo reconozcan sin depender de su nombre de nodo.</li>
+                <li><strong>Líneas 18–28:</strong> <code>_physics_process(delta)</code> lee <code>Input.get_vector(...)</code> en 8 direcciones, calcula <code>velocity</code>, ejecuta <code>move_and_slide()</code> y delega animación e invulnerabilidad a dos funciones aparte.</li>
+                <li><strong>Líneas 31–40:</strong> <code>_actualizar_animacion()</code> voltea el sprite con <code>flip_h</code> según el signo de <code>direccion.x</code> y alterna entre las animaciones <code>"caminar"</code> y <code>"reposo"</code> solo cuando cambian, para no reiniciarlas en cada fotograma.</li>
+                <li><strong>Líneas 43–49:</strong> <code>recibir_dano()</code> ignora golpes mientras <code>_invulnerable_restante &gt; 0.0</code>, avisa a <code>EstadoJuego</code> y emite la señal.</li>
+                <li><strong>Líneas 52–58:</strong> <code>_actualizar_invulnerabilidad()</code> descuenta el tiempo restante y alterna <code>modulate.a</code> con <code>sin()</code> para el parpadeo. Está separada de <code>recibir_dano()</code> a propósito: una decide <em>si</em> hay daño, la otra solo dibuja sus consecuencias.</li>
               </ul>
             </article>
             <article class="card-subtle">
@@ -183,6 +199,7 @@
               </ul>
             </article>
           </div>
+          </details>
 
           <details class="accordion-card">
             <summary>Guía completa: tipos de cuerpos físicos, Capas/Máscaras (<code>Layer/Mask</code>) y resto de scripts</summary>
@@ -242,7 +259,7 @@
                 <button type="button" class="btn" data-quiz-option data-why="Exacto: CharacterBody2D choca sólidamente y Area2D detecta entradas sin bloquear el paso.">CharacterBody2D choca sólido; Area2D detecta sin frenar</button>
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: ambos existen en 2D con propósitos distintos.">No hay ninguna diferencia entre ambos</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="quiz-question" data-quiz-question data-correct="0">
               <p><strong>2.</strong> ¿Por qué el <code>HUD</code> configura <code>process_mode = Node.PROCESS_MODE_ALWAYS</code>?</p>
@@ -251,7 +268,7 @@
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: eso lo maneja CanvasLayer automáticamente sobre la cámara.">Para multiplicar los FPS a 144</button>
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: el guardado lo gestiona EstadoJuego con FileAccess.">Para escribir archivos JSON cada cuadro</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="quiz-question" data-quiz-question data-correct="2">
               <p><strong>3.</strong> En Godot 4, si un nodo está en <code>collision_layer = 4</code> y otro tiene <code>collision_mask = 1</code>, ¿se detectan al tocarse?</p>
@@ -260,7 +277,7 @@
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: el motor no lanza error; simplemente pasan de largo.">Lanza un error en la consola</button>
                 <button type="button" class="btn" data-quiz-option data-why="Exacto: la máscara (1) no incluye el bit 4, así que pasan de largo sin evento.">No, pasan de largo sin activar colisión</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="lab-result" data-quiz-summary data-state="reset" role="status"><p></p></div>
           </section>
@@ -284,13 +301,28 @@ func recoger() -&gt; void:
               <h3>Señales desacopladas + validación defensiva de JSON</h3>
               <p>Resultado observable: <code>cristal_energia.gd</code> funciona igual en cualquier nivel y <code>estado_juego.gd</code> protege contra archivos faltantes o corruptos.</p>
               <pre><code># PROFESIONAL: señal limpia y validación de tipo antes de usar datos
-recolectado.emit(valor)
+# En cristal_energia.gd: avisa hacia arriba y no toca el HUD
+func _al_entrar_cuerpo(cuerpo: Node2D) -&gt; void:
+	if cuerpo.is_in_group("jugador"):
+		recolectado.emit(valor)
 
-if not FileAccess.file_exists(RUTA_GUARDADO):
-	return {}
-var res: Variant = JSON.parse_string(contenido)
-if typeof(res) != TYPE_DICTIONARY:
-	return {}</code></pre>
+
+# En estado_juego.gd: nunca confía en el contenido del archivo
+func _leer_diccionario_guardado() -&gt; Dictionary:
+	if not FileAccess.file_exists(RUTA_GUARDADO):
+		return {}
+	var archivo: FileAccess = FileAccess.open(RUTA_GUARDADO, FileAccess.READ)
+	if archivo == null:
+		return {}
+	var contenido: String = archivo.get_as_text()
+	archivo.close()
+	var analizador := JSON.new()
+	if analizador.parse(contenido) != OK:
+		return {}
+	if typeof(analizador.data) != TYPE_DICTIONARY:
+		return {}
+	return analizador.data</code></pre>
+              <p class="visual-lab-status">Los dos fragmentos van completos, con su firma de función: así los puedes pegar en el editor y correrlos. Un <code>return</code> suelto fuera de una <code>func</code> es error de parseo, y es el motivo por el que esta comparación muestra funciones enteras en lugar de líneas recortadas.</p>
             </article>
           </div>
           <figure class="figure-slot">
@@ -304,13 +336,51 @@ if typeof(res) != TYPE_DICTIONARY:
           <div class="ia-lanes">
             <article class="ia-lane-card is-primary-lane">
               <span class="badge badge-ok">Carril principal · Agente IA en IDE</span>
-              <p>Abre <code>centinela-del-faro/</code> en tu IDE con agente y pide crear o extender una sola escena por turno (por ejemplo añadir un tercer nivel o un nuevo tipo de cristal).</p>
+              <p>Abre <strong>tu</strong> carpeta de proyecto en el IDE con agente —no la de referencia— y pide un solo hito por turno. El agente lee tu <code>PROJECT_CONTEXT.md</code> y escribe el <code>.gd</code> directamente en tu disco; tú haces los pasos de editor y pruebas con <code>F6</code>.</p>
             </article>
             <article class="ia-lane-card">
               <span class="badge">Carril alternativo · Chat web</span>
-              <p>Envía un micro-hito por conversación junto con <code>PROJECT_CONTEXT.md</code>, copia el script resultante al editor de Godot y presiona <strong>F5</strong> tras cada cambio.</p>
+              <p>Pega tu <code>PROJECT_CONTEXT.md</code> al abrir la conversación y envía un hito por conversación. Copia el script al editor de Godot, guarda con <code>Ctrl+S</code> y prueba. Si el chat pegó espacios en vez de tabulaciones, es el error <code>ERR-13</code> del glosario.</p>
             </article>
           </div>
+
+          <div class="callout">
+            <strong>¿En qué carpeta construyes?</strong>
+            <p>En la tuya. Crea un proyecto nuevo siguiendo el <a href="primeros-pasos-godot.html#proyecto-blanco-titulo">Paso 5 de Primeros Pasos</a>, o parte de <code class="tech-value">plantilla-juego-propio/</code>, que ya trae resuelto el Hito 0. Deja <code class="tech-value">centinela-del-faro/</code> cerrada mientras intentas cada hito: ábrela solo para comparar después. Si la tienes al lado desde el principio, acabarás copiando archivos en lugar de construir, y eso se nota en el Módulo 7, cuando haya que depurar algo que no armaste.</p>
+          </div>
+
+          <article class="card-subtle">
+            <h3>Hito 0 · El proyecto, el Mapa de Entrada y las capas (antes de la primera línea)</h3>
+            <p>Este hito no tiene prompt porque no se escribe código: es configuración del editor. Un agente con acceso a tus archivos podría escribirla en <code>project.godot</code>, pero hazla tú esta primera vez: son los ajustes que después vas a tener que leer para entender por qué algo no responde. Omitirlo es la causa más frecuente de que el Hito 2 «no funcione» sin dar un solo error.</p>
+            <ol class="steps-list">
+              <li><strong>Crea el proyecto</strong> con renderizador <strong>Compatibilidad</strong> (<code class="tech-value">GL Compatibility</code>) y, en <em>Proyecto → Configuración del proyecto → Mostrar → Ventana</em>, fija <code>960 × 540</code> con modo de estiramiento <code>canvas_items</code>.</li>
+              <li><strong>Crea las carpetas</strong> <code>scripts/</code>, <code>scripts/autoload/</code>, <code>scenes/entidades/</code>, <code>scenes/niveles/</code>, <code>scenes/ui/</code>, <code>assets/sprites/</code> y <code>assets/audio/</code>. Los prompts de los ocho hitos nombran estas rutas exactas; si tus carpetas se llaman distinto, la IA te devolverá rutas que no existen.</li>
+              <li><strong>Declara las 6 acciones de entrada</strong> en <em>Proyecto → Configuración del proyecto → Mapa de entrada</em>. Escribe el nombre, haz clic en <em>Añadir</em> y luego asigna las teclas con el ícono de <em>+</em> de cada fila:
+                <div class="table-scroll">
+                  <table>
+                    <thead><tr><th>Acción</th><th>Teclas que asignas</th><th>Quién la usa</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>mover_arriba</code></td><td><code>W</code> y flecha arriba</td><td rowspan="4">Las cuatro juntas alimentan <code>Input.get_vector()</code> en el Hito 2</td></tr>
+                      <tr><td><code>mover_abajo</code></td><td><code>S</code> y flecha abajo</td></tr>
+                      <tr><td><code>mover_izquierda</code></td><td><code>A</code> y flecha izquierda</td></tr>
+                      <tr><td><code>mover_derecha</code></td><td><code>D</code> y flecha derecha</td></tr>
+                      <tr><td><code>pausar</code></td><td><code>Esc</code> y <code>P</code></td><td>El HUD del Hito 6</td></tr>
+                      <tr><td><code>saltar</code></td><td><code>Espacio</code></td><td>El prototipo 3D del Módulo 8</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </li>
+              <li><strong>Nombra las 5 capas de física 2D</strong> en <em>Proyecto → Configuración del proyecto → Capas → 2D Physics</em>: <code>1 Muros</code>, <code>2 Jugador</code>, <code>3 Cristales</code>, <code>4 Enemigos</code> y <code>5 Baliza</code>. Los nombres no cambian el comportamiento, pero sin ellos el Inspector solo muestra casillas numeradas y marcar la equivocada cuesta minutos de búsqueda en los hitos 3, 4 y 5.</li>
+              <li><strong>Pon el primer punto de guardado:</strong> <code>git init</code>, copia el <code>.gitignore</code> del Módulo 5 y haz el primer <em>commit</em> con el proyecto vacío ya configurado. Es el estado al que querrás volver si un prompt te desordena el proyecto.</li>
+              <li><strong>Escribe tu <code>PROJECT_CONTEXT.md</code></strong> con el motor, el renderizador, las carpetas, las 6 acciones y las 5 capas. Es lo primero que le pegas a la IA en cada hito, y es la diferencia entre que te devuelva código para tu proyecto o para uno imaginario.</li>
+            </ol>
+            <div class="callout callout-ok">
+              <strong>Comprueba antes de seguir (Hito 0)</strong>
+              <p><strong>Qué debe ocurrir:</strong> en <em>Mapa de entrada</em> ves las 6 acciones con sus teclas asignadas, y al seleccionar cualquier nodo de física el Inspector muestra los nombres <code>Muros</code>, <code>Jugador</code>, <code>Cristales</code>, <code>Enemigos</code> y <code>Baliza</code> en lugar de números.</p>
+              <p><strong>El fallo más probable:</strong> escribir el nombre de la acción y no hacer clic en <em>Añadir</em>, o asignar la tecla y salir sin cerrar el diálogo. La acción queda a medias y el movimiento falla después, en el Hito 2, lejos de donde está la causa.</p>
+              <p><strong>Qué verifica la suite automática:</strong> Que existan las 6 acciones una por una —incluida <code>saltar</code>, que no se usa hasta el Módulo 8— y que las 5 capas de física 2D lleven su nombre exacto. Es la primera comprobación que corre, antes que ninguna otra, justamente porque todo lo demás depende de ella. Ejecútala con <code>npm run test:godot</code>.</p>
+            </div>
+          </article>
 
           <article class="prompt-box">
             <div class="prompt-box-header">
@@ -318,11 +388,17 @@ if typeof(res) != TYPE_DICTIONARY:
               <button type="button" class="btn" data-copy-target="#prompt-m6-1">Copiar prompt</button>
             </div>
             <p><strong>Pasos en Godot 4:</strong> Crea el script en <code class="tech-value">res://scripts/autoload/estado_juego.gd</code>. Luego abre <em>Proyecto → Configuración del proyecto → Globales (Autoload)</em>, selecciona el archivo, escribe el nombre exacto <code>EstadoJuego</code> y haz clic en <em>Añadir</em>.</p>
-            <pre><code id="prompt-m6-1">Contexto: Proyecto Centinela del Faro en Godot 4.3 siguiendo PROJECT_CONTEXT.md. Es el micro-hito 1 antes de crear niveles.
+            <pre><code id="prompt-m6-1">Contexto: Proyecto Centinela del Faro en Godot 4.7 siguiendo PROJECT_CONTEXT.md. Es el micro-hito 1 antes de crear niveles.
 Rol: Actúa como programador senior de GDScript 4 y persistencia local.
 Tarea: Crea res://scripts/autoload/estado_juego.gd extendiendo Node con vida_maxima = 3, vida_actual, cristales_totales, mejor_puntaje, nivel_actual, señales (estado_actualizado, partida_perdida, nivel_completado) y funciones guardar_partida() y cargar_partida() sobre user://save.json.
 Tono: Limpio, tipado y en español de Colombia (es-CO).
 Límites: Usa FileAccess.open y valida con clamp() y typeof() que un JSON corrupto o ausente no cierre el juego.</code></pre>
+            <div class="callout callout-ok">
+              <strong>Comprueba antes de seguir (Hito 1)</strong>
+              <p><strong>Qué debe ocurrir:</strong> Abre cualquier escena y escribe <code>EstadoJuego.</code> en el editor de Script: si el autocompletado ofrece <code>vida_actual</code> y <code>guardar_partida</code>, el Autoload quedó registrado. Después llama una vez a <code>EstadoJuego.guardar_partida()</code> y comprueba que el archivo exista.</p>
+              <p><strong>El fallo más probable:</strong> El autocompletado no reconoce <code>EstadoJuego</code> y la consola responde <code>Identifier "EstadoJuego" not declared</code>. Casi siempre es que el nombre en <em>Globales (Autoload)</em> no coincide exactamente, mayúsculas incluidas, o que quedó sin marcar la casilla <em>Activar</em>.</p>
+              <p><strong>Qué verifica la suite automática:</strong> Comprueba el guardado y la carga, y además que un <code>save.json</code> corrupto no cierre el juego sino que caiga en valores por defecto. Ejecútala con <code>npm run test:godot</code>.</p>
+            </div>
           </article>
 
           <article class="prompt-box">
@@ -330,97 +406,153 @@ Límites: Usa FileAccess.open y valida con clamp() y typeof() que un JSON corrup
               <strong>Hito 2 · Escena del jugador (<code>jugador.tscn</code> + <code>jugador.gd</code>)</strong>
               <button type="button" class="btn" data-copy-target="#prompt-m6-2">Copiar prompt</button>
             </div>
-            <p><strong>Pasos en Godot 4:</strong> Crea una nueva escena con nodo raíz <code>CharacterBody2D</code> llamado <code>Jugador</code>. Añade como hijos <code>Sprite2D</code> (textura <code>guardiana.png</code>), <code>CollisionShape2D</code> (<code>RectangleShape2D</code> de 24×24) y <code>Camera2D</code> (activa <em>Position Smoothing</em> a velocidad 6.0). Adjunta <code>res://scripts/jugador.gd</code> y prueba la escena.</p>
-            <pre><code id="prompt-m6-2">Contexto: Ya existe el Autoload EstadoJuego y el Mapa de Entrada con mover_arriba, mover_abajo, mover_izquierda y mover_derecha en Godot 4.3.
+            <p><strong>Pasos en Godot 4:</strong> Crea una nueva escena con nodo raíz <code>CharacterBody2D</code> llamado <code>Jugador</code>. Añade como hijos <code>AnimatedSprite2D</code>, <code>CollisionShape2D</code> (<code>RectangleShape2D</code> de 24×24) y <code>Camera2D</code> (activa <em>Position Smoothing</em> a velocidad 6.0). En el <code>AnimatedSprite2D</code>, abre <em>Sprite Frames</em> en el Inspector y arma dos animaciones a partir de <code>guardiana_sheet.png</code>: <code>reposo</code> y <code>caminar</code>. Adjunta <code>res://scripts/jugador.gd</code> y prueba la escena.</p>
+            <div class="callout callout-warn">
+              <strong>El nombre del nodo es parte del contrato.</strong>
+              <p>El script busca a su hijo con <code>get_node_or_null("AnimatedSprite2D")</code>, así que si lo renombras a <code>Sprite</code> o <code>Personaje</code>, el personaje se moverá pero no se animará <em>y no habrá ningún error</em>: la búsqueda devuelve <code>null</code> y el script lo tolera a propósito. Si prefieres otro nombre, cámbialo también en el script o pídeselo a la IA en los Límites. Y si por ahora no tienes la hoja de sprites, usa un <code>Sprite2D</code> simple: el jugador funcionará igual, sin animación, y lo cambias en el Módulo 4.</p>
+            </div>
+            <pre><code id="prompt-m6-2">Contexto: Ya existe el Autoload EstadoJuego y el Mapa de Entrada con mover_arriba, mover_abajo, mover_izquierda y mover_derecha en Godot 4.7.
 Rol: Actúa como programador de jugabilidad 2D en Godot 4.
-Tarea: Crea res://scripts/jugador.gd extendiendo CharacterBody2D en el grupo "jugador", con señal jugador_herido, @export velocidad = 210.0, tiempo_invulnerable = 1.1, movimiento en 8 direcciones con Input.get_vector() y parpadeo en recibir_dano().
+Tarea: Crea res://scripts/jugador.gd extendiendo CharacterBody2D en el grupo "jugador", con señal jugador_herido, @export velocidad = 210.0, tiempo_invulnerable = 1.1, movimiento en 8 direcciones con Input.get_vector(), parpadeo durante la invulnerabilidad y cambio entre las animaciones "reposo" y "caminar" del hijo AnimatedSprite2D.
 Tono: Didáctico y en español de Colombia (es-CO).
-Límites: Usa move_and_slide() sin argumentos y evita sintaxis obsoleta de Godot 3.</code></pre>
+Límites: Usa move_and_slide() sin argumentos y evita sintaxis obsoleta de Godot 3. Busca el hijo con get_node_or_null para que el script siga funcionando si todavía no existe el AnimatedSprite2D, y no reinicies la animación cuando ya es la que está sonando.</code></pre>
+            <div class="callout callout-ok">
+              <strong>Comprueba antes de seguir (Hito 2)</strong>
+              <p><strong>Qué debe ocurrir:</strong> Con <code>jugador.tscn</code> abierta, presiona <code>F6</code>. La guardiana debe moverse en 8 direcciones con <code>W/A/S/D</code> y con las flechas, a la misma velocidad en diagonal que en línea recta, y la cámara debe seguirla con un leve retraso suave.</p>
+              <p><strong>El fallo más probable:</strong> No se mueve y no aparece ningún error en rojo. Es el fallo más silencioso del proyecto: los nombres de las acciones del Hito 0 no coinciden con los que pide <code>Input.get_vector()</code>. Si se mueve más rápido en diagonal, falta normalizar el vector de dirección.</p>
+              <p><strong>Qué verifica la suite automática:</strong> Que el jugador tenga su <code>AnimatedSprite2D</code>, que ocupe la capa <code>Jugador</code> y detecte la de <code>Muros</code>, y que la ventana de invulnerabilidad de <code>1,1 s</code> bloquee el segundo golpe y vuelva a admitir daño al terminar. Ejecútala con <code>npm run test:godot</code>.</p>
+            </div>
           </article>
 
-          <details class="accordion-card">
-            <summary>Hito 3 · Escenario base, muros físicos y coordinador <code>nivel_base.gd</code></summary>
-            <p><strong>Pasos en Godot 4:</strong> Crea una escena <code>Node2D</code> llamada <code>ZonaMuelle</code>. Agrega un <code>Sprite2D</code> llamado <code>Suelo</code> (región 960×540 con repetición), un <code>StaticBody2D</code> llamado <code>Muros</code> con sus <code>CollisionShape2D</code> perimetrales e interiores, instancia a <code>Jugador</code> en <code>(120, 270)</code> y presiona <strong>F6</strong> para verificar colisiones contra paredes.</p>
+          <article class="prompt-box">
             <div class="prompt-box-header">
-              <strong>Prompt CRTT+L #3 · Coordinador <code>nivel_base.gd</code></strong>
+              <strong>Hito 3 · Escenario base, muros físicos y coordinador <code>nivel_base.gd</code></strong>
               <button type="button" class="btn" data-copy-target="#prompt-m6-3">Copiar prompt</button>
             </div>
-            <pre><code id="prompt-m6-3">Contexto: En Centinela del Faro (Godot 4.3) ya existen EstadoJuego y jugador.tscn. Ahora ensamblamos la escena base de nivel (960x540).
+            <p><strong>Pasos en Godot 4:</strong> Crea una escena <code>Node2D</code> llamada <code>ZonaMuelle</code>. Agrega un <code>Sprite2D</code> llamado <code>Suelo</code> (región 960×540 con repetición), un <code>StaticBody2D</code> llamado <code>Muros</code> con sus <code>CollisionShape2D</code> perimetrales e interiores, instancia a <code>Jugador</code> en <code>(120, 270)</code> y presiona <strong>F6</strong> para verificar colisiones contra paredes.</p>
+            <p><strong>Prompt CRTT+L #3 · Coordinador <code>nivel_base.gd</code></strong></p>
+            <pre><code id="prompt-m6-3">Contexto: En Centinela del Faro (Godot 4.7) ya existen EstadoJuego y jugador.tscn. Ahora ensamblamos la escena base de nivel (960x540).
 Rol: Actúa como arquitecto de escenas en Godot 4.
 Tarea: Crea res://scripts/nivel_base.gd extendiendo Node2D con @export nombre_zona, siguiente_nivel y es_ultimo_nivel; conecta señales de jugador_herido, cristales del grupo "cristales" y BalizaSalida para actualizar HUD y cambiar de escena al ganar o perder.
 Tono: Claro y en español de Colombia (es-CO).
 Límites: Usa señales desacopladas y AudioStreamPlayer hijos sin rutas absolutas frágiles.</code></pre>
-          </details>
+            <div class="callout callout-ok">
+              <strong>Comprueba antes de seguir (Hito 3)</strong>
+              <p><strong>Qué debe ocurrir:</strong> Presiona <code>F6</code> sobre la escena del nivel. La guardiana debe detenerse contra las cuatro paredes y contra los bloques interiores, sin temblar ni quedarse pegada al deslizarse a lo largo de un muro.</p>
+              <p><strong>El fallo más probable:</strong> Atraviesa los muros. En nueve de cada diez casos el <code>CollisionShape2D</code> existe pero no tiene forma asignada: en el Inspector, la propiedad <em>Shape</em> aparece vacía. Es el error <code>ERR-02</code> del glosario.</p>
+              <p><strong>Qué verifica la suite automática:</strong> Que el jugador detecte la capa <code>Muros</code> con su máscara y que las tres zonas se instancien sin rutas rotas. El choque en sí lo compruebas tú con <code>F6</code>: una colisión que se siente bien no se puede medir sin jugarla. Ejecútala con <code>npm run test:godot</code>.</p>
+            </div>
+          </article>
 
-          <details class="accordion-card">
-            <summary>Hito 4 · Cristales recolectables (<code>cristal_energia.tscn</code> + señal <code>recolectado</code>)</summary>
-            <p><strong>Pasos en Godot 4:</strong> Crea una escena <code>Area2D</code> llamada <code>CristalEnergia</code> con hijos <code>Sprite2D</code> (<code>cristal.png</code>) y <code>CollisionShape2D</code> (<code>CircleShape2D</code> radio 14). Conecta la señal <code>body_entered</code> desde la pestaña <em>Nodo → Señales</em> o en <code>_ready()</code> y agrégala al grupo <code>"cristales"</code>.</p>
+          <article class="prompt-box">
             <div class="prompt-box-header">
-              <strong>Prompt CRTT+L #4 · Cristal de energía con señal</strong>
+              <strong>Hito 4 · Cristales recolectables (<code>cristal_energia.tscn</code> + señal <code>recolectado</code>)</strong>
               <button type="button" class="btn" data-copy-target="#prompt-m6-4">Copiar prompt</button>
             </div>
-            <pre><code id="prompt-m6-4">Contexto: Centinela del Faro en Godot 4.3 necesita objetos recolectables que floten suavemente y avisen al nivel al ser tocados por el grupo "jugador".
+            <p><strong>Pasos en Godot 4:</strong> Crea una escena <code>Area2D</code> llamada <code>CristalEnergia</code> con hijos <code>Sprite2D</code> (<code>cristal.png</code>), <code>CollisionShape2D</code> (<code>CircleShape2D</code> radio 14) y un <code>CPUParticles2D</code> llamado <code>Destello</code> con <em>Emitting</em> desactivado y <em>One Shot</em> activado, que se encenderá al recogerlo. En el Inspector, pon el <code>Area2D</code> en la capa <code>Cristales</code> y marca <code>Jugador</code> en su máscara. Conecta la señal <code>body_entered</code> desde la pestaña <em>Nodo → Señales</em> o en <code>_ready()</code> y agrégala al grupo <code>"cristales"</code>.</p>
+            <p><strong>Prompt CRTT+L #4 · Cristal de energía con señal</strong></p>
+            <pre><code id="prompt-m6-4">Contexto: Centinela del Faro en Godot 4.7 necesita objetos recolectables que floten suavemente y avisen al nivel al ser tocados por el grupo "jugador".
 Rol: Actúa como programador GDScript 4 especialista en eventos.
 Tarea: Escribe res://scripts/cristal_energia.gd extendiendo Area2D con signal recolectado(valor: int), animación senoidal vertical en _process(delta), detección de body_entered y desactivación segura con set_deferred("monitoring", false) antes de queue_free().
 Tono: Preciso y en español de Colombia (es-CO).
 Límites: No modifiques directamente ningún Label del HUD desde este script.</code></pre>
-          </details>
+            <div class="callout callout-ok">
+              <strong>Comprueba antes de seguir (Hito 4)</strong>
+              <p><strong>Qué debe ocurrir:</strong> Presiona <code>F6</code> y pasa por encima de un cristal: debe desaparecer, sonar y descontar uno del objetivo. Revisa el panel <strong>Salida</strong> para confirmar que la señal llegó una sola vez y no dos.</p>
+              <p><strong>El fallo más probable:</strong> Lo atraviesas y no pasa nada. Comprueba dos cosas en este orden: que la señal <code>body_entered</code> esté conectada y que la máscara del <code>Area2D</code> incluya la capa <code>Jugador</code>. Si en cambio descuenta dos cristales de un golpe, falta el <code>set_deferred("monitoring", false)</code> antes de liberar el nodo.</p>
+              <p><strong>Qué verifica la suite automática:</strong> Comprueba el conteo exacto de cristales por zona (3 en el Muelle, 5 en la Torre y 5 en el Faro Táctico), que es lo que delata un cristal duplicado o uno que no entró al grupo. Ejecútala con <code>npm run test:godot</code>.</p>
+            </div>
+          </article>
 
-          <details class="accordion-card">
-            <summary>Hito 5 · Dron patrullero con máquina de estados (<code>dron_patrulla.tscn</code>)</summary>
-            <p><strong>Pasos en Godot 4:</strong> Crea una escena <code>CharacterBody2D</code> llamada <code>DronPatrulla</code> con <code>Sprite2D</code> (<code>dron.png</code>), <code>CollisionShape2D</code> (círculo radio 12) y un hijo <code>Area2D</code> llamado <code>ZonaImpacto</code> con su propio círculo radio 16. Instáncialo en <code>zona_muelle.tscn</code> y ajusta <code>desplazamiento_patrulla</code> en el Inspector.</p>
+          <article class="prompt-box">
             <div class="prompt-box-header">
-              <strong>Prompt CRTT+L #5 · Dron patrullero con FSM</strong>
+              <strong>Hito 5 · Dron patrullero con máquina de estados (<code>dron_patrulla.tscn</code>)</strong>
               <button type="button" class="btn" data-copy-target="#prompt-m6-5">Copiar prompt</button>
             </div>
-            <pre><code id="prompt-m6-5">Contexto: En Centinela del Faro (Godot 4.3) ya existe jugador.tscn en el grupo "jugador" con el método recibir_dano(cantidad: int).
+            <p><strong>Pasos en Godot 4:</strong> Crea una escena <code>CharacterBody2D</code> llamada <code>DronPatrulla</code> con <code>Sprite2D</code> (<code>dron.png</code>), <code>CollisionShape2D</code> (círculo radio 12) y un hijo <code>Area2D</code> llamado <code>ZonaImpacto</code> con su propio círculo radio 16. Instáncialo en <code>zona_muelle.tscn</code> y ajusta <code>desplazamiento_patrulla</code> en el Inspector.</p>
+            <p><strong>Prompt CRTT+L #5 · Dron patrullero con FSM</strong></p>
+            <pre><code id="prompt-m6-5">Contexto: En Centinela del Faro (Godot 4.7) ya existe jugador.tscn en el grupo "jugador" con el método recibir_dano(cantidad: int).
 Rol: Actúa como desarrollador de inteligencia artificial para videojuegos 2D.
 Tarea: Crea res://scripts/dron_patrulla.gd extendiendo CharacterBody2D con enum Estado { PATRULLA, PERSECUCION, RETORNO }, patrulla entre origen y desplazamiento_patrulla, persecución dentro de radio_deteccion y emisión de daño desde el área hija ZonaImpacto.
 Tono: Claro y en español de Colombia (es-CO).
 Límites: La velocidad de persecución debe ser menor a la del jugador (máximo 135.0) y usa únicamente move_and_slide() sin argumentos.</code></pre>
-          </details>
+            <div class="callout callout-ok">
+              <strong>Comprueba antes de seguir (Hito 5)</strong>
+              <p><strong>Qué debe ocurrir:</strong> Presiona <code>F6</code> y observa el dron sin acercarte: debe ir y volver entre dos puntos. Acércate hasta entrar en su radio y debe perseguirte; aléjate y debe regresar a su ruta original, no quedarse quieto donde te perdió.</p>
+              <p><strong>El fallo más probable:</strong> Te alcanza siempre y el juego se vuelve injusto. La velocidad de persecución quedó igual o mayor que la del jugador: debe ser menor (máximo 135 frente a 210). Si se queda temblando en el punto de retorno, el radio de llegada es demasiado pequeño.</p>
+              <p><strong>Qué verifica la suite automática:</strong> Hay aserciones que mueven al jugador y comprueban que el dron pase de <code>PATRULLA</code> a <code>PERSECUCION</code> y a <code>RETORNO</code>, y que se desplace de verdad en cada estado en lugar de solo cambiar de etiqueta. Ejecútala con <code>npm run test:godot</code>.</p>
+            </div>
+          </article>
 
-          <details class="accordion-card">
-            <summary>Hito 6 · Interfaz fija <code>hud.tscn</code> (<code>CanvasLayer</code>) y pausa operativa</summary>
-            <p><strong>Pasos en Godot 4:</strong> Crea una escena <code>CanvasLayer</code> llamada <code>HUD</code>. En el Inspector cambia <em>Process → Mode</em> a <code>Always</code> para que los botones sigan funcionando al pausar el árbol. Añade <code>BarraSuperior</code> (vidas, cristales, zona, objetivo) y <code>PanelPausa</code> oculto por defecto con botones Reanudar, Guardar y Volver al menú.</p>
+          <article class="prompt-box">
             <div class="prompt-box-header">
-              <strong>Prompt CRTT+L #6 · HUD reactivo y menú de pausa</strong>
+              <strong>Hito 6 · Interfaz fija <code>hud.tscn</code> (<code>CanvasLayer</code>) y pausa operativa</strong>
               <button type="button" class="btn" data-copy-target="#prompt-m6-6">Copiar prompt</button>
             </div>
-            <pre><code id="prompt-m6-6">Contexto: Centinela del Faro en Godot 4.3 tiene el Autoload EstadoJuego con la señal estado_actualizado y la acción de entrada "pausar" (Esc o P).
+            <p><strong>Pasos en Godot 4:</strong> Crea una escena <code>CanvasLayer</code> llamada <code>HUD</code>. En el Inspector cambia <em>Process → Mode</em> a <code>Always</code> para que los botones sigan funcionando al pausar el árbol. Añade <code>BarraSuperior</code> (vidas, cristales, zona, objetivo) y <code>PanelPausa</code> oculto por defecto con botones Reanudar, Guardar y Volver al menú.</p>
+            <div class="callout">
+              <strong>Dos ajustes para que el HUD no se rompa al cambiar el tamaño de la ventana.</strong>
+              <p>Los nodos de interfaz (<code>Control</code>, y todo lo que hereda de él: <code>Label</code>, <code>Button</code>, <code>Panel</code>) no se colocan por coordenadas como un <code>Sprite2D</code>. Se <strong>anclan</strong> a un borde. Con <code>BarraSuperior</code> seleccionada, abre el menú <em>Anclajes</em> de la barra de herramientas del lienzo y elige <em>Arriba ancho</em>: así queda pegada al borde superior y se estira con la ventana, en lugar de quedarse en el sitio donde la soltaste.</p>
+              <p>Y dentro de la barra, no acomodes las etiquetas a mano: mételas en un <code>HBoxContainer</code>, que las reparte solo y las mantiene separadas al cambiar el texto. Para el <code>PanelPausa</code>, un <code>VBoxContainer</code> anclado al <em>Centro</em> con un <code>MarginContainer</code> alrededor. Colocar interfaz por coordenadas funciona en tu pantalla y se desarma en la del instructor: es el fallo que más sorprende al exportar en el Módulo 9.</p>
+            </div>
+            <p><strong>Prompt CRTT+L #6 · HUD reactivo y menú de pausa</strong></p>
+            <pre><code id="prompt-m6-6">Contexto: Centinela del Faro en Godot 4.7 tiene el Autoload EstadoJuego con la señal estado_actualizado y la acción de entrada "pausar" (Esc o P).
 Rol: Actúa como programador de interfaz UI en Godot 4.
 Tarea: Crea res://scripts/hud.gd extendiendo CanvasLayer con process_mode = Node.PROCESS_MODE_ALWAYS, refresco automático de vidas y cristales, alternancia de pausa sin congelar la UI y botones para guardar en user://save.json o volver a menu_principal.tscn.
 Tono: Ordenado y en español de Colombia (es-CO).
 Límites: Restaura get_tree().paused = false siempre antes de cambiar al menú principal.</code></pre>
-          </details>
+            <div class="callout callout-ok">
+              <strong>Comprueba antes de seguir (Hito 6)</strong>
+              <p><strong>Qué debe ocurrir:</strong> Presiona <code>F6</code>. Las vidas y los cristales deben cambiar en la barra en el mismo momento en que ocurren, no al cambiar de nivel. Presiona <code>Esc</code>: el juego se congela y los botones del panel de pausa <em>siguen respondiendo</em>.</p>
+              <p><strong>El fallo más probable:</strong> El juego se pausa y los botones quedan muertos, así que no hay forma de reanudar. Falta poner <em>Process &rarr; Mode</em> en <code>Always</code> en el <code>CanvasLayer</code>. Es el error <code>ERR-03</code> del glosario.</p>
+              <p><strong>Qué verifica la suite automática:</strong> Carga tu <code>hud.tscn</code>, comprueba que su <em>process mode</em> sea <code>ALWAYS</code> y luego cambia el estado del juego para confirmar que las etiquetas de vidas y cristales se actualizan solas. Es decir, comprueba el efecto —que el texto cambie— y no que exista la conexión. Ejecútala con <code>npm run test:godot</code>.</p>
+            </div>
+          </article>
 
-          <details class="accordion-card">
-            <summary>Hito 7 · Baliza de salida y Zona 2 (<code>zona_torre.tscn</code>)</summary>
-            <p><strong>Pasos en Godot 4:</strong> Crea <code>baliza_salida.tscn</code> (<code>Area2D</code> + <code>Sprite2D</code> + <code>CollisionShape2D</code>). Duplica <code>zona_muelle.tscn</code> como <code>zona_torre.tscn</code>, cambia sus propiedades exportadas (<code>es_ultimo_nivel = true</code>), coloca 3 bloques interiores en zigzag, 5 cristales y 2 drones en ejes cruzados, y verifica con <strong>F5</strong> el salto de Zona 1 a Zona 2.</p>
+          <article class="prompt-box">
             <div class="prompt-box-header">
-              <strong>Prompt CRTT+L #7 · Baliza condicional y progresión</strong>
+              <strong>Hito 7 · Baliza de salida y Zona 2 (<code>zona_torre.tscn</code>)</strong>
               <button type="button" class="btn" data-copy-target="#prompt-m6-7">Copiar prompt</button>
             </div>
-            <pre><code id="prompt-m6-7">Contexto: En Centinela del Faro (Godot 4.3) el jugador no debe cruzar la salida hasta recoger todos los cristales del nivel actual.
+            <p><strong>Pasos en Godot 4:</strong> Crea <code>baliza_salida.tscn</code> (<code>Area2D</code> + <code>Sprite2D</code> + <code>CollisionShape2D</code>). Duplica <code>zona_muelle.tscn</code> como <code>zona_torre.tscn</code>, cambia sus propiedades exportadas (<code>es_ultimo_nivel = true</code>), coloca 3 bloques interiores en zigzag, 5 cristales y 2 drones en ejes cruzados, y verifica con <strong>F5</strong> el salto de Zona 1 a Zona 2.</p>
+            <div class="callout">
+              <strong>Cómo se cambia de escena, y por qué el estado no se pierde.</strong>
+              <p>El cambio se hace con <code>get_tree().change_scene_to_file("res://scenes/niveles/zona_torre.tscn")</code>. Lo que hace es <strong>liberar la escena actual completa</strong> y cargar la otra en su lugar: el jugador, los cristales, los drones y el HUD de la Zona 1 dejan de existir, con todas sus variables. Si las vidas vivieran en <code>jugador.gd</code>, se perderían en ese instante.</p>
+              <p>Por eso el Hito 1 fue el Autoload: <code>EstadoJuego</code> no pertenece a ninguna escena, así que sobrevive al cambio y es quien lleva las vidas y los cristales de una zona a la siguiente. Esto también explica dónde va la llamada: el cambio de escena vive en el script del nivel, no en <code>baliza_salida.gd</code>. Un nodo que se está liberando no debe decidir qué se carga después.</p>
+            </div>
+            <p><strong>Prompt CRTT+L #7 · Baliza condicional y progresión</strong></p>
+            <pre><code id="prompt-m6-7">Contexto: En Centinela del Faro (Godot 4.7) el jugador no debe cruzar la salida hasta recoger todos los cristales del nivel actual.
 Rol: Actúa como programador de progresión de niveles en Godot 4.
 Tarea: Crea res://scripts/baliza_salida.gd extendiendo Area2D con signal salida_activada y método establecer_desbloqueada(activa: bool) que cambie el modulate visual cuando esté inactiva y emita la señal solo si desbloqueada es true al entrar el jugador.
 Tono: Claro y en español de Colombia (es-CO).
 Límites: No cambies de escena dentro de baliza_salida.gd; deja la transición en nivel_base.gd.</code></pre>
-          </details>
+            <div class="callout callout-ok">
+              <strong>Comprueba antes de seguir (Hito 7)</strong>
+              <p><strong>Qué debe ocurrir:</strong> Presiona <code>F5</code> y entra a la baliza <em>sin</em> haber recogido todos los cristales: debe verse apagada y no dejarte pasar. Recógelos todos y debe encenderse y llevarte a la Zona 2 conservando vidas y puntaje.</p>
+              <p><strong>El fallo más probable:</strong> La baliza te deja pasar desde el principio. Normalmente el nivel cuenta los cristales al arrancar y nunca vuelve a preguntar: la cuenta tiene que recalcularse cada vez que llega la señal <code>recolectado</code>.</p>
+              <p><strong>Qué verifica la suite automática:</strong> Que la baliza arranque bloqueada y solo se desbloquee cuando se recogen los 3 cristales de la Zona 1, y que la Zona 2 cargue con sus 5 cristales y sus 2 drones. Que el estado sobreviva al cambio de zona lo garantiza el Autoload del Hito 1, cuya persistencia se comprueba por separado. Ejecútala con <code>npm run test:godot</code>.</p>
+            </div>
+          </article>
 
-          <details class="accordion-card">
-            <summary>Hito 8 · Menú principal y pantalla final (<code>menu_principal.tscn</code> y <code>pantalla_final.tscn</code>)</summary>
-            <p><strong>Pasos en Godot 4:</strong> Crea dos escenas de tipo <code>Control</code> centradas con <code>VBoxContainer</code>. En <code>menu_principal.tscn</code> habilita el botón <em>Continuar</em> únicamente si <code>EstadoJuego.tiene_guardado()</code> es verdadero. En <em>Proyecto → Configuración → Aplicación → Ejecutar</em> fija <code>res://scenes/menu_principal.tscn</code> como escena principal y prueba el flujo completo con <strong>F5</strong>.</p>
+          <article class="prompt-box">
             <div class="prompt-box-header">
-              <strong>Prompt CRTT+L #8 · Flujo de inicio, victoria, derrota y reinicio</strong>
+              <strong>Hito 8 · Menú principal y pantalla final (<code>menu_principal.tscn</code> y <code>pantalla_final.tscn</code>)</strong>
               <button type="button" class="btn" data-copy-target="#prompt-m6-8">Copiar prompt</button>
             </div>
-            <pre><code id="prompt-m6-8">Contexto: Centinela del Faro en Godot 4.3 ya tiene 2 niveles jugables, HUD y guardado en user://save.json vía EstadoJuego.
+            <p><strong>Pasos en Godot 4:</strong> Crea dos escenas de tipo <code>Control</code> centradas con <code>VBoxContainer</code>. En <code>menu_principal.tscn</code> habilita el botón <em>Continuar</em> únicamente si <code>EstadoJuego.tiene_guardado()</code> es verdadero. En <em>Proyecto → Configuración → Aplicación → Ejecutar</em> fija <code>res://scenes/menu_principal.tscn</code> como escena principal y prueba el flujo completo con <strong>F5</strong>.</p>
+            <p><strong>Prompt CRTT+L #8 · Flujo de inicio, victoria, derrota y reinicio</strong></p>
+            <pre><code id="prompt-m6-8">Contexto: Centinela del Faro en Godot 4.7 ya tiene 2 niveles jugables, HUD y guardado en user://save.json vía EstadoJuego.
 Rol: Actúa como programador de flujo de pantallas UI en Godot 4.
 Tarea: Escribe menu_principal.gd (Nueva partida, Continuar si hay guardado, Salir y récord) y pantalla_final.gd (mensaje según EstadoJuego.victoria_final, resumen de cristales, Reintentar y Volver al menú).
 Tono: Limpio y en español de Colombia (es-CO).
 Límites: Usa get_tree().change_scene_to_file() y valida que Reintentar reinicie vida y cristales antes de cargar Zona 1.</code></pre>
-          </details>
+            <div class="callout callout-ok">
+              <strong>Comprueba antes de seguir (Hito 8)</strong>
+              <p><strong>Qué debe ocurrir:</strong> Presiona <code>F5</code> desde el menú. <em>Nueva partida</em> empieza con 3 vidas y 0 cristales; <em>Continuar</em> debe estar desactivado la primera vez y activo después de guardar. Pierde a propósito y comprueba que <em>Reintentar</em> arranque limpio.</p>
+              <p><strong>El fallo más probable:</strong> <em>Continuar</em> siempre está activo, o <code>F5</code> responde que no hay escena principal definida (<code>ERR-10</code>). Lo primero es que el botón no consulta si existe el guardado; lo segundo, que falta fijarla en <em>Proyecto &rarr; Configuración del proyecto &rarr; Aplicación &rarr; Ejecutar</em>.</p>
+              <p><strong>Qué verifica la suite automática:</strong> Estropea una partida a propósito —le quita vidas y le suma cristales— y comprueba que <em>Reintentar</em> devuelva la vida al máximo, los cristales a cero, el nivel a la Zona 1 y la marca de victoria limpia, en lugar de arrastrar el estado de la partida perdida. Ejecútala con <code>npm run test:godot</code>.</p>
+            </div>
+          </article>
 
           <section class="lab-card" data-classification="simulación" aria-labelledby="lab6-signals-titulo">
             <div class="lab-header">
@@ -455,7 +587,7 @@ Límites: Usa get_tree().change_scene_to_file() y valida que Reintentar reinicie
             <article class="exercise-step card-subtle">
               <span class="badge badge-warn">Ejercicio B · Modificar con pistas (completa el prompt CRTT+L)</span>
               <p>Añade un cristal especial de doble valor en Zona 2 o modifica <code>dron_patrulla.gd</code> completando primero la <strong>Tarea</strong> y los <strong>Límites</strong> del prompt:</p>
-              <pre><code id="prompt-m6-exb">Contexto: En centinela-del-faro/ (Godot 4.3) cristal_energia.gd tiene @export var valor: int = 1 y emite recolectado(valor).
+              <pre><code id="prompt-m6-exb">Contexto: En centinela-del-faro/ (Godot 4.7) cristal_energia.gd tiene @export var valor: int = 1 y emite recolectado(valor).
 Rol: Actúa como programador GDScript 4 para videojuegos 2D.
 Tarea: [Completa aquí: pide crear una variante o ajustar el valor y color modulate en zona_torre.tscn para recompensar el desvío más arriesgado].
 Tono: Directo y en español de Colombia (es-CO).
@@ -467,7 +599,7 @@ Límites: [Completa aquí: exige conservar la señal recolectado(valor) intacta 
             </article>
             <article class="exercise-step card-subtle">
               <span class="badge badge-ok">Ejercicio C · Construir los hitos equivalentes en tu segundo juego</span>
-              <p>Implementa en tu proyecto propio paralelo los primeros 6 micro-hitos (Autoload de estado, jugador con colisión, mapa con muros, objetivo recolectable por señal, un enemigo básico y HUD con pausa) verificando cada paso con <strong>F5</strong> y guardando un commit por hito.</p>
+              <p>Implementa en tu proyecto propio paralelo los 6 hitos equivalentes (estado global, jugador con colisión, mapa con muros, objetivo recolectable por señal, un enemigo con máquina de estados y HUD con pausa), comprobando cada uno antes de pasar al siguiente y guardando un <em>commit</em> por hito. El criterio observable de cada uno, en la forma «con <code>F5</code> puedo…», está en <a href="tu-segundo-juego.html">Tu Segundo Juego</a>, junto con la plantilla que trae el Hito 0 resuelto.</p>
             </article>
           </section>
 
@@ -522,26 +654,118 @@ Límites: [Completa aquí: exige conservar la señal recolectado(valor) intacta 
               <pre data-lab-extra hidden></pre>
             </div>
           </section>
+
+          <section class="card-subtle" data-godot-hands-on aria-labelledby="m6-manos-titulo">
+            <div class="hands-on-header">
+              <h3 id="m6-manos-titulo">Manos a la obra en Godot 4 · Comprueba señales, escenas aisladas y guardado real</h3>
+              <span class="badge">8 min en Godot 4</span>
+            </div>
+            <p>Después de armar los micro-hitos, verifica en el editor que tu arquitectura esté desacoplada y que el archivo <code>user://save.json</code> se escriba en disco sin errores.</p>
+            <figure class="figure-slot editorial-figure">
+              <img src="img/m6-centinela-escena.png" alt="Ilustración editorial en vista superior de Centinela del Faro con el muelle de piedra, la guardiana en el centro, cristales celestes, faro luminoso y dos drones patrulleros." />
+              <figcaption>El corte vertical en acción: cada elemento del escenario (jugador, cristales, drones y baliza) es una escena independiente conectada por señales.</figcaption>
+            </figure>
+            <figure class="figure-slot">
+              <svg role="img" aria-label="Mapa de señales desacopladas en Centinela del Faro: Cristal, Jugador y Baliza emiten señales hacia NivelBase, que actualiza EstadoJuego, HUD y user://save.json" viewBox="0 0 840 190">
+                <rect x="15" y="15" width="185" height="44" rx="8" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+                <text x="30" y="36" fill="var(--accent-strong)" font-size="12" font-weight="700">CristalEnergia</text>
+                <text x="30" y="51" fill="var(--text-muted)" font-size="10">emite recolectado(valor)</text>
+
+                <rect x="15" y="73" width="185" height="44" rx="8" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+                <text x="30" y="94" fill="var(--accent-strong)" font-size="12" font-weight="700">Jugador</text>
+                <text x="30" y="109" fill="var(--text-muted)" font-size="10">emite jugador_herido()</text>
+
+                <rect x="15" y="131" width="185" height="44" rx="8" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+                <text x="30" y="152" fill="var(--accent-strong)" font-size="12" font-weight="700">BalizaSalida</text>
+                <text x="30" y="167" fill="var(--text-muted)" font-size="10">emite salida_activada()</text>
+
+                <line x1="200" y1="37" x2="290" y2="85" stroke="var(--accent)" stroke-width="2"></line>
+                <line x1="200" y1="95" x2="290" y2="95" stroke="var(--accent)" stroke-width="2"></line>
+                <line x1="200" y1="153" x2="290" y2="108" stroke="var(--accent)" stroke-width="2"></line>
+
+                <rect x="290" y="52" width="225" height="88" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+                <text x="308" y="81" fill="var(--accent-strong)" font-size="13" font-weight="700">NivelBase (nivel_base.gd)</text>
+                <text x="308" y="101" fill="var(--text-main)" font-size="11">Escucha señales y reproduce SFX</text>
+                <text x="308" y="119" fill="var(--text-muted)" font-size="10">Nunca usa rutas frágiles ../../</text>
+
+                <line x1="515" y1="78" x2="580" y2="55" stroke="var(--ok)" stroke-width="2.5"></line>
+                <line x1="515" y1="112" x2="580" y2="135" stroke="var(--ok)" stroke-width="2.5"></line>
+
+                <rect x="580" y="22" width="245" height="62" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"></rect>
+                <text x="596" y="47" fill="var(--ok)" font-size="12" font-weight="700">Autoload EstadoJuego</text>
+                <text x="596" y="66" fill="var(--text-main)" font-size="11">Guarda y valida user://save.json</text>
+
+                <rect x="580" y="104" width="245" height="62" rx="10" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2"></rect>
+                <text x="596" y="129" fill="var(--warn)" font-size="12" font-weight="700">HUD (CanvasLayer)</text>
+                <text x="596" y="148" fill="var(--text-main)" font-size="11">Refresca vidas y cristales al instante</text>
+              </svg>
+              <figcaption>Diagrama práctico 6: ninguna entidad toca directamente el HUD; todas se comunican mediante señales y el Autoload.</figcaption>
+            </figure>
+            <ol class="steps-list">
+              <li>Abre <code>scenes/niveles/zona_muelle.tscn</code>, selecciona el nodo <code>BalizaSalida</code> y revisa en el dock derecho <strong>Nodo → Señales</strong> que <code>salida_activada()</code> muestre un icono verde conectado a <code>NivelBase._al_activar_salida</code>.</li>
+              <li>Abre <code>scenes/entidades/jugador.tscn</code> y presiona <kbd>F6</kbd> para probar solo el personaje sin necesidad de cargar todo el juego.</li>
+              <li>Presiona <kbd>F5</kbd>, recoge un cristal en la Zona 1 y luego entra en el menú de Godot a <strong>Proyecto → Abrir carpeta de datos de usuario</strong> para inspeccionar el archivo real <code>save.json</code>.</li>
+            </ol>
+            <pre><code># Conexión desacoplada por señal en nivel_base.gd (sin acoplar rutas del HUD)
+for cristal in get_tree().get_nodes_in_group("cristales"):
+	if cristal.has_signal("recolectado"):
+		cristal.recolectado.connect(_al_recolectar_cristal)</code></pre>
+            <article class="prompt-box">
+              <div class="prompt-box-header">
+                <strong>Prompt CRTT+L #9 · Añadir una nueva señal desacoplada entre entidad y HUD</strong>
+                <button type="button" class="btn" data-copy-target="#prompt-m6-9">Copiar prompt</button>
+              </div>
+              <pre><code id="prompt-m6-9">Contexto: En mi proyecto de Godot 4.7 ya tengo jugador.tscn, un nivel base y hud.tscn en CanvasLayer con un Autoload EstadoJuego.
+Rol: Actúa como arquitecto de escenas en Godot 4.
+Tarea: Explica paso a paso cómo declarar una señal nueva (por ejemplo escudo_activado(activo: bool)) en jugador.gd, conectarla desde nivel_base.gd sin usar rutas rígidas hacia el HUD y comprobarla con F5.
+Tono: Práctico y en español de Colombia (es-CO).
+Límites: Prohibido usar get_node("../../HUD") desde el jugador y usa sintaxis Godot 4 (.connect, @onready).</code></pre>
+            </article>
+            <p><strong>Comprobación observable (F5 + F6):</strong> cada entidad corre aislada con <code>F6</code> y <code>save.json</code> aparece en la carpeta de datos de usuario con tu progreso real.</p>
+          </section>
         </div>
 
         <div id="m6-fase-4" class="phase-panel" role="tabpanel" hidden>
           <h2>Verificación V.E.R.A. y Estación H06</h2>
           <ul class="checklist-stack">
-            <li class="checklist-item"><input type="checkbox" id="chk-m6-v" data-vera-check="m6-v" /><label for="chk-m6-v"><strong>V · Verificar:</strong> Inspeccionaste las 12 escenas <code>.tscn</code> y los scripts <code>.gd</code> dentro de <code>centinela-del-faro/</code>.</label></li>
-            <li class="checklist-item"><input type="checkbox" id="chk-m6-e" data-vera-check="m6-e" /><label for="chk-m6-e"><strong>E · Examinar:</strong> Jugaste desde el menú principal hasta Zona 2 (y Zona 3 táctica en M11), probaste pausa/guardar y validaste el Simulador 6 en 4 estados.</label></li>
-            <li class="checklist-item"><input type="checkbox" id="chk-m6-r" data-vera-check="m6-r" /><label for="chk-m6-r"><strong>R · Revisar:</strong> Confirmaste que ningún script acopla rutas frágiles ni omite validaciones al cargar <code>user://save.json</code>.</label></li>
-            <li class="checklist-item"><input type="checkbox" id="chk-m6-a" data-vera-check="m6-a" /><label for="chk-m6-a"><strong>A · Atribuir:</strong> Guardaste tu avance en Git y documentaste la estación H06.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m6-v" data-vera-check="m6-v" /><label for="chk-m6-v"><strong>V · Verificar:</strong> En <em>tu</em> proyecto, las 9 rutas <code>res://</code> de los hitos 1 a 8 apuntan a archivos que existen y ningún nodo quedó con un <code>CollisionShape2D</code> sin forma asignada.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m6-e" data-vera-check="m6-e" /><label for="chk-m6-e"><strong>E · Examinar:</strong> Jugaste <em>tu</em> versión con <code>F5</code> desde el menú hasta terminar la Zona 2, probaste pausa y guardado, y validaste el Simulador 6 en sus 4 estados.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m6-r" data-vera-check="m6-r" /><label for="chk-m6-r"><strong>R · Revisar:</strong> Confirmaste que ningún script tuyo acople rutas frágiles del árbol ni asigne datos de <code>user://save.json</code> sin validar antes su tipo y su rango.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m6-a" data-vera-check="m6-a" /><label for="chk-m6-a"><strong>A · Atribuir:</strong> Tienes un <em>commit</em> por hito en tu repositorio, con el mensaje nombrando el hito, y documentaste la estación H06.</label></li>
           </ul>
 
+          <article class="card-subtle">
+            <h3>Cómo compruebas tu propio juego sin depender de que alguien lo revise</h3>
+            <p>Hasta ahora probaste a mano, hito por hito. El proyecto de referencia trae además una <strong>suite de pruebas que corre dentro de Godot sin abrir la ventana del juego</strong>: <code class="tech-value">centinela-del-faro/tests/test_jugabilidad.gd</code>, con 43 comprobaciones. No es un extra para programadores avanzados: es la herramienta con la que sabes si lo que armaste se comporta como debe.</p>
+            <pre><code id="cmd-m6-tests">npm run test:godot          # Corre las 43 comprobaciones en Godot 4 sin ventana
+.\abrir-en-godot.ps1 -Play  # Abre el juego de referencia para comparar al ojo</code></pre>
+            <div class="btn-row">
+              <button type="button" class="btn" data-copy-target="#cmd-m6-tests">Copiar comandos</button>
+            </div>
+            <p>Termina con <code>GODOT_TESTS_PASSED</code> cuando todo pasa, y nombra la comprobación que falló cuando algo se rompe. Eso comprueba, entre otras cosas, el guardado y la carga del JSON incluso corrupto, las capas y máscaras del jugador y de los muros, la ventana de invulnerabilidad, los tres estados de la máquina del dron con desplazamiento real, el conteo de cristales de cada zona y el desbloqueo de la baliza.</p>
+            <div class="callout">
+              <strong>Cómo la usas sobre tu propio proyecto.</strong>
+              <p>El archivo está escrito contra los nombres de nodo y de método del proyecto de referencia, así que no lo copies tal cual: ábrelo, lee cómo está comprobada una sola cosa —por ejemplo que el dron cambie de estado al acercarse el jugador— y pídele a la IA la comprobación equivalente para tu escena, nombrando tus nodos. Es el mismo trabajo del Ejercicio B, aplicado a verificar en lugar de a construir.</p>
+            </div>
+          </article>
+
           <div class="evidence-station" data-evidence-station="H06">
-            <strong>Estación de evidencia H06 · Proyecto Centinela del Faro ensamblado</strong>
+            <strong>Estación de evidencia H06 · Tu juego construido por micro-hitos</strong>
+            <p>Esta estación es de <em>producto</em>: lo que se registra no es lo que leíste, es lo que corre en tu equipo. Marca cada prueba solo cuando la hayas visto ocurrir.</p>
+            <ul class="checklist-stack">
+              <li class="checklist-item"><input type="checkbox" id="chk-h06-ev1" data-vera-check="h06-ev1" /><label for="chk-h06-ev1">Tu proyecto abre en Godot 4.7 y corre con <code>F5</code> desde el menú hasta terminar la Zona 2, sin errores en rojo en el panel <strong>Salida</strong>.</label></li>
+              <li class="checklist-item"><input type="checkbox" id="chk-h06-ev2" data-vera-check="h06-ev2" /><label for="chk-h06-ev2">Tienes tres capturas de <em>tu</em> juego: jugando la Zona 1, el HUD con los cristales completos y la baliza ya desbloqueada.</label></li>
+              <li class="checklist-item"><input type="checkbox" id="chk-h06-ev3" data-vera-check="h06-ev3" /><label for="chk-h06-ev3">Corriste <code>npm run test:godot</code> sobre el proyecto de referencia y entiendes qué comprueba cada grupo de aserciones.</label></li>
+              <li class="checklist-item"><input type="checkbox" id="chk-h06-ev4" data-vera-check="h06-ev4" /><label for="chk-h06-ev4">El historial de Git muestra un <em>commit</em> por hito, del Hito 0 al Hito 8.</label></li>
+              <li class="checklist-item"><input type="checkbox" id="chk-h06-ev5" data-vera-check="h06-ev5" /><label for="chk-h06-ev5">El Simulador 6 valida tu esquema de guardado en los 4 estados (válido, inválido, vacío y reinicio).</label></li>
+            </ul>
             <div class="lab-field">
-              <label for="note-h06">Anota qué probaste en Godot 4 o qué mejora personalizada añadiste al proyecto base:</label>
-              <textarea id="note-h06" rows="3" data-evidence-note placeholder="Ejemplo: Probé menú principal, las 3 zonas jugables, animación de guardiana, partículas WAV, persecución del dron y guardado en user://save.json."></textarea>
+              <label for="note-h06">Registra la ruta de tu carpeta, el resultado de las pruebas y qué hito te costó más (y por qué):</label>
+              <textarea id="note-h06" rows="4" data-evidence-note placeholder="Ejemplo: Construí en D:\juegos\centinela-mio. F5 corre de menú a Zona 2 sin errores. npm run test:godot terminó en GODOT_TESTS_PASSED. 9 commits, uno por hito. El Hito 4 me costó más: el cristal descontaba dos veces hasta que agregué set_deferred(&quot;monitoring&quot;, false)."></textarea>
             </div>
             <div class="btn-row">
               <button type="button" class="btn" data-evidence-save>Guardar en Portafolio</button>
-              <span data-evidence-status></span>
+              <span data-evidence-status role="status"></span>
             </div>
           </div>
 
@@ -550,6 +774,12 @@ Límites: [Completa aquí: exige conservar la señal recolectado(valor) intacta 
             <a class="btn btn-primary" href="modulo-7-gamefeel-depuracion.html">Continuar al Módulo 7 · Game Feel y Depuración →</a>
           </div>
         </div>
+      </section>
+
+      <section class="card" data-comprender-mejor aria-label="Para comprender mejor">
+        <h2>Para comprender mejor</h2>
+        <p>Construir por micro-hitos es como subir una escalera: no pisas el siguiente escalón hasta tener el pie firme en el actual. Pedir tres sistemas a la vez es saltar escalones con los ojos cerrados.</p>
+        <div class="callout callout-ok"><strong>¿Cómo sé que lo hice bien?</strong><p>Si cada hito terminó con F5 funcionando, su comprobación cumplida y un commit propio, y puedes volver a cualquier hito con <code>git checkout</code>, construiste de la manera correcta.</p></div>
       </section>
 
       <footer class="portal-footer">
@@ -561,6 +791,7 @@ Límites: [Completa aquí: exige conservar la señal recolectado(valor) intacta 
 
   <script defer src="devbrain-prose.js" data-devbrain-prose-runtime></script>
   <script defer src="js/data/guide-catalog.js"></script>
+  <script defer src="js/registro-entregables.js"></script>
   <script defer src="js/data/centinela-bundle.js"></script>
   <script defer src="js/core/zip-bundle.js"></script>
   <script defer src="js/core/store.js"></script>

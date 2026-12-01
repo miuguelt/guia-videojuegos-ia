@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Módulo 3: acotar una idea con un documento de diseño de una página, el marco MDA y un corte vertical construible, con constructor visual de niveles." />
   <title>Módulo 3 · Diseño Mínimo (GDD) y Corte Vertical</title>
   <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
   <link rel="stylesheet" href="css/tokens.css" />
@@ -33,6 +34,8 @@
         <ul class="sidebar-nav">
           <li><a class="sidebar-link" href="index.html"><span>Inicio · Ruta Completa</span></a></li>
           <li><a class="sidebar-link" href="primeros-pasos-godot.html"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="tu-segundo-juego.html"><span>Tu Segundo Juego</span></a></li>
+          <li><a class="sidebar-link" href="ruta-profesional.html"><span>Ruta Profesional</span></a></li>
           <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
           <li><a class="sidebar-link" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
@@ -54,11 +57,11 @@
     <main id="contenido-principal" class="portal-main">
       <section class="hero-banner">
         <span class="badge">Módulo 3 de 11 · Diseño antes de generar código</span>
-        <h1>Diseño mínimo (GDD de 1 página) y Vertical Slice para no abandonar a mitad</h1>
-        <p>El error número uno al crear videojuegos con inteligencia artificial es pedirle un juego entero en un solo mensaje: «hazme un RPG gigante con 20 armas y multijugador». La IA entregará archivos inconexos imposibles de depurar. Antes de abrir el motor necesitas un <strong>GDD de 1 página</strong> y construir un <strong>corte vertical</strong> pequeño pero 100 % jugable.</p>
+        <h1>Diseño mínimo (GDD de 1 página) y corte vertical para no abandonar a mitad</h1>
+        <p>El error número uno al crear videojuegos con inteligencia artificial es pedirle un juego entero en un solo mensaje: «hazme un RPG (juego de rol) gigante con 20 armas y multijugador». La IA entregará archivos inconexos imposibles de depurar. Antes de abrir el motor necesitas un <strong>GDD</strong> (<em>Game Design Document</em>, Documento de Diseño de Videojuego) de 1 página y construir un <strong>corte vertical</strong> pequeño pero 100 % jugable.</p>
         <div class="summary-strip">
           <strong>En 30 segundos · Qué dominarás aquí</strong>
-          <p>Aprenderás las 6 partes de un GDD mínimo, cómo descomponer tu idea en micro-hitos de una mecánica a la vez, y auditarás un alcance realista en el Simulador 3.</p>
+          <p>Aprenderás qué significa GDD y las 6 partes de una ficha mínima de diseño, cómo descomponer tu idea en micro-hitos de una mecánica a la vez, y auditarás un alcance realista en el Simulador 3.</p>
         </div>
       </section>
 
@@ -72,8 +75,8 @@
 
         <div id="m3-fase-1" class="phase-panel" role="tabpanel">
           <div class="concept-plain-box">
-            <strong>En palabras simples (qué es un GDD y un Vertical Slice)</strong>
-            <p>Un <strong>GDD de 1 página</strong> es el plano corto de tu juego antes de pedir código: qué hace el jugador en 30 segundos, cómo gana y cómo pierde. Un <strong>corte vertical (Vertical Slice)</strong> significa terminar <em>un solo nivel completo</em> (movimiento, meta, sonido y pantalla final) antes de construir 10 niveles más; así compruebas rápido que el juego sí es divertido.</p>
+            <strong>En palabras simples (qué significa GDD y qué es un corte vertical)</strong>
+            <p>La sigla <strong>GDD</strong> significa <em>Game Design Document</em> (Documento de Diseño de Videojuego). Un <strong>GDD de 1 página</strong> es el plano corto de tu juego antes de pedir código: qué hace el jugador en 30 segundos, cómo gana y cómo pierde. Un <strong>corte vertical (<em>Vertical Slice</em>)</strong> significa terminar <em>un solo nivel completo</em> (movimiento, meta, sonido y pantalla final) antes de construir 10 niveles más; así compruebas rápido que el juego sí es divertido.</p>
           </div>
           <div class="phase-jump-bar">
             <span><strong>Dibuja tu propio mapa en vivo:</strong> arma un nivel 8×5 y comprueba si tiene salida jugable.</span>
@@ -83,9 +86,9 @@
           <div class="grid-cards">
             <article class="card-subtle"><h3>1. Bucle central (30 segundos)</h3><p>Moverse por el muelle, esquivar el cono del dron, recoger los cristales y cruzar la baliza encendida.</p></article>
             <article class="card-subtle"><h3>2. Vista y cámara</h3><p>2D Top-Down con cámara suave (<code>Camera2D</code>) que acompaña a la guardiana.</p></article>
-            <article class="card-subtle"><h3>3. Controles exactos</h3><p><code>WASD</code> o flechas para moverse en 8 direcciones y <code>Esc / P</code> para pausar.</p></article>
+            <article class="card-subtle"><h3>3. Controles exactos</h3><p><code>WASD</code> (teclas W, A, S, D del teclado) o flechas para moverse en 8 direcciones y <code>Esc / P</code> para pausar.</p></article>
             <article class="card-subtle"><h3>4. Victoria y derrota</h3><p><strong>Victoria:</strong> reunir todos los cristales de las 2 zonas. <strong>Derrota:</strong> quedarse sin las 3 vidas.</p></article>
-            <article class="card-subtle"><h3>5. Regla de corte vertical</h3><p>Un nivel completo (arte, audio, HUD, victoria, derrota) vale más que 15 mapas vacíos.</p></article>
+            <article class="card-subtle"><h3>5. Regla de corte vertical</h3><p>Un nivel completo (arte, audio, HUD —interfaz fija en pantalla—, victoria, derrota) vale más que 15 mapas vacíos.</p></article>
             <article class="card-subtle"><h3>6. Lista de micro-hitos</h3><p>8 entregas cortas ordenadas; nunca se le pide el siguiente sistema a la IA sin probar el anterior.</p></article>
           </div>
 
@@ -105,7 +108,7 @@
               <line x1="415" y1="80" x2="445" y2="80" stroke="var(--accent)" stroke-width="2.5"></line>
 
               <rect x="445" y="25" width="185" height="110" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"></rect>
-              <text x="461" y="60" fill="var(--ok)" font-size="13" font-weight="700">3. Vertical Slice</text>
+              <text x="461" y="60" fill="var(--ok)" font-size="13" font-weight="700">3. Corte Vertical</text>
               <text x="461" y="88" fill="var(--text-main)" font-size="12">1 nivel cerrado con</text>
               <text x="461" y="108" fill="var(--text-main)" font-size="12">HUD, audio y menú</text>
               <line x1="630" y1="80" x2="660" y2="80" stroke="var(--ok)" stroke-width="2.5"></line>
@@ -124,7 +127,7 @@
           </div>
 
           <h2>Esquema MDA ligero y bucle riesgo–recompensa</h2>
-          <p>Para que las mecánicas no queden sueltas, conéctalas con el marco <strong>MDA</strong> (<em>Mecánicas → Dinámicas → Estética</em>): defines reglas exactas que provocan decisiones en vivo y generan una emoción concreta.</p>
+          <p>Para que las mecánicas no queden sueltas, conéctalas con el marco <strong>MDA</strong> (por sus siglas en inglés <em>Mechanics, Dynamics, Aesthetics</em>: <strong>Mecánicas → Dinámicas → Estética</strong>): defines reglas exactas que provocan decisiones en vivo y generan una emoción concreta.</p>
           <div class="grid-cards">
             <article class="card-subtle">
               <h3>1. Mecánicas (reglas y verbos)</h3>
@@ -157,8 +160,29 @@
             <figcaption>Figura 3.1. Los 4 pasos para construir niveles claros que enseñan sus reglas sin muros de texto.</figcaption>
           </figure>
 
+          <h2>Cómo prototipar niveles rápido (<em>Greyboxing</em> antes del arte)</h2>
+          <p>Antes de dibujar baldosas definitivas o modelar escenarios, prototipa el nivel con bloques geométricos simples (técnica conocida como <em>greyboxing</em> o bloqueo en gris). En Godot 2D basta con combinar <code>StaticBody2D</code> + <code>CollisionShape2D</code> + un <code>ColorRect</code> gris para los muros, mientras pruebas el ritmo real con <code>F5</code>.</p>
+          <div class="grid-cards">
+            <article class="card-subtle">
+              <h3>1. Fija 3 métricas espaciales</h3>
+              <p>Define el tamaño del jugador (por ejemplo, <code>32×32 px</code>), un ancho mínimo de pasillo de <code>2,5×</code> a <code>3×</code> ese tamaño (<code>80–96 px</code>) para esquivar sin trabarse, y una zona segura inicial libre de peligros.</p>
+            </article>
+            <article class="card-subtle">
+              <h3>2. Prueba el flujo con cajas</h3>
+              <p>Ubica inicio, muros de cobertura, cristales, drones y salida usando rectángulos planos. Si el nivel no es divertido con cajas grises, tampoco lo será con arte final.</p>
+            </article>
+            <article class="card-subtle">
+              <h3>3. Decora solo lo validado</h3>
+              <p>Cuando superes el recorrido tres veces seguidas sin atascos ni golpes injustos, reemplaza los bloques por <code>TileMapLayer</code> y sprites definitivos.</p>
+            </article>
+          </div>
+          <div class="callout callout-info">
+            <h3>Equivalencia rápida en 3D</h3>
+            <p>Si tu segundo proyecto da el salto a 3D, aplicas exactamente el mismo principio usando nodos <code>CSGBox3D</code> (con colisión activada) para validar rampas, saltos y líneas de visión antes de importar mallas <code>glTF</code>, como verás en el <a href="modulo-8-salto-2d-a-3d.html">Módulo 8</a>.</p>
+          </div>
+
           <h2>Elige tu segundo juego propio paralelo (alcance acotado)</h2>
-          <p>Mientras recorres los módulos de <strong>Centinela del Faro</strong>, construirás en paralelo un segundo prototipo 100 % tuyo en el Ejercicio C de cada módulo hasta publicarlo en el Módulo 9. Elige una sola idea acotada (1 a 2 niveles, máximo 3 verbos):</p>
+          <p>Mientras recorres los módulos de <strong>Centinela del Faro</strong>, construirás en paralelo un segundo prototipo 100 % tuyo en el Ejercicio C de cada módulo hasta publicarlo en el Módulo 9. Elige una sola idea acotada (1 a 2 niveles, máximo 3 verbos). La ruta completa de ese proyecto —los 6 hitos con su criterio observable, la plantilla en blanco y qué avanza en cada módulo— vive en <a href="tu-segundo-juego.html">Tu Segundo Juego</a>:</p>
           <div class="grid-cards">
             <article class="card-subtle">
               <h3>Opción A · Recolector Nocturno (Top-Down)</h3>
@@ -182,7 +206,7 @@
 - Controles: WASD / Flechas para moverse; Esc / P para pausar.
 - Victoria: Reunir todos los cristales de las zonas definidas.
 - Derrota: Perder las 3 vidas disponibles.
-- Alcance Vertical Slice: 1 nivel completo con HUD, audio y reinicio antes de crear el nivel 2.</code></pre>
+- Alcance del corte vertical: 1 nivel completo con HUD, audio y reinicio antes de crear el nivel 2.</code></pre>
           </details>
 
           <section class="quiz-card" data-quiz-block aria-labelledby="m3-quiz-titulo">
@@ -191,13 +215,13 @@
               <button type="button" class="btn" data-quiz-reset>Reiniciar chequeo</button>
             </div>
             <div class="quiz-question" data-quiz-question data-correct="1">
-              <p><strong>1.</strong> ¿Qué significa construir primero un <em>Vertical Slice</em> (corte vertical)?</p>
+              <p><strong>1.</strong> ¿Qué significa construir primero un corte vertical (<em>vertical slice</em>)?</p>
               <div class="btn-row">
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: diseñar 20 mapas vacíos sin audio ni salida es desarrollo horizontal sin probar el bucle.">Dibujar 20 mapas vacíos antes de programar</button>
                 <button type="button" class="btn" data-quiz-option data-why="Exacto: un nivel completo de principio a fin valida la diversión antes de expandir contenido.">Terminar 1 nivel completo con inicio, reto, HUD, audio y fin</button>
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: un documento de 40 páginas suele quedar obsoleto al segundo día.">Escribir un documento de diseño de 40 páginas</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="quiz-question" data-quiz-question data-correct="0">
               <p><strong>2.</strong> Según la Regla de los 4 pasos de Diseño de Niveles, ¿cómo debe ser el punto donde aparece el jugador?</p>
@@ -206,7 +230,7 @@
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: recibir daño en el segundo 0 frustra a quien recién empieza el nivel.">Rodeado de dos drones para subir la tensión</button>
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: si hay muros cerrados alrededor, no existe ruta navegable.">Encerrado detrás de muros sin salida</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="quiz-question" data-quiz-question data-correct="2">
               <p><strong>3.</strong> En el marco MDA, ¿qué representa la letra <strong>M</strong> (Mecánicas)?</p>
@@ -215,14 +239,14 @@
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: el comportamiento emergente en partida es la Dinámica (D).">La estrategia que improvisa el jugador al esquivar</button>
                 <button type="button" class="btn" data-quiz-option data-why="Exacto: las Mecánicas son las reglas y verbos concretos (moverse, recoger, activar baliza).">Las reglas y verbos exactos del juego</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="lab-result" data-quiz-summary data-state="reset" role="status"><p></p></div>
           </section>
         </div>
 
         <div id="m3-fase-2" class="phase-panel" role="tabpanel" hidden>
-          <h2>Comparativa: Alcance desbordado vs. Vertical Slice acotado</h2>
+          <h2>Comparativa: alcance desbordado vs. corte vertical acotado</h2>
           <div class="grid-two">
             <article class="card-subtle">
               <span class="badge badge-err">Enfoque deficiente (antipatrón)</span>
@@ -278,9 +302,29 @@ Tono: Ordenado y en español de Colombia (es-CO).
 Límites: No escribas el código todavía; entrega únicamente la hoja de ruta paso a paso.</code></pre>
           </article>
 
+          <article class="prompt-box">
+            <div class="prompt-box-header">
+              <strong>Prompt CRTT+L #3 · Prototipar un nivel en 2 pasos controlados (boceto ASCII/JSON → nodos en Godot)</strong>
+              <button type="button" class="btn" data-copy-target="#prompt-m3-3">Copiar prompt</button>
+            </div>
+            <pre><code id="prompt-m3-3">Paso 1 (Boceto verificable antes de tocar Godot):
+Contexto: Trabajo en un nivel 2D top-down de 8×5 celdas (120 px por celda). El jugador mide 32×32 px y los pasillos deben medir mínimo 96 px.
+Rol: Actúa como diseñador de niveles especialista en greyboxing y prototipos rápidos.
+Tarea: Propón un boceto de nivel en rejilla ASCII (leyenda: P=inicio, E=salida, C=cristal, D=dron, #=muro, .=suelo) y su JSON de coordenadas aplicando la Regla de los 4 pasos (zona segura inicial, primer cristal aislado, riesgo-recompensa y salida).
+Tono: Claro, técnico y en español de Colombia (es-CO).
+Límites: No generes archivos .tscn ni código GDScript todavía; entrega solo la rejilla ASCII, el JSON y una verificación de ruta libre.
+
+Paso 2 (Traducción controlada a bloques en Godot):
+Contexto: Aprobé el boceto ASCII/JSON anterior (o el exportado desde el Constructor 8×5). Ya existen las escenas cristal.tscn, dron_patrulla.tscn y baliza_salida.tscn.
+Rol: Actúa como desarrollador Godot 4.
+Tarea: Genera únicamente un script GDScript o bloque de escena de prototipo (greybox) que instancie muros con StaticBody2D + CollisionShape2D + ColorRect y ubique las escenas existentes en las coordenadas exactas del JSON.
+Tono: Preciso y en español de Colombia (es-CO).
+Límites: No inventes mecánicas nuevas, no cambies rutas res:// existentes ni agregues arte definitivo; cada muro debe quedar listo para probar con F5.</code></pre>
+          </article>
+
           <section class="lab-card" data-classification="comprobación estática" aria-labelledby="lab3-titulo">
             <div class="lab-header">
-              <h3 id="lab3-titulo">Simulador 3 · Auditor de GDD mínimo y detección de Scope Creep</h3>
+              <h3 id="lab3-titulo">Simulador 3 · Auditor de GDD mínimo y detección de Scope Creep (desbordamiento de alcance)</h3>
               <span class="badge">Clasificación: comprobación estática</span>
             </div>
             <p>Comprueba si tu diseño inicial tiene todas las piezas de un juego completo y si su alcance cabe dentro de un primer corte vertical realista.</p>
@@ -330,7 +374,7 @@ Límites: No escribas el código todavía; entrega únicamente la hoja de ruta p
               <h3 id="lab3-level-titulo">Constructor visual de nivel · Regla de los 4 pasos sobre rejilla 8×5</h3>
               <span class="badge">Clasificación: simulación visual</span>
             </div>
-            <p>Selecciona una herramienta y haz clic sobre las celdas de la rejilla para diseñar un nivel jugable. El analizador verifica zona segura inicial (sin dron pegado al jugador), al menos 1 cristal y ruta alcanzable hasta la meta evitando muros.</p>
+            <p>Selecciona una herramienta y haz clic sobre las celdas de la rejilla para diseñar un nivel jugable. El analizador verifica zona segura inicial (sin dron pegado al jugador), al menos 1 cristal y ruta alcanzable hasta la meta mediante búsqueda en anchura (<strong>BFS</strong>, <em>Breadth-First Search</em>, algoritmo que explora paso a paso evitando muros).</p>
             <div class="btn-row" role="group" aria-label="Herramientas del constructor de nivel">
               <button type="button" class="btn btn-primary" data-level-tool="muro" aria-pressed="true">Muro</button>
               <button type="button" class="btn" data-level-tool="cristal" aria-pressed="false">Cristal</button>
@@ -342,12 +386,14 @@ Límites: No escribas el código todavía; entrega únicamente la hoja de ruta p
             <canvas id="lab3-level-canvas" class="visual-lab-canvas" width="560" height="280" aria-label="Constructor visual de nivel 8 por 5 con inicio, muros, cristales, drones y meta"></canvas>
             <div class="btn-row">
               <button type="button" class="btn btn-primary" id="lab3-level-eval">Evaluar nivel (BFS + zona segura)</button>
+              <button type="button" class="btn" id="lab3-level-export">Exportar boceto para IA (ASCII + JSON)</button>
               <button type="button" class="btn" id="lab3-level-reset">Restaurar nivel base</button>
             </div>
             <div class="lab-result" id="lab3-level-status" data-level-status data-state="reset" role="status">
               <strong>Constructor listo</strong>
               <p>Coloca muros, cristales, drones y meta, y presiona «Evaluar nivel» para comprobar si se puede completar.</p>
             </div>
+            <pre id="lab3-level-export-box" class="code-preview" hidden></pre>
           </section>
 
           <section class="exercise-ladder" aria-labelledby="m3-ladder-titulo">
@@ -378,6 +424,75 @@ Límites: [Completa aquí: prohíbe añadir enemigos nuevos, mecánicas de dispa
               <p>Crea la carpeta de tu segundo juego propio paralelo y redacta su archivo <code>docs/GDD.md</code> de máximo 1 página incluyendo: esquema MDA ligero (Mecánicas → Dinámicas → Estética), bucle riesgo–recompensa y boceto de tu primer nivel con la Regla de los 4 pasos.</p>
             </article>
           </section>
+
+          <section class="card-subtle" data-godot-hands-on aria-labelledby="m3-manos-titulo">
+            <div class="hands-on-header">
+              <h3 id="m3-manos-titulo">Manos a la obra en Godot 4 · Arma tu primer nivel <em>Greybox</em> en 5 minutos</h3>
+              <span class="badge">6 min en Godot 4</span>
+            </div>
+            <p>Antes de dibujar muros ni cristales definitivos, valida el tamaño y las rutas de tu GDD directamente en Godot 4 usando cajas de colores.</p>
+            <figure class="figure-slot">
+              <svg role="img" aria-label="Jerarquía mínima de un nivel Greybox en Godot 4: raíz NivelPrueba Node2D con FondoReferencia ColorRect, MuroBloque StaticBody2D y su CollisionShape2D más ColorRect, y Jugador instanciado" viewBox="0 0 840 190">
+                <rect x="20" y="65" width="180" height="60" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+                <text x="34" y="91" fill="var(--accent-strong)" font-size="13" font-weight="700">NivelPrueba</text>
+                <text x="34" y="111" fill="var(--text-muted)" font-size="11">Node2D (raíz)</text>
+
+                <line x1="200" y1="95" x2="255" y2="35" stroke="var(--border)" stroke-width="2"></line>
+                <line x1="200" y1="95" x2="255" y2="95" stroke="var(--accent)" stroke-width="2"></line>
+                <line x1="200" y1="95" x2="255" y2="155" stroke="var(--ok)" stroke-width="2"></line>
+
+                <rect x="255" y="12" width="235" height="46" rx="8" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+                <text x="271" y="34" fill="var(--text-main)" font-size="12" font-weight="700">FondoReferencia (ColorRect)</text>
+                <text x="271" y="49" fill="var(--text-muted)" font-size="11">960×540 px marca el encuadre</text>
+
+                <rect x="255" y="72" width="235" height="46" rx="8" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2"></rect>
+                <text x="271" y="94" fill="var(--warn)" font-size="12" font-weight="700">MuroBloque (StaticBody2D)</text>
+                <text x="271" y="109" fill="var(--text-muted)" font-size="11">Bloque sólido reutilizable</text>
+
+                <line x1="490" y1="95" x2="535" y2="66" stroke="var(--warn)" stroke-width="2"></line>
+                <line x1="490" y1="95" x2="535" y2="122" stroke="var(--warn)" stroke-width="2"></line>
+
+                <rect x="535" y="42" width="285" height="44" rx="8" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+                <text x="551" y="62" fill="var(--text-main)" font-size="12" font-weight="700">CollisionShape2D (240×48)</text>
+                <text x="551" y="78" fill="var(--text-muted)" font-size="11">Física real que frena al jugador</text>
+
+                <rect x="535" y="98" width="285" height="44" rx="8" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+                <text x="551" y="118" fill="var(--text-main)" font-size="12" font-weight="700">ColorRect (240×48)</text>
+                <text x="551" y="134" fill="var(--text-muted)" font-size="11">Caja provisional antes del arte</text>
+
+                <rect x="255" y="132" width="235" height="46" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"></rect>
+                <text x="271" y="154" fill="var(--ok)" font-size="12" font-weight="700">Jugador (jugador.tscn)</text>
+                <text x="271" y="169" fill="var(--text-muted)" font-size="11">Instancia lista para probar con F6</text>
+              </svg>
+              <figcaption>Diagrama práctico 3: árbol mínimo de nodos para probar medidas y pasillos antes de dibujar un solo sprite.</figcaption>
+            </figure>
+            <ol class="steps-list">
+              <li>En Godot 4 ve a <strong>Escena → Nueva escena</strong>, elige <strong>Escena 2D</strong> (<code>Node2D</code>) y renómbrala a <code>NivelPrueba</code>. Guárdala en <code>scenes/niveles/nivel_prueba.tscn</code>.</li>
+              <li>Añade un hijo <code>ColorRect</code> de <code>960×540</code> como fondo oscuro de referencia para ver los límites de la cámara.</li>
+              <li>Crea un muro rápido: añade un nodo <code>StaticBody2D</code>, ponle un hijo <code>CollisionShape2D</code> (con <code>RectangleShape2D</code> de <code>240×48</code>) y un hijo <code>ColorRect</code> del mismo tamaño para verlo en pantalla.</li>
+              <li>Arrastra <code>scenes/entidades/jugador.tscn</code> desde <strong>FileSystem</strong> al centro de tu escena (o usa el icono de cadena <em>Instanciar escena hija</em>).</li>
+              <li>Presiona <kbd>F6</kbd> para correr solo esta escena y comprueba si el jugador pasa cómodo por los pasillos antes de invertir tiempo en arte final.</li>
+            </ol>
+            <pre><code># Estructura mínima de un Greybox jugable en Godot 4:
+NivelPrueba (Node2D)
+├── FondoReferencia (ColorRect 960x540)
+├── MuroBloque (StaticBody2D)
+│   ├── CollisionShape2D (RectangleShape2D 240x48)
+│   └── ColorRect (240x48)
+└── Jugador (instancia de res://scenes/entidades/jugador.tscn)</code></pre>
+            <article class="prompt-box">
+              <div class="prompt-box-header">
+                <strong>Prompt CRTT+L #4 · Pasar tu boceto de nivel GDD a un Greybox en Godot 4</strong>
+                <button type="button" class="btn" data-copy-target="#prompt-m3-4">Copiar prompt</button>
+              </div>
+              <pre><code id="prompt-m3-4">Contexto: Acabo de definir el GDD de 1 página de mi segundo juego propio (resolución 960x540 en Godot 4.7) y quiero validar la escala de pasillos antes de buscar arte.
+Rol: Actúa como diseñador de niveles (Level Designer) en Godot 4.
+Tarea: Entrega el paso a paso en el editor para armar un nivel greybox con StaticBody2D y ColorRect siguiendo la Regla de los 4 pasos (entrada segura, primer reto, riesgo con recompensa y salida visible).
+Tono: Práctico y en español de Colombia (es-CO).
+Límites: No uses sprites externos ni TileMapLayer todavía; trabaja solo con nodos nativos y tamaños múltiplos de 48 píxeles.</code></pre>
+            </article>
+            <p><strong>Comprobación observable (F6):</strong> el personaje choca limpiamente con el muro provisional y recorre todo el circuito en menos de 30 segundos.</p>
+          </section>
         </div>
 
         <div id="m3-fase-4" class="phase-panel" role="tabpanel" hidden>
@@ -397,7 +512,7 @@ Límites: [Completa aquí: prohíbe añadir enemigos nuevos, mecánicas de dispa
             </div>
             <div class="btn-row">
               <button type="button" class="btn" data-evidence-save>Guardar en Portafolio</button>
-              <span data-evidence-status></span>
+              <span data-evidence-status role="status"></span>
             </div>
           </div>
 
@@ -406,6 +521,12 @@ Límites: [Completa aquí: prohíbe añadir enemigos nuevos, mecánicas de dispa
             <a class="btn btn-primary" href="modulo-4-arte-ui-audio.html">Continuar al Módulo 4 · Arte, UI y Audio →</a>
           </div>
         </div>
+      </section>
+
+      <section class="card" data-comprender-mejor aria-label="Para comprender mejor">
+        <h2>Para comprender mejor</h2>
+        <p>El GDD es el plano de una casa y el corte vertical es construir primero un cuarto terminado, con luz, puerta y pintura. Un cuarto habitable enseña más que diez cimientos sin paredes.</p>
+        <div class="callout callout-ok"><strong>¿Cómo sé que lo hice bien?</strong><p>Si otra persona lee tu GDD y, sin preguntarte nada, sabe cómo se gana, cómo se pierde y qué queda fuera, tu GDD está bien escrito. Compara el tuyo con el <a href="downloads/gdd-centinela-del-faro.html">GDD descargable de Centinela</a>.</p></div>
       </section>
 
       <footer class="portal-footer">
@@ -417,6 +538,7 @@ Límites: [Completa aquí: prohíbe añadir enemigos nuevos, mecánicas de dispa
 
   <script defer src="devbrain-prose.js" data-devbrain-prose-runtime></script>
   <script defer src="js/data/guide-catalog.js"></script>
+  <script defer src="js/registro-entregables.js"></script>
   <script defer src="js/core/store.js"></script>
   <script defer src="js/core/simulators-foundation.js"></script>
   <script defer src="js/core/simulators-production.js"></script>

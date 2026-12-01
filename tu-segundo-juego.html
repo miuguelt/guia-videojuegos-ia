@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Los seis hitos de tu propio videojuego: el proyecto que construyes en paralelo a Centinela del Faro, con criterio observable y un punto de guardado por hito." />
+  <title>Tu Segundo Juego · Los 6 Hitos de tu Propio Videojuego</title>
+  <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+  <div class="portal-shell">
+    <header class="portal-topbar">
+      <div class="topbar-brand">
+        <button type="button" class="btn menu-toggle-btn" data-menu-toggle aria-expanded="false" aria-controls="navegacion-lateral">Menú</button>
+        <a class="topbar-title" href="index.html">Videojuegos desde Cero con IA</a>
+      </div>
+      <div class="topbar-actions">
+        <span class="badge">Avance: <strong data-progress-percent>0 %</strong></span>
+        <button type="button" class="btn" data-theme-toggle aria-pressed="false">Tema: Salvia Clara</button>
+      </div>
+    </header>
+
+    <aside id="navegacion-lateral" class="portal-sidebar" data-sidebar aria-label="Navegación de módulos">
+      <div class="card-subtle">
+        <strong>Tu progreso</strong>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" data-progress-bar style="inline-size: 0%"></div></div>
+        <p>Módulos: <strong data-progress-completed>0 / 11</strong> · Labs: <strong data-progress-labs>0 / 11</strong></p>
+      </div>
+      <nav aria-label="Mapa del curso">
+        <ul class="sidebar-nav">
+          <li><a class="sidebar-link" href="index.html"><span>Inicio · Ruta Completa</span></a></li>
+          <li><a class="sidebar-link" href="primeros-pasos-godot.html"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link is-active" href="tu-segundo-juego.html" aria-current="page"><span>Tu Segundo Juego</span></a></li>
+          <li><a class="sidebar-link" href="ruta-profesional.html"><span>Ruta Profesional</span></a></li>
+          <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
+          <li><a class="sidebar-link" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-3-gdd-vertical-slice.html" data-nav-module="3"><span>3. GDD y Corte Vertical</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-4-arte-ui-audio.html" data-nav-module="4"><span>4. Arte, UI y Audio</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-5-entorno-ia-git.html" data-nav-module="5"><span>5. Godot 4, Git e IA</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-6-construccion-centinela.html" data-nav-module="6"><span>6. Construir Centinela</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-7-gamefeel-depuracion.html" data-nav-module="7"><span>7. Game Feel y Debug</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-8-salto-2d-a-3d.html" data-nav-module="8"><span>8. Salto de 2D a 3D</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-9-publicacion-multimotor.html" data-nav-module="9"><span>9. Publicar y Transferir</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-10-multijugador-red.html" data-nav-module="10"><span>10. Multijugador en Red</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-11-ia-enemigos-navegacion.html" data-nav-module="11"><span>11. IA de Enemigos</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="glosario.html"><span>Glosario y Errores</span></a></li>
+        </ul>
+      </nav>
+      <button type="button" class="btn" data-reset-progress>Reiniciar progreso</button>
+    </aside>
+
+    <main id="contenido-principal" class="portal-main">
+      <section class="hero-banner">
+        <span class="badge">Proyecto propio · Acompaña a los 11 módulos</span>
+        <h1>Los 6 hitos de tu propio videojuego</h1>
+        <p><em>Centinela del Faro</em> te enseña cómo se arma un juego. Este es el tuyo, y es el que de verdad demuestra que aprendiste: el <strong>Ejercicio C</strong> de cada módulo lo hace avanzar un paso, y en el Módulo 9 lo publicas. Esta página reúne en un solo lugar lo que está repartido en once, para que no pierdas el hilo de qué te falta.</p>
+        <div class="callout callout-ok">
+          <strong>La diferencia entre los dos proyectos:</strong>
+          <p>En <em>Centinela del Faro</em> tienes la respuesta al lado y puedes comparar. En el tuyo no hay respuesta, y ahí es donde se ve si entendiste. Cuando algo no funcione en tu juego, la pregunta útil no es «¿qué línea copio?» sino «¿cuál de los hitos de <em>Centinela</em> hace esto mismo, y por qué ahí sí funciona?».</p>
+        </div>
+      </section>
+
+      <figure class="figure-slot">
+        <svg role="img" aria-label="Línea de tiempo visual del Hito 0 al Hito 6 para construir y publicar tu propio videojuego en Godot 4" viewBox="0 0 840 165">
+          <line x1="55" y1="68" x2="785" y2="68" stroke="var(--accent)" stroke-width="3"></line>
+          <circle cx="55" cy="68" r="16" fill="var(--bg-subtle)" stroke="var(--accent)" stroke-width="2.5"></circle>
+          <text x="55" y="73" text-anchor="middle" fill="var(--accent-strong)" font-size="12" font-weight="700">0</text>
+          <text x="55" y="102" text-anchor="middle" fill="var(--text-main)" font-size="11" font-weight="700">Plantilla</text>
+          <text x="55" y="118" text-anchor="middle" fill="var(--text-muted)" font-size="10">GDD + Git</text>
+
+          <circle cx="176" cy="68" r="16" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"></circle>
+          <text x="176" y="73" text-anchor="middle" fill="var(--accent-strong)" font-size="12" font-weight="700">1</text>
+          <text x="176" y="102" text-anchor="middle" fill="var(--text-main)" font-size="11" font-weight="700">Jugador</text>
+          <text x="176" y="118" text-anchor="middle" fill="var(--text-muted)" font-size="10">Se mueve</text>
+
+          <circle cx="297" cy="68" r="16" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"></circle>
+          <text x="297" y="73" text-anchor="middle" fill="var(--accent-strong)" font-size="12" font-weight="700">2</text>
+          <text x="297" y="102" text-anchor="middle" fill="var(--text-main)" font-size="11" font-weight="700">Nivel</text>
+          <text x="297" y="118" text-anchor="middle" fill="var(--text-muted)" font-size="10">Greybox</text>
+
+          <circle cx="418" cy="68" r="16" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"></circle>
+          <text x="418" y="73" text-anchor="middle" fill="var(--accent-strong)" font-size="12" font-weight="700">3</text>
+          <text x="418" y="102" text-anchor="middle" fill="var(--text-main)" font-size="11" font-weight="700">Objetivo</text>
+          <text x="418" y="118" text-anchor="middle" fill="var(--text-muted)" font-size="10">Señal + HUD</text>
+
+          <circle cx="539" cy="68" r="16" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2.5"></circle>
+          <text x="539" y="73" text-anchor="middle" fill="var(--warn)" font-size="12" font-weight="700">4</text>
+          <text x="539" y="102" text-anchor="middle" fill="var(--text-main)" font-size="11" font-weight="700">Reto</text>
+          <text x="539" y="118" text-anchor="middle" fill="var(--text-muted)" font-size="10">Peligro + Meta</text>
+
+          <circle cx="660" cy="68" r="16" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2.5"></circle>
+          <text x="660" y="73" text-anchor="middle" fill="var(--warn)" font-size="12" font-weight="700">5</text>
+          <text x="660" y="102" text-anchor="middle" fill="var(--text-main)" font-size="11" font-weight="700">Pulido</text>
+          <text x="660" y="118" text-anchor="middle" fill="var(--text-muted)" font-size="10">Audio + Feel</text>
+
+          <circle cx="785" cy="68" r="18" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2.5"></circle>
+          <text x="785" y="73" text-anchor="middle" fill="var(--ok)" font-size="12" font-weight="700">6</text>
+          <text x="785" y="102" text-anchor="middle" fill="var(--ok)" font-size="11" font-weight="700">Publicado</text>
+          <text x="785" y="118" text-anchor="middle" fill="var(--text-muted)" font-size="10">itch.io / PC</text>
+        </svg>
+        <figcaption>Ruta visual del Hito 0 al Hito 6: cada módulo aporta una pieza concreta hasta publicar tu primer juego.</figcaption>
+      </figure>
+
+      <section class="card" aria-labelledby="elegir-titulo">
+        <h2 id="elegir-titulo">Paso 1 · Elige una sola idea acotada</h2>
+        <p>Si todavía no elegiste, hazlo ahora y no lo cambies a mitad de camino. Las tres opciones del <a href="modulo-3-gdd-vertical-slice.html">Módulo 3</a> están pensadas para reutilizar la arquitectura que aprendes en el Módulo 6 con el mínimo de piezas nuevas. Cualquiera de las tres se termina; una idea propia más grande, casi nunca.</p>
+
+        <div class="grid-cards">
+          <article class="card-subtle">
+            <h3>Opción A · Recolector Nocturno</h3>
+            <p><strong>Vista superior, la más parecida a <em>Centinela</em>.</strong> Un bosque de luciérnagas: recoges faroles y esquivas sombras lentas.</p>
+            <p><strong>Qué reutilizas:</strong> los ocho hitos casi tal cual. Es la opción con menos riesgo y la que recomendamos si esta es tu primera vez.</p>
+            <p><strong>Qué cambias:</strong> el arte, la paleta y los números del balance.</p>
+          </article>
+          <article class="card-subtle">
+            <h3>Opción B · Mensajero del Muelle</h3>
+            <p><strong>Plataformero 2D.</strong> Entregas 3 paquetes esquivando gaviotas que patrullan.</p>
+            <p><strong>Qué reutilizas:</strong> el Autoload, los recolectables por señal, el HUD y la meta.</p>
+            <p><strong>Qué cambias:</strong> el movimiento. Necesitas gravedad, <code>is_on_floor()</code> y la acción <code>saltar</code>, que la plantilla ya trae declarada. Es trabajo extra real en el Hito 2.</p>
+          </article>
+          <article class="card-subtle">
+            <h3>Opción C · Guardia de la Bóveda</h3>
+            <p><strong>Arena por oleadas.</strong> Un cuarto cerrado donde aparecen núcleos cada 15 segundos y los centinelas aumentan de a poco.</p>
+            <p><strong>Qué reutilizas:</strong> todo menos el fin de nivel.</p>
+            <p><strong>Qué cambias:</strong> no hay salida que cruzar, sino oleadas que aguantar. Tendrás que decidir la condición de victoria, y esa decisión es más difícil de lo que parece.</p>
+          </article>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>Lo que no entra en estos seis hitos, aunque te provoque:</strong>
+          <p>Inventario, diálogos ramificados, mundo abierto, mapa generado al azar, tienda, árbol de habilidades, multijugador y guardado en la nube. Ninguno de esos está prohibido para siempre: están prohibidos <em>hasta</em> que tu primer nivel se pueda jugar de principio a fin. El Módulo 3 explica por qué esta es la regla que decide si un proyecto de aprendiz se termina o se abandona.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="hitos-titulo">
+        <h2 id="hitos-titulo">Paso 2 · Los 6 hitos, con su criterio observable</h2>
+        <p>Son los mismos hitos del Módulo 6, reducidos a lo que hace falta para tener un nivel jugable. Cada uno termina en algo que puedes <strong>ver ocurrir</strong> y en un punto de guardado en Git. No pases al siguiente sin cumplir el criterio: un hito a medias se arrastra y aparece como un fallo raro tres hitos después.</p>
+
+        <figure class="figure-slot">
+          <img src="img/m6-anatomia-centinela.svg" alt="Diagrama de la arquitectura de Centinela del Faro: el Autoload de estado global, la escena del jugador, los recolectables que emiten señales, el enemigo con máquina de estados y el HUD que escucha, todo coordinado por el script del nivel." />
+          <figcaption>Figura TSJ.1. La misma arquitectura que construyes en el Módulo 6 es la que replicas en tu juego: cada pieza cumple una tarea y avisa hacia arriba mediante señales.</figcaption>
+        </figure>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Hito</th>
+                <th>Qué construyes</th>
+                <th>Criterio observable (no sigues hasta verlo)</th>
+                <th>Mensaje del <em>commit</em></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>0 · Preparación</strong></td>
+                <td>El proyecto con renderizador <code>GL Compatibility</code>, las carpetas, las 6 acciones del Mapa de Entrada, los 5 nombres de capas de física, <code>git init</code> y tu <code>PROJECT_CONTEXT.md</code> lleno.</td>
+                <td>El <em>Mapa de entrada</em> muestra las 6 acciones con teclas asignadas y el Inspector muestra nombres de capa en lugar de números.</td>
+                <td><code>hito 0: proyecto configurado</code></td>
+              </tr>
+              <tr>
+                <td><strong>1 · Estado global</strong></td>
+                <td>El Autoload <code>EstadoJuego</code> con vidas, objetivo y guardado en <code>user://save.json</code>.</td>
+                <td>Escribir <code>EstadoJuego.</code> en el editor de Script ofrece autocompletado, y el archivo de guardado se crea al llamar la función una vez.</td>
+                <td><code>hito 1: autoload de estado</code></td>
+              </tr>
+              <tr>
+                <td><strong>2 · Jugador</strong></td>
+                <td>La escena del personaje con su forma de colisión, su cámara y su movimiento.</td>
+                <td>Con <code>F6</code> se mueve y responde a las teclas, a la misma velocidad en diagonal que en línea recta.</td>
+                <td><code>hito 2: jugador que se mueve</code></td>
+              </tr>
+              <tr>
+                <td><strong>3 · Nivel y muros</strong></td>
+                <td>El escenario con suelo y paredes de cuerpo estático, con el jugador instanciado dentro.</td>
+                <td>Con <code>F6</code> el jugador se detiene contra las paredes y se desliza sin temblar ni quedarse pegado.</td>
+                <td><code>hito 3: nivel con colisiones</code></td>
+              </tr>
+              <tr>
+                <td><strong>4 · Objetivo por señal</strong></td>
+                <td>El objeto recolectable que detecta al jugador, <strong>emite una señal</strong> y desaparece.</td>
+                <td>Al tocarlo desaparece y el contador baja <em>una sola vez</em>. El objeto no conoce el HUD ni lo toca.</td>
+                <td><code>hito 4: recolectable por senal</code></td>
+              </tr>
+              <tr>
+                <td><strong>5 · Enemigo</strong></td>
+                <td>Un enemigo con máquina de estados: su rutina, la reacción al verte y el regreso.</td>
+                <td>Con <code>F6</code> hace su rutina, reacciona al acercarte y vuelve al alejarte. Puedes escapar: su velocidad de persecución es menor que la tuya.</td>
+                <td><code>hito 5: enemigo con fsm</code></td>
+              </tr>
+              <tr>
+                <td><strong>6 · HUD, pausa y cierre</strong></td>
+                <td>La interfaz fija que escucha las señales, la pausa funcional y la condición de victoria y derrota.</td>
+                <td>Con <code>F5</code> el nivel se juega entero: se gana, se pierde, se pausa con los botones respondiendo y se puede reiniciar limpio.</td>
+                <td><code>hito 6: hud, pausa y cierre de nivel</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>Cómo le pides cada hito a la IA.</strong>
+          <p>Un hito por conversación, con tu <code>PROJECT_CONTEXT.md</code> pegado antes del prompt. El patrón de los cinco pilares <strong>CRTT+L</strong> es el mismo que viste en el Módulo 5: en el <em>Contexto</em> va lo que ya existe en tu proyecto; en la <em>Tarea</em>, una sola pieza; y en los <em>Límites</em>, lo que no debe tocar. Luego cada entrega pasa por <strong>V.E.R.A.</strong> antes del <em>commit</em>. Los prompts resueltos de los ocho hitos de <em>Centinela</em> están en la Fase 3 del <a href="modulo-6-construccion-centinela.html">Módulo 6</a>: úsalos como modelo del nivel de detalle que hace falta, no como texto para copiar sobre tu juego.</p>
+        </div>
+
+        <article class="card-subtle">
+          <h3>Empieza con el Hito 0 ya resuelto</h3>
+          <p>La carpeta <code class="tech-value">plantilla-juego-propio/</code> trae el renderizador, la resolución, las 6 acciones, las 5 capas, el <code>.gitignore</code> y un <code>PROJECT_CONTEXT.md</code> con huecos. La escena principal y el Autoload quedan sin definir a propósito: son los hitos 1 y 6.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" data-download-plantilla>Descargar plantilla-juego-propio.zip</button>
+            <a class="btn" href="primeros-pasos-godot.html#proyecto-blanco-titulo">Prefiero crearlo a mano paso a paso</a>
+          </div>
+          <p class="visual-lab-status" data-download-status role="status">Al descomprimir, abre Godot 4 → Importar → elige project.godot.</p>
+        </article>
+      </section>
+
+      <section class="card" aria-labelledby="hilo-titulo">
+        <h2 id="hilo-titulo">Paso 3 · Qué avanza tu juego en cada módulo</h2>
+        <p>El Ejercicio C de cada módulo empuja este proyecto un paso. Esta tabla es el hilo completo, para que sepas en qué punto estás y qué te falta sin releer once páginas.</p>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Módulo</th>
+                <th>Qué haces en tu juego</th>
+                <th>Dónde queda la evidencia</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>M1</strong> · Game Loop</td><td>Decides tu bucle de 30 segundos y qué recalcula tu juego en cada fotograma.</td><td>Estación H01</td></tr>
+              <tr><td><strong>M2</strong> · Motores</td><td>Sustentas por escrito por qué lo haces en Godot 4 y no en otro motor.</td><td>Estación H02</td></tr>
+              <tr><td><strong>M3</strong> · GDD</td><td>Eliges la idea y escribes tu GDD de 1 página en <code>docs/GDD.md</code>.</td><td>Estación H03</td></tr>
+              <tr><td><strong>M4</strong> · Arte y audio</td><td>Defines cuadrícula, paleta y origen de cada activo, con su licencia anotada.</td><td>Estación H04</td></tr>
+              <tr><td><strong>M5</strong> · Entorno y Git</td><td><strong>Hito 0:</strong> creas el proyecto, el Mapa de Entrada, las capas, <code>git init</code> y tu <code>PROJECT_CONTEXT.md</code>.</td><td>Estación H05</td></tr>
+              <tr><td><strong>M6</strong> · Construcción</td><td><strong>Hitos 1 a 6:</strong> el cuerpo del juego, con un <em>commit</em> por hito.</td><td>Estación H06</td></tr>
+              <tr><td><strong>M7</strong> · Game feel</td><td>Pules sensaciones, balanceas con tus propios números y haces tres pruebas de juego con alguien más.</td><td>Estación H07</td></tr>
+              <tr><td><strong>M8</strong> · 2D a 3D</td><td>Decides si sigue en 2D o pasa a 3D, y sustentas la decisión con triángulos, llamadas de dibujo y milisegundos medidos.</td><td>Estación H08</td></tr>
+              <tr><td><strong>M10</strong> · Red</td><td>Decides si tu juego necesita red y justificas la topología que elegirías. No es obligatorio implementarla.</td><td>Estación H10</td></tr>
+              <tr><td><strong>M11</strong> · IA de enemigos</td><td>Cambias tu enemigo de distancia directa a navegación con obstáculos y línea de visión.</td><td>Estación H11</td></tr>
+              <tr><td><strong>M9</strong> · Publicación</td><td>Exportas, pruebas en una carpeta limpia y publicas en itch.io. Es el cierre del curso.</td><td>Estación H09</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-ok">
+          <strong>Si vas con el tiempo justo.</strong>
+          <p>Los hitos 0 a 6 son el mínimo que hace que tu juego exista y se pueda publicar. Lo de los módulos 7, 8, 10 y 11 lo mejora, pero un juego terminado y simple vale más que uno ambicioso a medio armar: eso es exactamente lo que significa el corte vertical del Módulo 3. Si tienes que recortar, recorta alcance, nunca el cierre.</p>
+        </div>
+      </section>
+
+      <footer class="portal-footer">
+        <a class="btn" href="primeros-pasos-godot.html">← Primeros Pasos con Godot 4</a>
+        <a class="btn" href="glosario.html">Glosario y errores frecuentes</a>
+        <a class="btn btn-primary" href="modulo-6-construccion-centinela.html">Ir al Módulo 6 y construir →</a>
+      </footer>
+    </main>
+  </div>
+
+  <script defer src="devbrain-prose.js" data-devbrain-prose-runtime></script>
+  <script defer src="js/data/guide-catalog.js"></script>
+  <script defer src="js/data/centinela-bundle.js"></script>
+  <script defer src="js/data/plantilla-bundle.js"></script>
+  <script defer src="js/core/zip-bundle.js"></script>
+  <script defer src="js/core/store.js"></script>
+  <script defer src="js/ui/portal-ui.js"></script>
+</body>
+</html>

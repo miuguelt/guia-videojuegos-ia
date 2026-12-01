@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Módulo 4: arte 2D, interfaz y audio coherentes combinando bibliotecas libres y generadores de inteligencia artificial, con revisión de licencias antes de publicar." />
   <title>Módulo 4 · Gráficos, Interfaz y Audio Híbrido</title>
   <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
   <link rel="stylesheet" href="css/tokens.css" />
@@ -33,6 +34,8 @@
         <ul class="sidebar-nav">
           <li><a class="sidebar-link" href="index.html"><span>Inicio · Ruta Completa</span></a></li>
           <li><a class="sidebar-link" href="primeros-pasos-godot.html"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="tu-segundo-juego.html"><span>Tu Segundo Juego</span></a></li>
+          <li><a class="sidebar-link" href="ruta-profesional.html"><span>Ruta Profesional</span></a></li>
           <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
           <li><a class="sidebar-link" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
@@ -55,10 +58,10 @@
       <section class="hero-banner">
         <span class="badge">Módulo 4 de 11 · Arte 2D, HUD y Sonido sin saber dibujar ni componer</span>
         <h1>Cómo producir los gráficos, la interfaz y el audio con coherencia y licencias limpias</h1>
-        <p>Quien viene de desarrollo web suele frenarse aquí: «no sé dibujar personajes ni hacer música». Hoy existen dos caminos que funcionan muy bien juntos: generar piezas concretas guiadas por IA (o scripts generativos) manteniendo paleta y escala fijas, y apoyarse en bibliotecas libres verificadas bajo dominio público (CC0). Aprenderás además a evitar el clásico «efecto Frankenstein».</p>
+        <p>Quien viene de desarrollo web suele frenarse aquí: «no sé dibujar personajes ni hacer música». Hoy existen dos caminos que funcionan muy bien juntos: generar piezas concretas guiadas por IA (o scripts generativos) manteniendo paleta y escala fijas, y apoyarse en bibliotecas libres verificadas bajo dominio público (<strong>CC0</strong>, <em>Creative Commons Zero</em>). Aprenderás además a evitar el clásico «efecto Frankenstein».</p>
         <div class="summary-strip">
           <strong>En 30 segundos · Qué resolverás en este módulo</strong>
-          <p>Dominarás las medidas estándar de sprites (32x32, 48x48), cómo preparar fondos transparentes y hojas de sprites, de dónde sacar audio WAV/OGG libre de regalías, y auditarás la coherencia de tu paquete visual en el Simulador 4.</p>
+          <p>Dominarás las medidas estándar de sprites (32x32, 48x48), qué son <strong>UI</strong> (interfaz de usuario) y <strong>UX</strong> (experiencia de usuario), cómo preparar fondos transparentes y hojas de sprites, de dónde sacar audio <strong>WAV/OGG</strong> libre de regalías, y auditarás la coherencia de tu paquete visual en el Simulador 4.</p>
         </div>
       </section>
 
@@ -72,8 +75,8 @@
 
         <div id="m4-fase-1" class="phase-panel" role="tabpanel">
           <div class="concept-plain-box">
-            <strong>En palabras simples (sprites, HUD y licencias CC0)</strong>
-            <p>Un <strong>sprite</strong> es la imagen PNG transparente de un personaje u objeto (por ejemplo de <code>32×32</code> o <code>48×48</code> píxeles). El <strong>HUD</strong> es la barra fija encima de la cámara que muestra tus vidas y cristales. Una licencia <strong>CC0</strong> significa «dominio público»: puedes usar y publicar esos dibujos o sonidos gratis y sin líos legales.</p>
+            <strong>En palabras simples (sprites, HUD, UI/UX y licencias CC0)</strong>
+            <p>Un <strong>sprite</strong> es la imagen <strong>PNG</strong> (<em>Portable Network Graphics</em>, formato con transparencia sin pérdida) de un personaje u objeto (por ejemplo de <code>32×32</code> o <code>48×48</code> píxeles). El <strong>HUD</strong> (<em>Heads-Up Display</em>) es la barra fija encima de la cámara que muestra tus vidas y cristales, parte de tu <strong>UI</strong> (<em>User Interface</em>, interfaz de usuario) diseñada con buena <strong>UX</strong> (<em>User Experience</em>, experiencia cómoda y legible). Una licencia <strong>CC0</strong> (<em>Creative Commons Zero</em>) significa «dominio público»: puedes usar y publicar esos dibujos o sonidos gratis y sin líos legales.</p>
           </div>
           <div class="phase-jump-bar">
             <span><strong>Escucha y previsualiza en vivo:</strong> prueba paleta, escala de sprites y sonido Web Audio en el Simulador 4.</span>
@@ -84,7 +87,43 @@
             <article class="card-subtle"><h3>1. Prototipo con bloques claros</h3><p>Primero valida colisiones y jugabilidad con cuadrados o círculos limpios (o activos generados localmente como los PNG de <code>centinela-del-faro/assets/sprites/</code>).</p></article>
             <article class="card-subtle"><h3>2. Arte 2D con IA controlada</h3><p>Si pides ilustraciones o sprites a un generador de imágenes, fija siempre la misma paleta, vista (<em>top-down</em> o lateral) y fondo sólido para recortar transparencia sin bordes sucios.</p></article>
             <article class="card-subtle"><h3>3. Bancos libres CC0</h3><p>Para prototipar rápido con calidad profesional y cero problemas legales usa <strong>Kenney.nl</strong> (sprites/UI CC0), <strong>OpenGameArt</strong> y <strong>Freesound / jsfxr</strong> (efectos WAV/OGG).</p></article>
-            <article class="card-subtle"><h3>4. Audio corto e inmediato</h3><p>Los efectos de acción (recoger cristal, golpe, victoria) van en <strong>WAV</strong> sin demora; la música de fondo más larga va en <strong>OGG</strong> para ahorrar espacio.</p></article>
+            <article class="card-subtle"><h3>4. Audio corto e inmediato</h3><p>Los efectos de acción (recoger cristal, golpe, victoria) van en <strong>WAV</strong> (<em>Waveform Audio</em>, audio sin compresión de disparo instantáneo) sin demora; la música de fondo más larga va en <strong>OGG</strong> (formato libre Ogg Vorbis) para ahorrar espacio frente a <strong>MP3</strong>.</p></article>
+          </div>
+
+          <h3>Cómo suena de verdad dentro de Godot: tres nodos y una mesa de mezcla</h3>
+          <p>Elegir el formato es la mitad del trabajo. La otra mitad es cómo se reproduce, y son tres nodos distintos que resuelven tres problemas distintos:</p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Nodo</th><th>Cuándo se usa</th><th>Dónde aparece en <em>Centinela del Faro</em></th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>AudioStreamPlayer</code></td>
+                  <td>Sonido que se oye igual en toda la pantalla: la música, el aviso de victoria, el clic de un botón.</td>
+                  <td>Los tres hijos del nivel que disparan <code>cristal.wav</code>, <code>dano.wav</code> y <code>victoria.wav</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>AudioStreamPlayer2D</code></td>
+                  <td>Sonido con posición en el mapa: se oye más fuerte si estás cerca y se reparte entre los parlantes según de qué lado quede.</td>
+                  <td>Buen sitio para el zumbido de un dron, que así te avisa por el oído antes de verlo.</td>
+                </tr>
+                <tr>
+                  <td><code>AudioStreamPlayer3D</code></td>
+                  <td>Lo mismo en tres dimensiones, con atenuación por distancia real.</td>
+                  <td><code>ZumbidoFaro</code> en <code>prototipo_3d.tscn</code>: el faro suena más fuerte a medida que te acercas.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <strong>El volumen se mide en decibelios, y eso cambia los números que escribes.</strong>
+            <p>La propiedad <code>volume_db</code> no va de 0 a 100: va de un número negativo hasta <code>0</code>, que es el volumen original del archivo. <code>-6</code> suena a la mitad de fuerte; <code>-80</code> es silencio. Por eso <strong>no se baja un sonido poniéndolo en <code>0</code></strong>, que es el error más común: eso lo deja a todo volumen. Y por eso tampoco se sube de <code>0</code> hacia arriba para arreglar un sonido flojo: se normaliza el archivo antes de importarlo, porque amplificar en el motor también amplifica el ruido.</p>
+          </div>
+          <div class="callout callout-ok">
+            <strong>Los buses: tres perillas en lugar de cincuenta.</strong>
+            <p>En el panel <strong>Audio</strong> de abajo del editor puedes crear <em>buses</em> y enrutar cada reproductor a uno. Con tres —<code>Master</code>, <code>Musica</code> y <code>Efectos</code>— el menú de opciones de tu juego necesita dos deslizadores y nada más, en lugar de recorrer cada nodo que suena. Es la misma idea de desacoplamiento que las señales: el reproductor no sabe quién controla su volumen.</p>
+            <p>La música va en bucle, y eso se activa en la importación del archivo, no en el nodo: selecciona el <code>.ogg</code> en <strong>FileSystem</strong>, abre la pestaña <strong>Importar</strong> y marca <em>Loop</em>. Si lo olvidas, la música suena una vez y el nivel se queda en silencio sin que nada falle.</p>
           </div>
 
           <h3>Pipeline limpio de producción audiovisual</h3>
@@ -142,7 +181,7 @@
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: WAV suele pesar más que MP3, pero es ideal para efectos cortos de milisegundos.">Porque WAV pesa mucho menos que MP3</button>
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: los formatos de audio no dependen de si tienen licencia o no.">Porque MP3 no funciona en Windows</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="quiz-question" data-quiz-question data-correct="2">
               <p><strong>2.</strong> ¿Para qué sirve una hoja de sprites (<em>spritesheet</em>) como <code>guardiana_sheet.png</code>?</p>
@@ -151,7 +190,7 @@
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: para música se usa AudioStreamPlayer con archivos OGG.">Para comprimir efectos de sonido</button>
                 <button type="button" class="btn" data-quiz-option data-why="Exacto: agrupa en una sola imagen los cuadros de reposo y caminata para AnimatedSprite2D.">Para animar cuadro a cuadro en AnimatedSprite2D</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="quiz-question" data-quiz-question data-correct="1">
               <p><strong>3.</strong> ¿Qué ventaja tiene armar un mapa con <code>TileMapLayer</code> en lugar de poner 40 muros sueltos?</p>
@@ -160,7 +199,7 @@
                 <button type="button" class="btn" data-quiz-option data-why="Exacto: reutilizas baldosas de 48×48 con su colisión física integrada en una sola capa ordenada.">Pintas niveles por cuadrícula con colisión incluida</button>
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: las licencias de los sprites siguen siendo importantes igual.">Elimina la necesidad de respetar licencias</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="lab-result" data-quiz-summary data-state="reset" role="status"><p></p></div>
           </section>
@@ -177,7 +216,7 @@
             <article class="card-subtle">
               <span class="badge badge-ok">Enfoque profesional recomendado</span>
               <h3>Cuadrícula común (32/48 px), paleta compartida y origen CC0/propio</h3>
-              <p>Resultado observable: en <code>centinela-del-faro/assets/</code> cada sprite tiene fondo transparente RGBA exacto, escala nítida (<code>default_texture_filter=0</code>) y audio WAV normalizado.</p>
+              <p>Resultado observable: en <code>centinela-del-faro/assets/</code> cada sprite tiene fondo transparente <strong>RGBA</strong> (canales Rojo, Verde, Azul y <em>Alpha</em> de transparencia) exacto, escala nítida (<code>default_texture_filter=0</code>), contraste accesible (<strong>WCAG AA</strong>, Pautas de Accesibilidad para el Contenido Web nivel AA) y audio WAV normalizado.</p>
             </article>
           </div>
           <figure class="figure-slot">
@@ -197,6 +236,10 @@
               <span class="badge">Carril alternativo · Chat web + Generador visual</span>
               <p>Usa este prompt CRTT+L para que la IA redacte primero tu hoja de estilo uniforme antes de generar o descargar cualquier recurso.</p>
             </article>
+            <article class="ia-lane-card">
+              <span class="badge">Carril nuevo · Generadores de imagen, voz y música</span>
+              <p>Hoy puedes describir un sprite, una voz o una pista musical y recibirla en minutos. Antes de usar nada, lee el recuadro de licencias de esta fase: lo que decide si puedes publicar no es la calidad del resultado, es el plan con el que lo generaste.</p>
+            </article>
           </div>
 
           <article class="prompt-box">
@@ -204,7 +247,7 @@
               <strong>Prompt CRTT+L #1 · Definir hoja de estilo visual y audio para la IA</strong>
               <button type="button" class="btn" data-copy-target="#prompt-m4-1">Copiar prompt</button>
             </div>
-            <pre><code id="prompt-m4-1">Contexto: Necesito crear o reunir los gráficos 2D y efectos de sonido de Centinela del Faro (aventura Top-Down en Godot 4.3, resolución 960x540).
+            <pre><code id="prompt-m4-1">Contexto: Necesito crear o reunir los gráficos 2D y efectos de sonido de Centinela del Faro (aventura Top-Down en Godot 4.7, resolución 960x540).
 Rol: Actúa como director de arte y diseño sonoro para videojuegos independientes.
 Tarea: Entrega una guía de estilo con paleta exacta de 5 códigos hexadecimales, tamaños fijos en píxeles (personaje, enemigos, baldosas) y descripción de 3 prompts consistentes para generar los sprites más 3 efectos de sonido WAV.
 Tono: Práctico y en español de Colombia (es-CO).
@@ -279,9 +322,9 @@ Límites: Ocupa menos del 10 % superior de la pantalla y no ocultes botones detr
           </section>
 
           <section class="exercise-ladder" aria-labelledby="m4-ejercicios-titulo">
-            <h3 id="m4-ejercicios-titulo">Escalera de práctica en 3 niveles (A → B → C)</h3>
+            <h3 id="m4-ejercicios-titulo">Escalera de 3 ejercicios · De auditar activos a definir los tuyos</h3>
             <div class="grid-cards">
-              <article class="exercise-step">
+              <article class="exercise-step card-subtle">
                 <span class="badge">Ejercicio A · Desarmar el ejemplo</span>
                 <h4>Audita activos reales en <code>centinela-del-faro/assets/</code></h4>
                 <p>Revisa <code>assets/sprites/</code> (<code>guardiana_sheet.png</code>, <code>cristal.png</code>, <code>dron.png</code>, <code>muro_piedra.png</code>), <code>assets/audio/</code> (<code>cristal.wav</code>, <code>dano.wav</code>, <code>victoria.wav</code>) y <code>scenes/ui/hud.tscn</code> para confirmar paleta compartida, fondo transparente y nombres <code>snake_case</code>.</p>
@@ -290,7 +333,7 @@ Límites: Ocupa menos del 10 % superior de la pantalla y no ocultes botones detr
                   <p>Todos los sprites de entidades miden 32×32 (y <code>guardiana_sheet.png</code> 128×32 para 4 cuadros de 32×32), las baldosas miden 48×48, tienen canal alfa transparente, comparten la paleta Verde Salvia y van en minúsculas <code>snake_case</code>. Los 3 audios están en <code>.wav</code> corto.</p>
                 </details>
               </article>
-              <article class="exercise-step">
+              <article class="exercise-step card-subtle">
                 <span class="badge">Ejercicio B · Modificar con pistas</span>
                 <h4>Completa este prompt CRTT+L incompleto</h4>
                 <p>Pista: especifica en <strong>Tarea</strong> un nuevo sprite de cristal dorado de <code>32x32</code> y en <strong>Límites</strong> prohíbe mezclar estilos 3D o usar mayúsculas en el nombre de archivo:</p>
@@ -304,12 +347,218 @@ Límites: [Completa aquí: prohíbe renderizado 3D fotorrealista, bordes blancos
                   <p><strong>Tarea:</strong> Redacta un prompt para generar <code>cristal_dorado.png</code> (32×32 px, vista superior plana, color ámbar <code>#F59E0B</code> y borde oscuro <code>#1B2A22</code> sobre fondo transparente RGBA).<br /><strong>Límites:</strong> Prohibido estilo 3D fotorrealista, fondos blancos sin transparencia o nombres con mayúsculas.</p>
                 </details>
               </article>
-              <article class="exercise-step">
+              <article class="exercise-step card-subtle">
                 <span class="badge badge-ok">Ejercicio C · Tu segundo juego paralelo</span>
                 <h4>Define la dirección audiovisual de tu proyecto propio</h4>
                 <p>Elige 5 colores hexadecimales para tu segundo juego paralelo desde cero, fija la cuadrícula única de sprites (32x32 o 48x48) y anota qué 3 efectos cortos WAV y fuentes CC0 usarás sin mezclar estilos.</p>
               </article>
             </div>
+          </section>
+        
+            <div class="callout callout-err">
+            <h3>Antes de generar activos con IA: qué derechos te da realmente cada plan</h3>
+            <p>Esta es la parte que no aparece en ningún tutorial y es la que deja proyectos sin poder publicarse. Tres reglas que conviene aprender de una vez:</p>
+            <ul class="steps-list">
+              <li><strong>El derecho suele depender del plan que tenías cuando generaste el activo, no de cuándo lo publicas.</strong> En varias plataformas de música e imagen, lo creado con el plan gratuito queda marcado como de uso no comercial para siempre: suscribirse después no rescata esos archivos. Si piensas publicar, genera ya con el plan que te da los derechos.</li>
+              <li><strong>«Gratis» y «libre para usar» no son lo mismo.</strong> Un nivel gratuito puede permitir uso comercial pero exigir atribución visible (es el caso de las licencias tipo <strong>CC BY</strong>), o puede prohibir el uso comercial por completo. Son dos situaciones muy distintas con la misma etiqueta de «gratis».</li>
+              <li><strong>Tener licencia de uso no es ser dueño.</strong> En varios países la obra generada sin autoría humana no se registra como propiedad intelectual, y hay demandas en curso de disqueras contra plataformas de música generativa. Para un trabajo formativo no es un problema; para un juego que vas a vender, es un riesgo que debes conocer antes de construir tu identidad sonora sobre él.</li>
+            </ul>
+            <p><strong>Cómo se verifica, en orden.</strong> Entra a la página de términos de la herramienta (no a una comparación de terceros, que suelen estar escritas por el proveedor o por sitios con comisión), busca si tu plan permite uso comercial, si exige atribución y si hay límite de ingresos. Anota la respuesta con la fecha de consulta. Si no encuentras una respuesta clara, trátala como «no permitido» y busca otra fuente.</p>
+            <p><strong>Categorías y ejemplos para orientarte,</strong> con las condiciones marcadas como <code>[POR CONFIRMAR]</code> porque cambian con frecuencia: para imagen y texturas, modelos abiertos de difusión que corren en tu equipo y servicios en línea de pago; para efectos de sonido y voz, plataformas donde el plan de pago habilita el uso comercial mientras el gratuito es solo personal; para música, plataformas cuyos planes de pago otorgan licencia comercial sobre lo creado durante la suscripción. Y la alternativa que nunca te deja a medias: bancos con licencia <strong>CC0</strong> como Kenney, OpenGameArt y Freesound, donde no hay plan ni ambigüedad.</p>
+          </div>
+
+          <section class="card-subtle" data-godot-hands-on aria-labelledby="m4-manos-titulo">
+            <div class="hands-on-header">
+              <h3 id="m4-manos-titulo">Manos a la obra en Godot 4 · Cómo generar tu propio audio e integrarlo paso a paso</h3>
+              <span class="badge">10 min en Godot 4</span>
+            </div>
+            <p>No basta con saber qué es un <code>.wav</code> o un <code>.ogg</code>. Aquí tienes tres caminos para crear o conseguir tus propios sonidos y tres recetas completas para que suenen dentro de tu juego en Godot 4.</p>
+
+            <figure class="figure-slot editorial-figure">
+              <img src="img/m4-estudio-audio-arte.png" alt="Ilustración editorial de taller de audio y arte 2D con audífonos, ondas sonoras, mesa de mezcla y cuadrícula de sprites en tonos verde salvia." />
+              <figcaption>Tu taller audiovisual: genera o limpia los archivos primero y conéctalos después a los buses del motor sin ruido ni mezclas rotas.</figcaption>
+            </figure>
+
+            <figure class="figure-slot">
+              <svg role="img" aria-label="Ruta de audio en Godot 4: archivos WAV y OGG hacia AudioStreamPlayer y AudioStreamPlayer2D enrutados a los buses Efectos y Musica y finalmente al bus Master" viewBox="0 0 840 195">
+                <rect x="15" y="20" width="215" height="68" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+                <text x="30" y="45" fill="var(--accent-strong)" font-size="12" font-weight="700">efecto_cristal.wav</text>
+                <text x="30" y="63" fill="var(--text-main)" font-size="11">AudioStreamPlayer.play()</text>
+                <text x="30" y="79" fill="var(--text-muted)" font-size="10">Sonido global sin posición</text>
+
+                <rect x="15" y="105" width="215" height="68" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+                <text x="30" y="130" fill="var(--accent-strong)" font-size="12" font-weight="700">zumbido_dron.wav (Loop)</text>
+                <text x="30" y="148" fill="var(--text-main)" font-size="11">AudioStreamPlayer2D</text>
+                <text x="30" y="164" fill="var(--text-muted)" font-size="10">Max Distance = 420 px</text>
+
+                <line x1="230" y1="54" x2="295" y2="82" stroke="var(--accent)" stroke-width="2"></line>
+                <line x1="230" y1="139" x2="295" y2="104" stroke="var(--accent)" stroke-width="2"></line>
+
+                <rect x="295" y="54" width="210" height="78" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+                <text x="311" y="81" fill="var(--accent-strong)" font-size="13" font-weight="700">Bus: Efectos (0 dB)</text>
+                <text x="311" y="101" fill="var(--text-main)" font-size="11">Controla todos los SFX juntos</text>
+                <text x="311" y="119" fill="var(--text-muted)" font-size="10">default_bus_layout.tres</text>
+
+                <rect x="295" y="142" width="210" height="44" rx="8" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2"></rect>
+                <text x="311" y="162" fill="var(--warn)" font-size="12" font-weight="700">Bus: Musica (-4 dB)</text>
+                <text x="311" y="178" fill="var(--text-muted)" font-size="10">Recibe .ogg con Loop activo</text>
+
+                <line x1="505" y1="93" x2="575" y2="108" stroke="var(--ok)" stroke-width="2.5"></line>
+                <line x1="505" y1="164" x2="575" y2="128" stroke="var(--ok)" stroke-width="2.5"></line>
+
+                <rect x="575" y="68" width="250" height="92" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"></rect>
+                <text x="593" y="98" fill="var(--ok)" font-size="14" font-weight="700">Bus: Master (Salida)</text>
+                <text x="593" y="120" fill="var(--text-main)" font-size="12">AudioServer.set_bus_volume_db</text>
+                <text x="593" y="140" fill="var(--text-muted)" font-size="11">Regula volumen con 2 deslizadores</text>
+              </svg>
+              <figcaption>Diagrama práctico 4: cómo fluyen efectos y música hacia <code>default_bus_layout.tres</code> sin perder control de volumen.</figcaption>
+            </figure>
+
+            <div class="grid-cards">
+              <article class="card-subtle">
+                <h4>Vía 1 · Crea tu .wav aquí mismo (sin internet)</h4>
+                <p>Usa el <strong>Estudio Offline de Efectos .wav</strong> que tienes justo debajo: elige una acción (cristal, salto, daño, paso o victoria), ajusta tono y duración, escúchalo y descárgalo directo a <code>res://assets/audio/</code>.</p>
+              </article>
+              <article class="card-subtle">
+                <h4>Vía 2 · Herramientas gratuitas de escritorio</h4>
+                <p>Para efectos retro usa <strong>jsfxr</strong> o <strong>ChipTone</strong> (exportan <code>.wav</code>). Para grabar tu propia voz o sonidos reales y limpiarlos, usa <strong>Audacity</strong>: recorta el silencio inicial, aplica <em>Efecto → Normalizar</em> a <code>-1.0 dB</code> y exporta efectos en <code>.wav</code> y música en <code>.ogg</code>. En este proyecto también puedes correr <code>npm run generate:godot-assets</code>.</p>
+              </article>
+              <article class="card-subtle">
+                <h4>Vía 3 · Generadores con IA y bancos CC0</h4>
+                <p>Si generas música o efectos con IA, descarga en <code>.wav</code> o <code>.ogg</code>, recorta silencios y registra plan y fecha de licencia. Si prefieres cero incertidumbre legal, busca en <strong>Kenney.nl</strong>, <strong>OpenGameArt</strong> o <strong>Freesound</strong> filtrando por <strong>CC0</strong>.</p>
+              </article>
+            </div>
+
+            <section id="audio-synth-lab" class="lab-card" data-classification="síntesis determinista .wav" aria-labelledby="synth-lab-titulo">
+              <div class="lab-header">
+                <h4 id="synth-lab-titulo">Estudio Offline de Efectos .wav · Crea y descarga tu primer sonido</h4>
+                <span class="badge">100 % offline · PCM 16-bit</span>
+              </div>
+              <p>Ajusta los parámetros, escúchalo en el navegador y descárgalo en formato <code>.wav</code> con nombre <code>snake_case</code> listo para copiar a la carpeta <code>assets/audio/</code> de tu proyecto Godot.</p>
+              <div class="grid-two">
+                <div class="lab-field">
+                  <label for="synth-preset">Preajuste de acción</label>
+                  <select id="synth-preset">
+                    <option value="cristal" selected>Recoger cristal / moneda</option>
+                    <option value="salto">Salto / impulso</option>
+                    <option value="dano">Golpe / daño</option>
+                    <option value="paso">Paso ligero / clic UI</option>
+                    <option value="victoria">Baliza / objetivo cumplido</option>
+                  </select>
+                </div>
+                <div class="lab-field">
+                  <label for="synth-wave">Forma de onda</label>
+                  <select id="synth-wave">
+                    <option value="sine" selected>Senoidal (suave / cristal)</option>
+                    <option value="triangle">Triangular (cálida / retro)</option>
+                    <option value="square">Cuadrada (8-bit / interfaz)</option>
+                    <option value="sawtooth">Diente de sierra (áspera / golpe)</option>
+                  </select>
+                </div>
+                <div class="lab-field">
+                  <label for="synth-start-hz">Frecuencia inicial (Hz)</label>
+                  <input id="synth-start-hz" type="number" min="60" max="4000" value="660" />
+                </div>
+                <div class="lab-field">
+                  <label for="synth-end-hz">Frecuencia final (Hz)</label>
+                  <input id="synth-end-hz" type="number" min="60" max="4000" value="1180" />
+                </div>
+                <div class="lab-field">
+                  <label for="synth-duration">Duración (segundos)</label>
+                  <input id="synth-duration" type="number" min="0.05" max="2.0" step="0.01" value="0.22" />
+                </div>
+                <div class="lab-field">
+                  <label for="synth-volume">Volumen normalizado (0.05–1.0)</label>
+                  <input id="synth-volume" type="number" min="0.05" max="1.0" step="0.05" value="0.45" />
+                </div>
+              </div>
+              <div class="lab-field">
+                <label for="synth-filename">Nombre del archivo en <code>res://assets/audio/</code></label>
+                <input id="synth-filename" type="text" value="efecto_cristal.wav" />
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" id="synth-play">Escuchar efecto</button>
+                <button type="button" class="btn" id="synth-download">Descargar .wav para Godot</button>
+                <button type="button" class="btn" id="synth-bad">Probar inválido</button>
+                <button type="button" class="btn" id="synth-empty">Probar vacío</button>
+                <button type="button" class="btn" id="synth-reset">Reiniciar</button>
+              </div>
+              <div class="lab-result" data-synth-output data-state="reset" role="status">
+                <strong data-lab-title>Estudio de audio reiniciado</strong>
+                <p data-lab-message>Elige un tipo de efecto, escucha la vista previa y descarga tu archivo .wav listo para res://assets/audio/.</p>
+                <pre><code id="synth-godot-snippet"></code></pre>
+              </div>
+            </section>
+
+            <h4>Cómo agregar tu audio en Godot 4 · 3 ejemplos paso a paso</h4>
+            <div class="grid-cards">
+              <article class="card-subtle">
+                <h5>Ejemplo 1 · Efecto puntual (<code>AudioStreamPlayer</code>)</h5>
+                <ol class="steps-list">
+                  <li>Copia tu archivo (ej. <code>efecto_cristal.wav</code>) dentro de <code>assets/audio/</code> en tu proyecto. Godot lo importa solo y aparece en <strong>FileSystem</strong>.</li>
+                  <li>Abre la escena de tu nivel (por ejemplo <code>zona_muelle.tscn</code>), selecciona el nodo raíz y presiona <strong>+</strong> para añadir un nodo <code>AudioStreamPlayer</code>. Cámbiale el nombre a <code>AudioCristal</code>.</li>
+                  <li>En el <strong>Inspector</strong>, arrastra <code>efecto_cristal.wav</code> al campo <strong>Stream</strong> y cambia <strong>Bus</strong> a <code>Efectos</code> (ya viene creado en <code>default_bus_layout.tres</code>).</li>
+                  <li>Dispara el sonido en el script del nivel con <code>.play()</code> justo cuando ocurre el evento (como hace <code>centinela-del-faro/scripts/nivel_base.gd</code>).</li>
+                </ol>
+                <pre><code>@onready var _audio_cristal: AudioStreamPlayer = $AudioCristal
+
+func _al_recolectar_cristal(valor: int) -&gt; void:
+	if _audio_cristal != null:
+		_audio_cristal.play()</code></pre>
+              </article>
+
+              <article class="card-subtle">
+                <h5>Ejemplo 2 · Sonido posicional (<code>AudioStreamPlayer2D</code>)</h5>
+                <ol class="steps-list">
+                  <li>Abre la escena de un enemigo o baliza (ej. <code>dron_patrulla.tscn</code>) y añade un hijo <code>AudioStreamPlayer2D</code> llamado <code>ZumbidoDron</code>.</li>
+                  <li>En <strong>FileSystem</strong>, selecciona el <code>.wav</code> de zumbido, abre la pestaña <strong>Importar</strong>, marca <strong>Loop Mode → Forward</strong> y presiona <strong>Reimportar</strong>.</li>
+                  <li>Arrastra el audio al campo <strong>Stream</strong> de <code>ZumbidoDron</code>, activa <strong>Autoplay</strong>, fija <strong>Max Distance</strong> en <code>420</code> y asigna <strong>Bus = Efectos</strong>.</li>
+                  <li>Presiona <kbd>F5</kbd>: al acercarte al dron se oirá más fuerte y hacia el parlante izquierdo o derecho según su posición.</li>
+                </ol>
+                <pre><code># Ajuste dinámico de tono según alerta del enemigo
+@onready var _zumbido: AudioStreamPlayer2D = $ZumbidoDron
+
+func actualizar_sonido_alerta(en_persecucion: bool) -&gt; void:
+	_zumbido.pitch_scale = 1.25 if en_persecucion else 1.0</code></pre>
+              </article>
+
+              <article class="card-subtle">
+                <h5>Ejemplo 3 · Música en bucle (<code>.ogg</code>) y control por Buses</h5>
+                <ol class="steps-list">
+                  <li>Guarda tu pista ambiental en <code>res://assets/audio/musica_faro.ogg</code>. Selecciónala en <strong>FileSystem</strong>, abre la pestaña <strong>Importar</strong>, activa <strong>Loop</strong> y presiona <strong>Reimportar</strong>.</li>
+                  <li>Abre el panel inferior <strong>Audio</strong> del editor: verás los buses <code>Master</code>, <code>Musica</code> y <code>Efectos</code> definidos en <code>default_bus_layout.tres</code>.</li>
+                  <li>Añade un <code>AudioStreamPlayer</code> llamado <code>MusicaFondo</code> (en tu escena principal o en el Autoload), asigna el <code>.ogg</code> en <strong>Stream</strong>, activa <strong>Autoplay</strong> y pon <strong>Bus = Musica</strong>.</li>
+                  <li>Desde un menú de opciones puedes subir o bajar música y efectos sin tocar cada nodo.</li>
+                </ol>
+                <pre><code># Ajusta volumen de un bus (0.0 a 1.0) usando escala de decibelios
+func fijar_volumen_musica(porcentaje: float) -&gt; void:
+	var indice_bus: int = AudioServer.get_bus_index("Musica")
+	var lineal: float = clampf(porcentaje, 0.001, 1.0)
+	AudioServer.set_bus_volume_db(indice_bus, linear_to_db(lineal))</code></pre>
+              </article>
+            </div>
+
+            <article class="prompt-box">
+              <div class="prompt-box-header">
+                <strong>Prompt CRTT+L #3 · Conectar tus propios sonidos y buses en Godot 4 con IA</strong>
+                <button type="button" class="btn" data-copy-target="#prompt-m4-3">Copiar prompt</button>
+              </div>
+              <pre><code id="prompt-m4-3">Contexto: Trabajo en Godot 4.7 con default_bus_layout.tres (buses Master, Musica y Efectos) y acabo de guardar mis archivos en res://assets/audio/ (efecto_cristal.wav, efecto_dano.wav y musica_fondo.ogg).
+Rol: Actúa como ingeniero de audio e integrador de GDScript 4.
+Tarea: Indica los pasos exactos en el Inspector para asignar cada nodo AudioStreamPlayer / AudioStreamPlayer2D al bus correcto y escribe el código GDScript 4 para disparar los efectos por señal y regular el volumen de Musica y Efectos con AudioServer.
+Tono: Didáctico, paso a paso y en español de Colombia (es-CO).
+Límites: Usa sintaxis exclusiva de Godot 4 (@onready, linear_to_db), no uses volume_db = 0 para silenciar y valida que los nodos existan antes de llamar .play().</code></pre>
+            </article>
+
+            <details class="accordion-card">
+              <summary>Mini-receta en Godot 4 · Cómo importar un sprite animado (<code>AnimatedSprite2D</code>) y actualizar el HUD (<code>CanvasLayer</code>)</summary>
+              <ol class="steps-list">
+                <li><strong>Texturas pixeladas sin borrosidad:</strong> en <em>Proyecto → Configuración del proyecto → Renderizado → Texturas</em> deja <code>Default Texture Filter = Nearest</code> (en <code>project.godot</code> ya está en <code>0</code>).</li>
+                <li><strong>Hoja de animación (Spritesheet):</strong> en tu escena del jugador añade <code>AnimatedSprite2D</code>, en <strong>Sprite Frames</strong> crea <em>Nuevo SpriteFrames</em>, Presiona el icono de cuadrícula (<em>Añadir fotogramas desde hoja</em>), selecciona <code>guardiana_sheet.png</code> con <code>4</code> columnas horizontales y <code>1</code> fila, y asigna los cuadros a las animaciones <code>reposo</code> y <code>caminar</code>.</li>
+                <li><strong>HUD conectado por señal:</strong> en <code>hud.tscn</code> usa un nodo raíz <code>CanvasLayer</code>, un contenedor horizontal arriba con un <code>Label</code> llamado <code>EtiquetaCristales</code>, y conéctalo a la señal <code>estado_actualizado</code> de <code>EstadoJuego</code> para que cambie solo cuando el jugador recoja un cristal.</li>
+              </ol>
+              <p><strong>Comprobación con F5:</strong> corre el juego, muévete para verificar la transición de animación sin bordes borrosos, recoge un cristal y confirma que suena <code>Efectos</code> mientras sube el contador del HUD.</p>
+            </details>
           </section>
         </div>
 
@@ -319,7 +568,7 @@ Límites: [Completa aquí: prohíbe renderizado 3D fotorrealista, bordes blancos
             <li class="checklist-item"><input type="checkbox" id="chk-m4-v" data-vera-check="m4-v" /><label for="chk-m4-v"><strong>V · Verificar:</strong> Confirmaste la licencia libre (CC0 / propia) de cada imagen y sonido.</label></li>
             <li class="checklist-item"><input type="checkbox" id="chk-m4-e" data-vera-check="m4-e" /><label for="chk-m4-e"><strong>E · Examinar:</strong> Probaste los cuatro estados del Simulador 4 (coherente, inconsistente, vacío y reinicio).</label></li>
             <li class="checklist-item"><input type="checkbox" id="chk-m4-r" data-vera-check="m4-r" /><label for="chk-m4-r"><strong>R · Revisar:</strong> Revisaste que todos los archivos tengan nombres en minúsculas <code>snake_case</code> y fondo transparente.</label></li>
-            <li class="checklist-item"><input type="checkbox" id="chk-m4-a" data-vera-check="m4-a" /><label for="chk-m4-a"><strong>A · Atribuir:</strong> Documentaste tu paleta y origen de activos en la estación H04.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m4-a" data-vera-check="m4-a" /><label for="chk-m4-a"><strong>A · Atribuir:</strong> Documentaste tu paleta y, para cada activo, su origen, su licencia, el plan con el que lo generaste si vino de una IA y la fecha en que consultaste esas condiciones, en la estación H04.</label></li>
           </ul>
 
           <div class="evidence-station" data-evidence-station="H04">
@@ -330,7 +579,7 @@ Límites: [Completa aquí: prohíbe renderizado 3D fotorrealista, bordes blancos
             </div>
             <div class="btn-row">
               <button type="button" class="btn" data-evidence-save>Guardar en Portafolio</button>
-              <span data-evidence-status></span>
+              <span data-evidence-status role="status"></span>
             </div>
           </div>
 
@@ -339,6 +588,12 @@ Límites: [Completa aquí: prohíbe renderizado 3D fotorrealista, bordes blancos
             <a class="btn btn-primary" href="modulo-5-entorno-ia-git.html">Continuar al Módulo 5 · Entorno Godot 4, Git e IA →</a>
           </div>
         </div>
+      </section>
+
+      <section class="card" data-comprender-mejor aria-label="Para comprender mejor">
+        <h2>Para comprender mejor</h2>
+        <p>El arte y el audio son el uniforme de un equipo: cada pieza puede ser bonita, pero si no combinan, el equipo no se reconoce. La paleta, la cuadrícula y el estilo sonoro son el reglamento del uniforme.</p>
+        <div class="callout callout-ok"><strong>¿Cómo sé que lo hice bien?</strong><p>Si pones todos tus sprites juntos en una misma escena y ninguno parece de otro juego, y cada activo tiene origen y licencia anotados, la dirección es coherente.</p></div>
       </section>
 
       <footer class="portal-footer">
@@ -350,6 +605,7 @@ Límites: [Completa aquí: prohíbe renderizado 3D fotorrealista, bordes blancos
 
   <script defer src="devbrain-prose.js" data-devbrain-prose-runtime></script>
   <script defer src="js/data/guide-catalog.js"></script>
+  <script defer src="js/registro-entregables.js"></script>
   <script defer src="js/core/store.js"></script>
   <script defer src="js/core/simulators-foundation.js"></script>
   <script defer src="js/core/simulators-production.js"></script>
@@ -358,7 +614,9 @@ Límites: [Completa aquí: prohíbe renderizado 3D fotorrealista, bordes blancos
   <script defer src="js/ui/portal-ui.js"></script>
   <script defer src="js/ui/labs-ui.js"></script>
   <script defer src="js/core/simulators-visual.js"></script>
+  <script defer src="js/core/audio-synth.js"></script>
   <script defer src="js/ui/visual-labs-ui.js"></script>
+  <script defer src="js/ui/audio-synth-ui.js"></script>
   <script defer src="js/ui/quiz-ui.js"></script>
 </body>
 </html>
