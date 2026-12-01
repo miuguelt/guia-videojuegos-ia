@@ -153,6 +153,7 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
   gap: 1rem;
+  min-inline-size: 0;
 }
 
 .grid-two,

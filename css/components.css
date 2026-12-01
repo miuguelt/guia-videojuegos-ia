@@ -145,6 +145,7 @@ textarea:focus-visible {
   gap: 0.45rem;
   border-bottom: 1px solid var(--border);
   padding-bottom: 0.75rem;
+  min-inline-size: 0;
 }
 
 .phase-tab {
@@ -169,6 +170,7 @@ textarea:focus-visible {
 
 .phase-panel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
 }
 
@@ -413,7 +415,9 @@ details.accordion-card {
   border-radius: var(--radius-md);
   padding: 0.85rem 1rem;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
+  min-inline-size: 0;
 }
 
 details.accordion-card > summary {
