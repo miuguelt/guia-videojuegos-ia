@@ -100,6 +100,22 @@ test('descubre páginas mantenidas e ignora dependencias y carpetas generadas', 
   }
 });
 
+test('un manifiesto anidado malformado no oculta Vite configurado en la raíz', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'text-layout-malformed-vite-'));
+  try {
+    const app = path.join(root, '_projects', 'app');
+    const page = path.join(app, 'index.html');
+    fs.mkdirSync(app, { recursive: true });
+    fs.writeFileSync(path.join(root, 'package.json'), JSON.stringify({ devDependencies: { vite: '^6.0.0' } }));
+    fs.writeFileSync(path.join(app, 'package.json'), '{"dependencies":');
+    fs.writeFileSync(page, '<!doctype html><html><script type="module" src="/src/main.js"></script></html>');
+
+    assert.deepEqual(discoverIndexPages(root), []);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test('resuelve recursos locales de prosa en plantillas Flask sin iniciar el servidor', async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'text-layout-template-assets-'));
   try {
@@ -136,6 +152,48 @@ test('resuelve recursos locales de prosa en plantillas Flask sin iniciar el serv
     assert.deepEqual(resolveTemplateAssets(ordinaryPage, root), { styles: [], scripts: [] });
     fs.writeFileSync(page, `<link data-devbrain-prose href="{{ url_for('static', filename='css/missing.css') }}">`);
     assert.deepEqual(resolveTemplateAssets(page, root), { styles: [], scripts: [] });
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('resuelve recursos marcados desde public de Vite y rutas locales con query o hash', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'text-layout-vite-public-'));
+  try {
+    const app = path.join(root, '_projects', 'vite-app');
+    const page = path.join(app, 'src', 'pages', 'index.html');
+    const publicCss = path.join(app, 'public', 'devbrain-prose.css');
+    const publicJs = path.join(app, 'public', 'devbrain-prose.js');
+    const rootFallback = path.join(root, 'fallback.css');
+    const localCss = path.join(path.dirname(page), 'local.css');
+    const localJs = path.join(path.dirname(page), 'local.js');
+    fs.mkdirSync(path.dirname(page), { recursive: true });
+    fs.mkdirSync(path.dirname(publicCss), { recursive: true });
+    fs.writeFileSync(path.join(app, 'package.json'), JSON.stringify({ devDependencies: { vite: '^6.0.0' } }));
+    fs.writeFileSync(publicCss, '/* public stylesheet */');
+    fs.writeFileSync(publicJs, '/* public runtime */');
+    fs.writeFileSync(rootFallback, '/* workspace fallback */');
+    fs.writeFileSync(localCss, '/* local stylesheet */');
+    fs.writeFileSync(localJs, '/* local runtime */');
+    fs.writeFileSync(page, [
+      '<link rel="stylesheet" data-devbrain-prose href="/devbrain-prose.css?v=1">',
+      '<script data-devbrain-prose-runtime src="/devbrain-prose.js#runtime"></script>',
+      '<link rel="stylesheet" data-devbrain-prose href="/fallback.css">',
+      '<link rel="stylesheet" data-devbrain-prose href="local.css?v=1">',
+      '<script data-devbrain-prose-runtime src="local.js#runtime"></script>',
+      '<link rel="stylesheet" data-devbrain-prose href="">',
+      '<script data-devbrain-prose-runtime></script>',
+      '<link rel="stylesheet" data-devbrain-prose href="missing.css">'
+    ].join('\n'));
+
+    const assets = resolveTemplateAssets(page, root);
+    assert.deepEqual(assets.styles.map(item => item.path), [publicCss, rootFallback, localCss]);
+    assert.deepEqual(assets.scripts.map(item => item.path), [publicJs, localJs]);
+    assert.deepEqual(assets.styles.map(item => item.content), [
+      '/* public stylesheet */',
+      '/* workspace fallback */',
+      '/* local stylesheet */'
+    ]);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
