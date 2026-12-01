@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Guion de clase para instructores que acompañan la guía de creación de videojuegos con IA: secuencia de los 11 módulos, hitos de evidencia y rutina de sesión." />
   <title>Guía del Docente · Acompañante Paso a Paso para Enseñar Videojuegos e IA</title>
   <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
   <link rel="stylesheet" href="css/tokens.css" />
@@ -33,6 +34,8 @@
         <ul class="sidebar-nav">
           <li><a class="sidebar-link" href="index.html"><span>Inicio · Ruta Completa</span></a></li>
           <li><a class="sidebar-link" href="primeros-pasos-godot.html"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="tu-segundo-juego.html"><span>Tu Segundo Juego</span></a></li>
+          <li><a class="sidebar-link" href="ruta-profesional.html"><span>Ruta Profesional</span></a></li>
           <li><a class="sidebar-link is-active" href="guia-docente.html" aria-current="page"><span>Guía del Docente</span></a></li>
           <li><a class="sidebar-link" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
@@ -59,6 +62,7 @@
         <div class="callout">
           <strong>Regla de oro antes de cada clase (20 minutos):</strong> Lea la Fase 1 del módulo del día, ejecute los 4 estados de su simulador (válido, inválido, vacío y reinicio) y tenga abierto <code>centinela-del-faro/</code> con <code>.\abrir-en-godot.ps1 -Play</code> para mostrar el resultado primero.
         </div>
+              <p class="badge">Material revisado en noviembre de 2026 · Verificado con Godot Engine 4.7 y Blender 5.3 · Las condiciones de licencia y los precios de las herramientas de IA cambian: confírmalos en la página oficial de cada una antes de publicar.</p>
       </section>
 
       <section class="card" aria-labelledby="flujo-docente-titulo">
@@ -70,17 +74,25 @@
         <ol class="steps-list">
           <li><strong>Preparación rápida (20 min antes):</strong> abra el módulo correspondiente y verifique qué ejemplo funciona ya en <code>centinela-del-faro/</code>.</li>
           <li><strong>Apertura en aula (15 min):</strong> muestre primero qué problema web se parece al tema del día y pruebe el simulador (y su vista visual en Canvas si aplica) frente al grupo.</li>
-          <li><strong>Práctica guiada con IA en 3 escalones (60–90 min):</strong> en la Fase 3 de cada módulo, guíe al grupo por la escalera de ejercicios <strong>A</strong> (desarmar <code>centinela-del-faro/</code>), <strong>B</strong> (completar un prompt <strong>CRTT+L</strong> guiado) y <strong>C</strong> (avanzar en su segundo juego propio paralelo), haciendo un <em>commit</em> previo en Git.</li>
+          <li><strong>Práctica guiada con IA en 3 escalones (60–90 min):</strong> en la Fase 3 de cada módulo, guíe al grupo por la escalera de ejercicios <strong>A</strong> (desarmar <code>centinela-del-faro/</code>), <strong>B</strong> (completar un prompt <strong>CRTT+L</strong> guiado) y <strong>C</strong> (avanzar en su segundo juego propio paralelo, cuya ruta completa está en <a href="tu-segundo-juego.html">Tu Segundo Juego</a>), haciendo un <em>commit</em> previo en Git.</li>
           <li><strong>Cierre V.E.R.A. (15 min):</strong> revise en pantalla que el juego corra con <code>F5</code> sin errores en consola y que el aprendiz guarde su nota en la estación del <strong>Portafolio de Evidencias</strong>.</li>
         </ol>
+
+        <div class="callout callout-warn">
+          <strong>Lo que cambia en el Módulo 6: el aprendiz construye, no lee.</strong>
+          <p>El Módulo 6 ocupa <strong>6 horas</strong> y es el único donde la clase no avanza por lectura. Cada aprendiz construye en <em>su propia carpeta</em>, partiendo de <code class="tech-value">plantilla-juego-propio/</code> o creando el proyecto a mano, y <code class="tech-value">centinela-del-faro/</code> se queda cerrada mientras intentan cada hito. Su papel ahí es sostener esa regla: en el momento en que el grupo tiene la solución al lado, la sesión se convierte en copiar archivos y el Módulo 7 se vuelve imposible, porque nadie puede depurar lo que no armó.</p>
+          <p><strong>El Hito 0 decide la clase.</strong> No es trámite: son el proyecto, las 6 acciones del Mapa de Entrada y los 5 nombres de capas. Si alguien lo omite, su jugador del Hito 2 no se moverá y <em>no verá ningún error en rojo</em>. Dedique los primeros 20 minutos a comprobar, uno por uno, que el <em>Mapa de entrada</em> muestra las seis acciones con teclas asignadas. Le ahorra la mitad de las consultas del día.</p>
+          <p><strong>Cada hito trae su propia comprobación</strong> («Comprueba antes de seguir»), con lo que debe verse, el fallo más probable y qué verifica la suite automática. Úselas como ritmo de la sesión: nadie pasa de hito sin que usted o un compañero haya visto ocurrir el criterio. Un hito a medias reaparece tres hitos después como un fallo que nadie puede ubicar.</p>
+        </div>
+
         <div class="callout">
-          <strong>Sobre la ruta en 2 tramos:</strong> Los 11 módulos (30 horas sugeridas) forman el <strong>Tramo 1 (tronco común en Godot 4 + Game Design)</strong>. Si un grupo quiere profundizar después en duelos sin servidor central o activos verificables, puede continuar de forma opcional con el <a href="../guia-blockchain-videojuego-ia/index.html">Tramo 2 · Videojuegos Web3 con IA</a>.
+          <strong>Sobre la ruta en 2 tramos:</strong> Los 11 módulos (33 horas sugeridas) forman el <strong>Tramo 1 (tronco común en Godot 4 + Game Design)</strong>. Si un grupo quiere profundizar después en duelos sin servidor central o activos verificables, puede continuar de forma opcional con el <a href="../guia-blockchain-videojuego-ia/index.html">Tramo 2 · Videojuegos Web3 con IA</a>.
         </div>
       </section>
 
       <section class="card" aria-labelledby="orden-sesiones-titulo">
         <h2 id="orden-sesiones-titulo">Orden recomendado de apertura y guion por módulo (M1–M11)</h2>
-        <p>Siga este orden en clase. Note que los módulos <strong>10 (Multijugador)</strong> y <strong>11 (IA de Enemigos)</strong> se ubican justo antes del cierre de <strong>Módulo 9 (Publicación y Transferencia)</strong> si el curso dura 30 horas completas.</p>
+        <p>Siga este orden en clase. Note que los módulos <strong>10 (Multijugador)</strong> y <strong>11 (IA de Enemigos)</strong> se ubican justo antes del cierre de <strong>Módulo 9 (Publicación y Transferencia)</strong> si el curso dura 33 horas completas.</p>
         <div class="table-scroll">
           <table>
             <thead>
@@ -98,26 +110,26 @@
                 <td><a href="modulo-1-del-crud-al-gameloop.html">Módulo 1 · Game Loop</a></td>
                 <td>HTTP responde bajo demanda; un juego recalcula el mundo 60 veces por segundo con <code>delta</code>.</td>
                 <td>¿Por qué un personaje sin <code>delta</code> corre distinto en un monitor de 60 Hz y en uno de 144 Hz?</td>
-                <td>Confundir FPS con velocidad: use los dos botones del Simulador 1 para verlo al instante.</td>
+                <td>Confundir FPS (cuadros por segundo) con velocidad: use los dos botones del Simulador 1 para verlo al instante.</td>
               </tr>
               <tr>
                 <td>2</td>
                 <td><a href="modulo-2-motores-mercado.html">Módulo 2 · 8 Motores</a></td>
                 <td>Por qué elegimos Godot 4 para aprender con IA (archivos en texto plano y bajo peso).</td>
                 <td>¿Qué motor elegirían para un juego web liviano frente a uno 3D pesado?</td>
-                <td>Querer instalar Unreal Engine en portátiles sin GPU dedicada: valide en el Simulador 2.</td>
+                <td>Querer instalar Unreal Engine en portátiles sin GPU (tarjeta gráfica) dedicada: valide en el Simulador 2.</td>
               </tr>
               <tr>
                 <td>3</td>
                 <td><a href="modulo-3-gdd-vertical-slice.html">Módulo 3 · GDD y Alcance</a></td>
-                <td>Todo juego empieza con 1 sola página de reglas y 1–2 niveles probables.</td>
+                <td>Todo juego empieza con un GDD (Documento de Diseño de Videojuego) de 1 sola página y 1–2 niveles probables.</td>
                 <td>¿Cuál es la condición exacta de victoria y derrota en su idea?</td>
-                <td>Pedir "un mundo abierto RPG con 20 niveles": use el Simulador 3 para rechazar el exceso.</td>
+                <td>Pedir "un mundo abierto RPG (juego de rol) con 20 niveles": use el Simulador 3 para rechazar el exceso.</td>
               </tr>
               <tr>
                 <td>4</td>
                 <td><a href="modulo-4-arte-ui-audio.html">Módulo 4 · Arte y Audio</a></td>
-                <td>Coherencia visual y licencias CC0 frente a mezclar estilos incompatibles.</td>
+                <td>Coherencia visual y licencias CC0 (dominio público) frente a mezclar estilos incompatibles.</td>
                 <td>¿Cómo saben si un sprite gratuito se puede publicar sin conflicto legal?</td>
                 <td>Descargar imágenes con marcas o fondos blancos: revise los bancos sugeridos y la guía de licencias.</td>
               </tr>
@@ -131,9 +143,9 @@
               <tr>
                 <td>6</td>
                 <td><a href="modulo-6-construccion-centinela.html">Módulo 6 · Centinela del Faro</a></td>
-                <td>Construcción en 8 micro-hitos y comunicación hacia arriba mediante señales.</td>
-                <td>¿Por qué el cristal emite una señal en lugar de buscar el HUD con una ruta fija?</td>
-                <td>Rutas nulas al cambiar de escena: abra <code>centinela-del-faro/</code> y muestre el esquema de señales.</td>
+                <td>Hito 0 de proyecto y entrada, más 8 micro-hitos construidos por cada aprendiz en su propia carpeta, con comunicación hacia arriba mediante señales. 6 horas.</td>
+                <td>¿Por qué el cristal emite una señal en lugar de buscar el HUD (interfaz fija en pantalla) con una ruta fija?</td>
+                <td>El jugador no se mueve y no hay error en rojo: casi siempre faltan las acciones del Mapa de Entrada del Hito 0. Compruébelas antes de revisar código.</td>
               </tr>
               <tr>
                 <td>7</td>
@@ -154,7 +166,7 @@
                 <td><a href="modulo-10-multijugador-red.html">Módulo 10 · Multijugador en Red</a></td>
                 <td>Igual que en APIs web, el servidor valida reglas y el cliente solo propone entradas.</td>
                 <td>¿Qué trampa ocurriría si cada jugador informara sus propias vidas restantes?</td>
-                <td>Saturar la red enviando 120 veces por segundo: calibre 20 Hz en el Simulador 10.</td>
+                <td>Saturar la red enviando 120 veces por segundo: calibre 20 Hz (20 actualizaciones por segundo) en el Simulador 10.</td>
               </tr>
               <tr>
                 <td>10</td>
@@ -182,7 +194,7 @@
           <ol class="steps-list">
             <li>Pida al aprendiz copiar el error exacto o describir la escena y el nodo involucrado.</li>
             <li>Consulte primero <a href="glosario.html">Glosario y Errores Comunes</a> para ver si ya está documentado.</li>
-            <li>Construyan juntos un prompt <strong>CRTT+L</strong> especificando <code>Godot 4.3</code> y el archivo exacto.</li>
+            <li>Construyan juntos un prompt <strong>CRTT+L</strong> especificando <code>Godot 4.7</code> y el archivo exacto.</li>
             <li>Apliquen <strong>V.E.R.A.</strong> antes de aceptar la respuesta: comprueben en la documentación oficial o con <code>F5</code> si el método existe y funciona.</li>
           </ol>
         </div>

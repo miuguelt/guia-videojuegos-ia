@@ -11,11 +11,14 @@ const store = require("../js/core/store.js");
 const simFnd = require("../js/core/simulators-foundation.js");
 const simPrd = require("../js/core/simulators-production.js");
 const simScl = require("../js/core/simulators-scale.js");
+const simExtra = require("../js/core/simulators-visual-extra.js");
 const simVis = require("../js/core/simulators-visual.js");
 const miniEngine = require("../js/core/mini-centinela-engine.js");
 const quizEngine = require("../js/core/quiz-engine.js");
 const zipBundle = require("../js/core/zip-bundle.js");
 const centinelaBundle = require("../js/data/centinela-bundle.js");
+const plantillaBundle = require("../js/data/plantilla-bundle.js");
+const audioSynth = require("../js/core/audio-synth.js");
 const assetLib = require("../tools/godot-asset-lib.cjs");
 
 const ROOT_DIR = path.resolve(import.meta.dirname, "..");
@@ -275,17 +278,91 @@ test("5. Simuladores 7-9 cubren los 4 estados deterministas (valido, invalido, v
     "valido"
   );
 
+  // --- Simulador 8: traductor 2D -> 3D y presupuesto de fotograma ---
   assert.equal(simScl.evaluate2dTo3dLab({}, "reset").status, "reset");
   assert.equal(simScl.evaluate2dTo3dLab({}, "eval").status, "vacio");
   assert.equal(simScl.evaluate2dTo3dLab(null, "eval").status, "vacio");
+
+  // Un campo del formulario en blanco pide completar; un campo ausente en la
+  // llamada usa el valor por omision del curso y sigue evaluando.
   assert.equal(
-    simScl.evaluate2dTo3dLab({ modelFormat: "blend", polyCountK: 400, dynamicLights: 12 }, "eval").status,
+    simScl.evaluate2dTo3dLab({ modelFormat: "glb", polyCountK: 42, dynamicLights: 2, drawCalls: "" }, "eval").status,
+    "vacio"
+  );
+  assert.equal(
+    simScl.evaluate2dTo3dLab({ modelFormat: "glb", polyCountK: 42, dynamicLights: 2, uniqueMaterials: null }, "eval").status,
+    "vacio"
+  );
+  const m8PorOmision = simScl.evaluate2dTo3dLab({ modelFormat: "glb", polyCountK: 42, dynamicLights: 2 }, "eval");
+  assert.equal(m8PorOmision.status, "valido");
+  assert.match(m8PorOmision.extra, /Portátil estándar/);
+  assert.match(m8PorOmision.extra, /NavigationAgent2D -> NavigationAgent3D/);
+
+  // La plataforma objetivo decide los umbrales: no hay una sola cifra valida.
+  assert.equal(
+    simScl.evaluate2dTo3dLab({ modelFormat: "glb", polyCountK: 42, dynamicLights: 2, targetPlatform: "consola" }, "eval").status,
+    "invalido"
+  );
+  assert.deepEqual(Object.keys(simScl.PLATFORM_BUDGETS), ["pc", "laptop", "web"]);
+  assert.equal(simScl.frameBudgetMs(60), 16.7);
+  // En es-CO el separador decimal es la coma.
+  assert.equal(simScl.conComa(16.7), "16,7");
+  assert.equal(simScl.conComa(12), "12");
+  assert.equal(simScl.frameBudgetMs(120), 8.3);
+
+  // Cada motivo de rechazo por separado.
+  const m8Motivos = [
+    [{ modelFormat: "blend", polyCountK: 42, dynamicLights: 2 }, /glTF 2\.0/],
+    [{ modelFormat: "glb", polyCountK: 400, dynamicLights: 2 }, /triángulos entre 1k y 150k/],
+    [{ modelFormat: "glb", polyCountK: 42, dynamicLights: 9 }, /luz\(ces\) con sombra/],
+    [{ modelFormat: "glb", polyCountK: 42, dynamicLights: 2, drawCalls: 5000 }, /llamadas de dibujo a 800/],
+    [{ modelFormat: "glb", polyCountK: 42, dynamicLights: 2, uniqueMaterials: 400 }, /materiales únicos a 60/]
+  ];
+  for (const [entrada, patron] of m8Motivos) {
+    const r = simScl.evaluate2dTo3dLab(entrada, "eval");
+    assert.equal(r.status, "invalido");
+    assert.match(r.message, patron);
+    assert.equal(r.extra, "");
+  }
+
+  // Respetar cada limite por separado no garantiza que la escena quepa:
+  // con dos luces con sombra el motor recorre la geometria tres veces.
+  const m8Agotado = simScl.evaluate2dTo3dLab(
+    { modelFormat: "glb", polyCountK: 150, dynamicLights: 2, drawCalls: 800, uniqueMaterials: 20, targetPlatform: "laptop" },
+    "eval"
+  );
+  assert.equal(m8Agotado.status, "invalido");
+  assert.match(m8Agotado.title, /agota el fotograma/);
+  assert.match(m8Agotado.extra, /1 base \+ 2 de sombra = 3/);
+
+  // El mismo contenido con una sola luz con sombra si cabe.
+  const m8UnaLuz = simScl.evaluate2dTo3dLab(
+    { modelFormat: "glb", polyCountK: 150, dynamicLights: 1, drawCalls: 800, uniqueMaterials: 20, targetPlatform: "laptop" },
+    "eval"
+  );
+  assert.equal(m8UnaLuz.status, "valido");
+  assert.ok(m8UnaLuz.extra.includes("Margen libre"));
+
+  // Web es la plataforma mas estrecha y PC la mas holgada.
+  assert.equal(
+    simScl.evaluate2dTo3dLab({ modelFormat: "glb", polyCountK: 120, dynamicLights: 1, drawCalls: 300, uniqueMaterials: 10, targetPlatform: "web" }, "eval").status,
     "invalido"
   );
   assert.equal(
-    simScl.evaluate2dTo3dLab({ modelFormat: "glb", polyCountK: 42, dynamicLights: 2 }, "eval").status,
+    simScl.evaluate2dTo3dLab({ modelFormat: "glb", polyCountK: 120, dynamicLights: 1, drawCalls: 300, uniqueMaterials: 10, targetPlatform: "pc" }, "eval").status,
     "valido"
   );
+
+  // El reparto del fotograma crece con los pases de sombra, no linealmente con las luces.
+  const budgetLaptop = simScl.PLATFORM_BUDGETS.laptop;
+  const costeSinSombra = simScl.estimateFrameCost(budgetLaptop, 100, 400, 0);
+  const costeUnaSombra = simScl.estimateFrameCost(budgetLaptop, 100, 400, 1);
+  assert.equal(costeSinSombra.passes, 1);
+  assert.equal(costeUnaSombra.passes, 2);
+  // Un pase de sombra duplica el recorrido de la geometria y de las draw calls.
+  assert.ok(Math.abs(costeUnaSombra.total - costeSinSombra.total * 2) < 0.11);
+  assert.equal(costeSinSombra.available, 16.7);
+  assert.ok(costeSinSombra.headroom > costeUnaSombra.headroom);
 
   assert.equal(simScl.evaluateTransferPublishLab({}, "reset").status, "reset");
   assert.equal(simScl.evaluateTransferPublishLab({}, "eval").status, "vacio");
@@ -356,10 +433,12 @@ test("5. Simuladores 7-9 cubren los 4 estados deterministas (valido, invalido, v
   );
 });
 
-test("6. Integridad de las 15 páginas HTML, ilustraciones SVG, manifest/registry, cero setTimeout y cero dossier", () => {
+test("6. Integridad de las 17 páginas HTML, ilustraciones SVG, manifest/registry, cero setTimeout y cero dossier", () => {
   const htmlFiles = [
     "index.html",
     "primeros-pasos-godot.html",
+    "tu-segundo-juego.html",
+    "ruta-profesional.html",
     "guia-docente.html",
     "glosario.html",
     ...catalog.MODULES.map((m) => m.file)
@@ -414,7 +493,9 @@ test("6. Integridad de las 15 páginas HTML, ilustraciones SVG, manifest/registr
     "js/data/centinela-bundle.js",
     "js/ui/portal-ui.js",
     "js/ui/labs-ui.js",
+    "js/core/simulators-visual-extra.js",
     "js/ui/visual-labs-ui.js",
+    "js/ui/visual-labs-extra-ui.js",
     "js/ui/mini-centinela-ui.js",
     "js/ui/quiz-ui.js"
   ]) {
@@ -440,10 +521,12 @@ test("7. Registro UMD offline en contexto navegador y generador determinista de 
     "js/core/simulators-production.js",
     "js/core/simulators-scale.js",
     "js/core/simulators-visual.js",
+    "js/core/simulators-visual-extra.js",
     "js/core/mini-centinela-engine.js",
     "js/core/quiz-engine.js",
     "js/core/zip-bundle.js",
-    "js/data/centinela-bundle.js"
+    "js/data/centinela-bundle.js",
+    "js/data/plantilla-bundle.js"
   ]) {
     const full = path.join(ROOT_DIR, rel);
     vm.runInContext(fs.readFileSync(full, "utf8"), sandbox, { filename: full });
@@ -455,9 +538,15 @@ test("7. Registro UMD offline en contexto navegador y generador determinista de 
   assert.equal(sandbox.SimulatorsProduction.evaluatePromptCrttlLab("", "reset").status, "reset");
   assert.equal(sandbox.SimulatorsScale.evaluate2dTo3dLab({}, "reset").status, "reset");
   assert.equal(sandbox.SimulatorsVisual.computeSpringArmProjection("reset").status, "valido");
+  assert.equal(sandbox.SimulatorsVisualExtra.computeEngineFit({}, "reset").status, "reset");
   assert.equal(sandbox.MiniCentinelaEngine.WALLS.length, 6);
   assert.equal(sandbox.QuizEngine.evaluateQuizChoice(0, 0, ["Bien"]).status, "valido");
   assert.ok(sandbox.CentinelaBundle.files.length >= 50);
+  assert.ok(sandbox.PlantillaBundle.files.length >= 8);
+  assert.equal(sandbox.PlantillaBundle.filename, "plantilla-juego-propio.zip");
+  const zipPlantilla = sandbox.ZipBundle.buildZipBytes(sandbox.PlantillaBundle.files);
+  assert.equal(zipPlantilla[0], 0x50);
+  assert.equal(zipPlantilla[1], 0x4b);
   const fullZip = sandbox.ZipBundle.buildZipBytes(sandbox.CentinelaBundle.files);
   assert.equal(fullZip[0], 0x50);
   assert.equal(fullZip[1], 0x4b);
@@ -648,6 +737,24 @@ test("9. Simuladores visuales puros (M1, M3, M6, M7, M8, M11) cubren todos los e
   trappedCrystal[31] = "muro";
   assert.equal(simVis.evaluateLevelGrid(trappedCrystal).status, "invalido");
 
+  // M3: exportación de boceto ASCII + JSON para IA
+  assert.equal(simVis.exportLevelGridSketch(null).status, "vacio");
+  assert.equal(simVis.exportLevelGridSketch(allEmpty).status, "vacio");
+  const validSketch = simVis.exportLevelGridSketch({ cells: defaultLevel.cells }, 120);
+  assert.equal(validSketch.status, "valido");
+  assert.equal(validSketch.validForEngine, true);
+  assert.ok(validSketch.ascii.includes("P"));
+  assert.ok(validSketch.ascii.includes("E"));
+  const parsedSketch = JSON.parse(validSketch.json);
+  assert.equal(parsedSketch.grid.tile_px, 120);
+  assert.equal(parsedSketch.validado_bfs, true);
+  assert.ok(parsedSketch.entidades.cristales.length >= 1);
+
+  const warnedSketch = simVis.exportLevelGridSketch(noStart, 10);
+  assert.equal(warnedSketch.status, "invalido");
+  assert.equal(warnedSketch.validForEngine, false);
+  assert.equal(JSON.parse(warnedSketch.json).grid.tile_px, 120);
+
   // M6: cadena de señales
   assert.equal(simVis.computeSignalFlowStep("").status, "vacio");
   assert.equal(simVis.computeSignalFlowStep(null).status, "vacio");
@@ -789,4 +896,441 @@ test("10. Coherencia estructural: badges 'de 11', 8 SVGs rotulados con <text> y 
     assert.match(html, /concept-plain-box/i, `${mod.file} debe incluir explicación en palabras simples`);
     assert.match(html, /data-jump-phase=/i, `${mod.file} debe incluir salto directo a simulador`);
   }
+});
+
+test("11. Laboratorios visuales de M2, M5, M9 y M10 cubren los 4 estados y todas sus ramas", () => {
+  // --- M2: comparador de motores segun el perfil del aprendiz ---
+  assert.equal(simExtra.computeEngineFit({}, "reset").status, "reset");
+  assert.equal(simExtra.computeEngineFit({}, "eval").status, "vacio");
+  assert.equal(simExtra.computeEngineFit(null, "eval").status, "vacio");
+  assert.equal(
+    simExtra.computeEngineFit({ dimension: "4d", equipo: "bajo", meta: "aprender" }, "eval").status,
+    "invalido"
+  );
+  assert.equal(
+    simExtra.computeEngineFit({ dimension: "2d", equipo: "raro", meta: "aprender" }, "eval").status,
+    "invalido"
+  );
+  assert.equal(
+    simExtra.computeEngineFit({ dimension: "2d", equipo: "bajo", meta: "ninguna" }, "eval").status,
+    "invalido"
+  );
+
+  const fit2d = simExtra.computeEngineFit({ dimension: "2d", equipo: "bajo", meta: "aprender" }, "eval");
+  assert.equal(fit2d.status, "valido");
+  assert.equal(fit2d.ranking.length, simExtra.ENGINE_FIT.length);
+  assert.equal(fit2d.ranking.length, 8);
+  // El ranking baja de forma monotona y los porcentajes estan acotados.
+  for (let i = 1; i < fit2d.ranking.length; i += 1) {
+    assert.ok(fit2d.ranking[i - 1].score >= fit2d.ranking[i].score);
+  }
+  assert.ok(fit2d.ranking.every((r) => r.percent >= 0 && r.percent <= 100));
+  // Con equipo modesto y meta de aprender, Unreal Engine no puede quedar primero.
+  assert.notEqual(fit2d.best.id, "unreal");
+
+  const fit3d = simExtra.computeEngineFit({ dimension: "3d", equipo: "alto", meta: "empleo" }, "eval");
+  assert.equal(fit3d.status, "valido");
+  // Buscando empleo, en 3D y con equipo potente, los motores comerciales suben.
+  assert.ok(["unity", "unreal"].includes(fit3d.best.id));
+  assert.ok(fit3d.best.percent > fit2d.ranking[fit2d.ranking.length - 1].percent);
+
+  // --- M5: auditor de los cinco pilares CRTT+L ---
+  const reset5 = simExtra.analyzePromptPillars("", "reset");
+  assert.equal(reset5.status, "reset");
+  assert.equal(reset5.pillars.length, 5);
+  assert.equal(reset5.pillars.filter((pil) => pil.found).length, 0);
+  assert.deepEqual(simExtra.PILARES.map((pil) => pil.key), ["contexto", "rol", "tarea", "tono", "limites"]);
+
+  assert.equal(simExtra.analyzePromptPillars("   ", "eval").status, "vacio");
+  assert.equal(simExtra.analyzePromptPillars(null, "eval").status, "vacio");
+  assert.equal(simExtra.analyzePromptPillars(undefined, "eval").status, "vacio");
+  assert.equal(simExtra.analyzePromptPillars(42, "eval").status, "vacio");
+
+  const incompleto = simExtra.analyzePromptPillars("Contexto: mi proyecto\nTarea: escribe algo", "eval");
+  assert.equal(incompleto.status, "invalido");
+  assert.deepEqual(incompleto.missing, ["Rol", "Tono", "Límites"]);
+  assert.match(incompleto.title, /faltan 3 de 5/);
+  // La lista de faltantes se enumera en espanol natural, con «y» antes del ultimo.
+  assert.match(incompleto.message, /Sin Rol, Tono y Límites/);
+  assert.equal(simExtra.enumerar([]), "");
+  assert.equal(simExtra.enumerar(["Rol"]), "Rol");
+  assert.equal(simExtra.enumerar(["Rol", "Tono"]), "Rol y Tono");
+
+  const ordenado = [
+    "Contexto: tengo Centinela del Faro en Godot 4.7",
+    "Rol: actua como programador senior",
+    "Tarea: escribe el script del jugador",
+    "Tono: didactico y en es-CO",
+    "Límites: no toques el autoload EstadoJuego"
+  ].join("\n");
+  const ok5 = simExtra.analyzePromptPillars(ordenado, "eval");
+  assert.equal(ok5.status, "valido");
+  assert.equal(ok5.orderOk, true);
+  assert.deepEqual(ok5.missing, []);
+  assert.ok(ok5.pillars.every((pil) => pil.found && pil.position >= 0));
+
+  // «Limites» sin tilde tambien cuenta: el aprendiz escribe de las dos formas.
+  assert.equal(simExtra.analyzePromptPillars(ordenado.replace("Límites", "Limites"), "eval").status, "valido");
+
+  // Los cinco presentes pero fuera de secuencia se rechazan igual.
+  const desordenado = [
+    "Rol: actua como programador senior",
+    "Contexto: tengo Centinela del Faro",
+    "Tarea: escribe el script",
+    "Tono: didactico",
+    "Límites: no toques el autoload"
+  ].join("\n");
+  const malOrden = simExtra.analyzePromptPillars(desordenado, "eval");
+  assert.equal(malOrden.status, "invalido");
+  assert.equal(malOrden.orderOk, false);
+  assert.match(malOrden.title, /fuera de orden/);
+
+  // --- M9: semaforo de publicacion ---
+  const reset9 = simExtra.computeExportChecklist({}, "reset");
+  assert.equal(reset9.status, "reset");
+  assert.equal(reset9.percent, 0);
+  assert.equal(reset9.ready, false);
+  assert.equal(reset9.items.length, simExtra.PASOS_EXPORTACION.length);
+
+  assert.equal(simExtra.computeExportChecklist(null, "eval").status, "vacio");
+  assert.equal(simExtra.computeExportChecklist("texto", "eval").status, "vacio");
+  const vacio9 = simExtra.computeExportChecklist({}, "eval");
+  assert.equal(vacio9.status, "vacio");
+  assert.equal(vacio9.blockers.length, 5);
+
+  const parcial9 = simExtra.computeExportChecklist({ probadoOtroEquipo: true, nombresEnMinuscula: true }, "eval");
+  assert.equal(parcial9.status, "invalido");
+  assert.equal(parcial9.percent, 40);
+  assert.equal(parcial9.blockers.length, 3);
+  // Marcar con algo distinto de true no cuenta como comprobado.
+  assert.equal(simExtra.computeExportChecklist({ probadoOtroEquipo: "si" }, "eval").status, "vacio");
+
+  const todo9 = {};
+  for (const paso of simExtra.PASOS_EXPORTACION) todo9[paso.key] = true;
+  const listo9 = simExtra.computeExportChecklist(todo9, "eval");
+  assert.equal(listo9.status, "valido");
+  assert.equal(listo9.percent, 100);
+  assert.equal(listo9.ready, true);
+  assert.deepEqual(listo9.blockers, []);
+  assert.ok(listo9.items.every((item) => item.pista.length > 20));
+
+  // --- M10: reloj de sincronizacion en red ---
+  assert.equal(simExtra.stepNetworkSyncState(null, {}, 0.1), null);
+  assert.equal(simExtra.stepNetworkSyncState("no es estado", {}, 0.1), null);
+
+  const red = simExtra.createNetworkSyncState({ syncRateHz: 20, latencyMs: 80 });
+  assert.equal(red.syncRateHz, 20);
+  assert.equal(red.latencyMs, 80);
+  assert.equal(red.status, "valido");
+  assert.equal(simExtra.stepNetworkSyncState(red, {}, 0), red);
+  assert.equal(simExtra.stepNetworkSyncState(red, {}, -1), red);
+  assert.equal(simExtra.stepNetworkSyncState(red, {}, Number.NaN), red);
+
+  // Valores fuera de rango caen en los del curso.
+  const porOmision = simExtra.createNetworkSyncState({ syncRateHz: -5, latencyMs: -3 });
+  assert.equal(porOmision.syncRateHz, 20);
+  assert.equal(porOmision.latencyMs, 80);
+  assert.equal(simExtra.createNetworkSyncState().syncRateHz, 20);
+  assert.equal(simExtra.createNetworkSyncState("texto").latencyMs, 80);
+  // Los extremos se recortan al rango jugable.
+  assert.equal(simExtra.createNetworkSyncState({ syncRateHz: 999, latencyMs: 9999 }).syncRateHz, 120);
+  assert.equal(simExtra.createNetworkSyncState({ syncRateHz: 999, latencyMs: 9999 }).latencyMs, 600);
+
+  // Dos segundos de simulacion: llegan paquetes y el desfase se mantiene bajo.
+  for (let i = 0; i < 40; i += 1) {
+    simExtra.stepNetworkSyncState(red, { syncRateHz: 20, latencyMs: 80 }, 0.05);
+  }
+  assert.ok(red.packets >= 30, `esperaba al menos 30 paquetes, llegaron ${red.packets}`);
+  assert.ok(red.gap < 60, `el desfase interpolado deberia ser bajo, fue ${red.gap}`);
+  assert.equal(red.status, "valido");
+  assert.ok(red.serverX >= 0 && red.serverX <= red.trackLength);
+  assert.ok(red.rawClientX >= 0 && red.rawClientX <= red.trackLength);
+
+  // Una red mala se declara insostenible, y el paso de tiempo se recorta.
+  const mala = simExtra.createNetworkSyncState({});
+  for (let i = 0; i < 20; i += 1) {
+    simExtra.stepNetworkSyncState(mala, { syncRateHz: 4, latencyMs: 450 }, 2);
+  }
+  assert.equal(mala.status, "invalido");
+  assert.equal(mala.syncRateHz, 4);
+  assert.equal(mala.latencyMs, 450);
+
+  // Solo la frecuencia baja ya basta para marcar la red como insostenible.
+  const lenta = simExtra.createNetworkSyncState({});
+  simExtra.stepNetworkSyncState(lenta, { syncRateHz: 5, latencyMs: 50 }, 0.1);
+  assert.equal(lenta.status, "invalido");
+  // Y solo la latencia alta, tambien.
+  const lejana = simExtra.createNetworkSyncState({});
+  simExtra.stepNetworkSyncState(lejana, { syncRateHz: 30, latencyMs: 400 }, 0.1);
+  assert.equal(lejana.status, "invalido");
+});
+
+test("12. Contención horizontal: los contenedores de una columna y el código acotan su ancho", () => {
+  const components = fs.readFileSync(path.join(ROOT_DIR, "css", "components.css"), "utf8");
+  const layout = fs.readFileSync(path.join(ROOT_DIR, "css", "layout.css"), "utf8");
+
+  // Una pista implicita o `1fr` toma como minimo el ancho de su contenido: basta
+  // un identificador tecnico largo para arrastrar la pagina entera a
+  // desplazamiento horizontal en 320 px. Estas invariantes lo impiden y se
+  // comprobaron midiendo las 15 paginas a 320, 390, 768, 1440, 1920 y 2560 px.
+  const contenedoresUnaColumna = [
+    ".card", ".card-subtle", ".callout", ".summary-strip", ".concept-plain-box",
+    ".hero-banner", ".phase-panel", ".quiz-card", ".quiz-question", ".lab-card",
+    ".lab-field", ".lab-result", ".prompt-box", ".ia-lane-card", ".exercise-ladder",
+    ".exercise-step", ".evidence-station", ".portfolio-card", ".mini-game-card",
+    ".steps-list", ".checklist-stack", ".figure-slot", "details.accordion-card"
+  ];
+  const bloqueMinimo = components.slice(components.indexOf("Mínimo de pista en los contenedores"));
+  assert.ok(bloqueMinimo.length > 0, "components.css debe declarar el mínimo de pista de los contenedores de una columna");
+  for (const sel of contenedoresUnaColumna) {
+    assert.ok(
+      bloqueMinimo.includes(sel + ",") || bloqueMinimo.includes(sel + " {"),
+      `${sel} debe declarar grid-template-columns: minmax(0, 1fr)`
+    );
+  }
+  assert.match(bloqueMinimo, /grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+
+  // El armazon y las rejillas de dos columnas necesitan el mismo minimo.
+  assert.match(layout, /\.portal-shell \{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/s);
+  assert.match(layout, /\.grid-two,\s*\n\.ia-lanes \{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/s);
+
+  // Un boton con etiqueta larga baja de linea en vez de desbordar su fila.
+  assert.match(components, /\.btn-row > \* \{[^}]*min-inline-size:\s*0[^}]*max-inline-size:\s*100%/s);
+
+  // El bloque de codigo se desplaza dentro de si mismo y nunca estira la pagina.
+  assert.match(components, /^pre \{[^}]*overflow-x:\s*auto/ms);
+  assert.match(components, /^pre \{[^}]*max-inline-size:\s*100%/ms);
+
+  // Un identificador tecnico en prosa puede partirse, con su excepcion declarada
+  // junto al selector, como exige la Regla 7.4.
+  const idxCode = components.indexOf(":not(pre) > code");
+  assert.ok(idxCode > 0, "el código en prosa debe declarar su salvaguarda de partido");
+  const bloqueCode = components.slice(idxCode - 400, idxCode + 200);
+  assert.match(bloqueCode, /text-layout-exception:/);
+  assert.match(components.slice(idxCode, idxCode + 500), /overflow-wrap:\s*anywhere/);
+});
+
+test("13. Carril de construcción desde cero: rampa de entrada, Hito 0, comprobación por hito, plantilla y H06", () => {
+  const leer = (rel) => fs.readFileSync(path.join(ROOT_DIR, rel), "utf8");
+
+  // --- Rampa de entrada: crear un proyecto en blanco y destrabar el arranque ---
+  const primeros = leer("primeros-pasos-godot.html");
+  assert.match(primeros, /id="proyecto-blanco-titulo"/, "falta el paso de proyecto en blanco");
+  assert.match(primeros, /id="primer-arranque-titulo"/, "falta la sección de fallos del primer arranque");
+  assert.match(primeros, /Crear proyecto nuevo|haz clic en <strong>Crear<\/strong>/i, "no enseña a crear el proyecto");
+  assert.match(primeros, /GL Compatibility/, "no fija el renderizador del proyecto nuevo");
+  assert.match(primeros, /Adjuntar script/, "no enseña a adjuntar un script a un nodo");
+  assert.match(primeros, /Ctrl\+A/, "no enseña a añadir un nodo hijo");
+  assert.match(primeros, /data-download-plantilla/, "no ofrece la plantilla en blanco");
+
+  // Los cinco bloqueos del minuto uno viven en las dos páginas.
+  const glosario = leer("glosario.html");
+  for (const codigo of ["ERR-09", "ERR-10", "ERR-11", "ERR-12", "ERR-13"]) {
+    assert.ok(primeros.includes(codigo), `primeros-pasos debe documentar ${codigo}`);
+    assert.ok(glosario.includes(codigo), `el glosario debe documentar ${codigo}`);
+  }
+
+  // --- Módulo 6: construcción visible, no lectura ---
+  const mod6 = leer("modulo-6-construccion-centinela.html");
+  assert.match(mod6, /Hito 0/, "el Módulo 6 debe declarar el Hito 0 de preparación");
+  const pasosEditor = (mod6.match(/Pasos en Godot 4/g) || []).length;
+  assert.equal(pasosEditor, 8, `se esperaban 8 bloques de pasos de editor y hay ${pasosEditor}`);
+  const comprobaciones = (mod6.match(/Comprueba antes de seguir/g) || []).length;
+  assert.equal(comprobaciones, 9, `se esperaban 9 bloques de comprobación (Hito 0 al 8) y hay ${comprobaciones}`);
+  // Los ocho hitos son tarjetas visibles, no acordeones cerrados.
+  const hitosEnAcordeon = (mod6.match(/<summary>Hito [1-8]/g) || []).length;
+  assert.equal(hitosEnAcordeon, 0, "ningún hito debe quedar escondido en un acordeón");
+  assert.match(mod6, /npm run test:godot/, "el Módulo 6 debe hacer visible la suite de Godot");
+  assert.match(mod6, /tests\/test_jugabilidad\.gd/, "el Módulo 6 debe nombrar el archivo de pruebas");
+  // Las 6 acciones y las 5 capas que el Hito 0 configura.
+  for (const accion of ["mover_arriba", "mover_abajo", "mover_izquierda", "mover_derecha", "pausar", "saltar"]) {
+    assert.ok(mod6.includes(accion), `el Hito 0 debe declarar la acción ${accion}`);
+  }
+  for (const capa of ["Muros", "Jugador", "Cristales", "Enemigos", "Baliza"]) {
+    assert.ok(mod6.includes(capa), `el Hito 0 debe nombrar la capa ${capa}`);
+  }
+
+  // --- La página del juego propio y su hilo por los 11 módulos ---
+  const propio = leer("tu-segundo-juego.html");
+  assert.match(propio, /data-download-plantilla/, "la página del juego propio debe ofrecer la plantilla");
+  for (const hito of ["Hito", "0 · Preparación", "6 · HUD"]) {
+    assert.ok(propio.includes(hito), `falta el hito "${hito}" en la página del juego propio`);
+  }
+  for (let i = 1; i <= 11; i += 1) {
+    assert.ok(propio.includes(`H${String(i).padStart(2, "0")}`), `el hilo debe nombrar la estación H${i}`);
+  }
+  // Toda página del portal enlaza la ruta del juego propio.
+  const paginas = fs.readdirSync(ROOT_DIR).filter((f) => f.endsWith(".html"));
+  assert.equal(paginas.length, 17, `se esperaban 17 páginas y hay ${paginas.length}`);
+  for (const pagina of paginas) {
+    assert.match(leer(pagina), /href="tu-segundo-juego\.html"/, `${pagina} no enlaza el juego propio`);
+  }
+
+  // --- Plantilla en blanco: trae el Hito 0 resuelto y deja dos cosas sin definir ---
+  // El paquete descargable debe estar sincronizado con la carpeta en disco.
+  assert.equal(plantillaBundle.filename, "plantilla-juego-propio.zip");
+  assert.ok(
+    plantillaBundle.files.some((f) => f.path === "plantilla-juego-propio/project.godot"),
+    "el paquete de la plantilla debe incluir project.godot"
+  );
+  assert.ok(
+    plantillaBundle.files.some((f) => f.path === "plantilla-juego-propio/PROJECT_CONTEXT.md"),
+    "el paquete de la plantilla debe incluir PROJECT_CONTEXT.md"
+  );
+
+  const plantilla = leer("plantilla-juego-propio/project.godot");
+  for (const accion of ["mover_arriba", "mover_abajo", "mover_izquierda", "mover_derecha", "pausar", "saltar"]) {
+    assert.match(plantilla, new RegExp(`^${accion}=`, "m"), `la plantilla debe declarar ${accion}`);
+  }
+  for (const [numero, nombre] of [[1, "Muros"], [2, "Jugador"], [3, "Cristales"], [4, "Enemigos"], [5, "Baliza"]]) {
+    assert.ok(plantilla.includes(`2d_physics/layer_${numero}="${nombre}"`), `la plantilla debe nombrar la capa ${nombre}`);
+  }
+  assert.match(plantilla, /GL Compatibility/, "la plantilla debe fijar el renderizador");
+  assert.doesNotMatch(plantilla, /^run\/main_scene=/m, "la escena principal queda sin definir a propósito");
+  assert.doesNotMatch(plantilla, /^EstadoJuego=/m, "el Autoload queda sin registrar a propósito");
+  for (const archivo of ["PROJECT_CONTEXT.md", "LEEME.md", ".gitignore"]) {
+    assert.ok(fs.existsSync(path.join(ROOT_DIR, "plantilla-juego-propio", archivo)), `falta ${archivo} en la plantilla`);
+  }
+
+  // --- H06 deja de ser una nota libre y exige prueba de la construcción propia ---
+  const registry = JSON.parse(leer("deliverables.registry.json"));
+  const h06 = registry.artifacts.find((a) => a.id === "H06");
+  assert.ok(h06, "falta el artefacto H06");
+  assert.equal(h06.evidenceType, "producto");
+  assert.ok(h06.fields.length >= 4, `H06 debe exigir al menos 4 campos y exige ${h06.fields.length}`);
+  assert.ok(h06.checklist.length >= 5, `H06 debe traer al menos 5 ítems de chequeo y trae ${h06.checklist.length}`);
+  assert.match(h06.instrument, /test:godot/, "H06 debe nombrar la suite como instrumento");
+  assert.match(h06.instructions, /tu propia carpeta|carpeta propia/i, "H06 debe pedir construir en carpeta propia");
+  // La estación del Módulo 6 pide evidencia observable, no solo una nota.
+  assert.match(mod6, /data-vera-check="h06-ev1"/, "la estación H06 debe listar pruebas observables");
+
+  // El contrato del registro se renderiza en las estaciones en lugar de quedarse en el JSON.
+  const portalUi = leer("js/ui/portal-ui.js");
+  assert.match(portalUi, /DevBrainRegistroEntregables/, "portal-ui debe leer el registro de entregables");
+  assert.match(portalUi, /renderRegistryContract/, "portal-ui debe renderizar criterio y lista de chequeo");
+  for (const modulo of catalog.MODULES) {
+    assert.match(leer(modulo.file), /js\/registro-entregables\.js/, `${modulo.file} debe cargar el registro`);
+  }
+
+  // --- Horas coherentes entre manifiesto y catálogo ---
+  const manifest = JSON.parse(leer("guide.manifest.json"));
+  const sumaCatalogo = catalog.MODULES.reduce((total, m) => total + m.hours, 0);
+  assert.equal(manifest.duration.hours, sumaCatalogo, "el manifiesto y el catálogo deben declarar las mismas horas");
+  const sumaSecuencia = manifest.learningSequence.reduce((total, f) => total + f.hours, 0);
+  assert.equal(sumaSecuencia, manifest.duration.hours, "la secuencia didáctica debe sumar el total declarado");
+  const m6 = catalog.MODULES.find((m) => m.id === 6);
+  assert.ok(m6.hours >= 6, `el Módulo 6 necesita al menos 6 horas y declara ${m6.hours}`);
+
+  // --- Título de la escalera unificado en los once módulos ---
+  for (const modulo of catalog.MODULES) {
+    assert.match(leer(modulo.file), /Escalera de 3 ejercicios ·/, `${modulo.file} debe usar el título unificado`);
+  }
+
+  // --- Lo que el portal enseña debe existir en el proyecto de referencia ---
+  const cristal = leer("centinela-del-faro/scripts/cristal_energia.gd");
+  assert.match(cristal, /create_tween\(\)/, "el tercer pilar del game feel debe existir en el código");
+  const mod7 = leer("modulo-7-gamefeel-depuracion.html");
+  assert.match(mod7, /create_tween\(\)/, "el Módulo 7 debe enseñar create_tween()");
+  // Ningún texto debe afirmar que el .glb del repositorio trae animaciones.
+  const mod8 = leer("modulo-8-salto-2d-a-3d.html");
+  assert.doesNotMatch(
+    mod8,
+    /su modelo \.glb trae tres animaciones/,
+    "el Módulo 8 no debe afirmar que el modelo del repositorio trae animaciones"
+  );
+  const escenas3d = leer("centinela-del-faro/scenes/niveles/prototipo_3d.tscn");
+  assert.doesNotMatch(escenas3d, /AnimationPlayer/, "si el prototipo gana un AnimationPlayer, actualiza el Módulo 8");
+
+  // --- Bloque práctico en Godot 4 en todos los módulos y estudio de audio en M4 ---
+  for (const modulo of catalog.MODULES) {
+    const html = leer(modulo.file);
+    assert.match(html, /data-godot-hands-on/, `${modulo.file} debe incluir el bloque Manos a la obra en Godot 4`);
+    const handsOnMatch = html.match(/data-godot-hands-on[\s\S]*?<\/section>/);
+    assert.ok(handsOnMatch && /<svg\b/i.test(handsOnMatch[0]), `${modulo.file} debe incluir un diagrama SVG dentro de Manos a la obra`);
+  }
+  assert.match(leer("glosario.html"), /<svg\b/i, "glosario.html debe incluir diagrama conceptual SVG");
+  assert.match(leer("tu-segundo-juego.html"), /<svg\b/i, "tu-segundo-juego.html debe incluir línea de tiempo SVG");
+
+  for (const pngFile of [
+    "hero-faro-editorial.png",
+    "primeros-pasos-estudio.png",
+    "m4-estudio-audio-arte.png",
+    "m6-centinela-escena.png",
+    "m8-faro-3d-escena.png"
+  ]) {
+    const pngPath = path.join(ROOT_DIR, "img", pngFile);
+    assert.ok(fs.existsSync(pngPath), `Falta ilustración editorial ${pngFile}`);
+    const sig = fs.readFileSync(pngPath).subarray(0, 8).toString("hex");
+    assert.equal(sig, "89504e470d0a1a0a", `Firma PNG inválida en ${pngFile}`);
+  }
+
+  const portalUiText = leer("js/ui/portal-ui.js");
+  assert.match(portalUiText, /enhanceHandsOnCodeBlocks/, "portal-ui.js debe añadir botones de copia a los bloques GDScript");
+  assert.doesNotMatch(portalUiText, /set(Timeout|Interval)\s*\(/);
+  assert.doesNotMatch(portalUiText, /dossier/i);
+
+  const mod4 = leer("modulo-4-arte-ui-audio.html");
+  assert.match(mod4, /id="audio-synth-lab"/, "Módulo 4 debe incluir el estudio offline de efectos .wav");
+  assert.match(mod4, /AudioStreamPlayer2D/, "Módulo 4 debe incluir ejemplo paso a paso de AudioStreamPlayer2D");
+  assert.match(mod4, /default_bus_layout\.tres/, "Módulo 4 debe referenciar default_bus_layout.tres");
+  assert.match(mod4, /js\/core\/audio-synth\.js/, "Módulo 4 debe cargar audio-synth.js");
+  assert.match(mod4, /js\/ui\/audio-synth-ui\.js/, "Módulo 4 debe cargar audio-synth-ui.js");
+});
+
+test("14. Motor de síntesis .wav offline (audio-synth.js) cubre presets, 4 estados, WAV binario y UMD", () => {
+  assert.ok(audioSynth.AUDIO_PRESETS.length >= 5);
+  assert.equal(audioSynth.getAudioPreset("cristal").filename, "efecto_cristal.wav");
+  assert.equal(audioSynth.getAudioPreset("inexistente"), null);
+  assert.equal(audioSynth.getAudioPreset(null), null);
+
+  assert.equal(audioSynth.evaluateAudioSynthConfig({}, "reset").status, "reset");
+  assert.equal(audioSynth.evaluateAudioSynthConfig({}, "eval").status, "vacio");
+  assert.equal(audioSynth.evaluateAudioSynthConfig(null, "eval").status, "vacio");
+
+  const invalido = audioSynth.evaluateAudioSynthConfig({
+    filename: "Mal Nombre.mp3",
+    wave: "noise",
+    startHz: 10,
+    endHz: 9000,
+    durationSec: 5,
+    volume: 2
+  }, "eval");
+  assert.equal(invalido.status, "invalido");
+
+  const valido = audioSynth.evaluateAudioSynthConfig({
+    filename: "efecto_salto.wav",
+    wave: "triangle",
+    startHz: 240,
+    endHz: 580,
+    durationSec: 0.18,
+    volume: 0.45
+  }, "eval");
+  assert.equal(valido.status, "valido");
+  assert.match(valido.extra, /AudioStreamPlayer/);
+
+  for (const wave of ["sine", "square", "triangle", "sawtooth", "otra"]) {
+    const bytes = audioSynth.generateWavBytes({ wave, startHz: 300, endHz: 600, durationSec: 0.1, volume: 0.4 });
+    assert.ok(bytes instanceof Uint8Array);
+    assert.ok(bytes.length > 44);
+    const riff = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]);
+    const waveHdr = String.fromCharCode(bytes[8], bytes[9], bytes[10], bytes[11]);
+    assert.equal(riff, "RIFF");
+    assert.equal(waveHdr, "WAVE");
+  }
+  const defaultBytes = audioSynth.generateWavBytes(null);
+  assert.ok(defaultBytes.length > 44);
+
+  const snippetFallback = audioSynth.buildGodotAudioSnippet(null);
+  assert.match(snippetFallback, /efecto_cristal\.wav/);
+  const snippetClean = audioSynth.buildGodotAudioSnippet({ filename: "_.wav" });
+  assert.match(snippetClean, /AudioEfecto/);
+  const snippetEmpty = audioSynth.buildGodotAudioSnippet({ filename: "" });
+  assert.match(snippetEmpty, /efecto_cristal\.wav/);
+
+  const sandbox = { window: {}, globalThis: {} };
+  sandbox.window = sandbox;
+  sandbox.globalThis = sandbox;
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT_DIR, "js/core/audio-synth.js"), "utf8"), sandbox);
+  assert.ok(sandbox.GuideAudioSynth);
+  assert.equal(typeof sandbox.GuideAudioSynth.generateWavBytes, "function");
 });

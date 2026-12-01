@@ -63,9 +63,9 @@
       file: "modulo-6-construccion-centinela.html",
       shortTitle: "6. Construir Centinela",
       title: "Construcción guiada desde la primera línea: Centinela del Faro",
-      hours: 4,
+      hours: 6,
       evidenceId: "H06",
-      summary: "Escenas, jugador 2D, colisiones, cristales con señales, drones con FSM, HUD, audio WAV y guardado JSON."
+      summary: "Hito 0 de proyecto y entrada, más 8 micro-hitos construidos en carpeta propia con comprobación por hito: jugador 2D, colisiones, cristales con señales, drones con FSM, HUD, audio WAV y guardado JSON."
     },
     {
       id: 7,
@@ -83,9 +83,9 @@
       file: "modulo-8-salto-2d-a-3d.html",
       shortTitle: "8. Salto de 2D a 3D",
       title: "Evolucionar tu juego de 2D a 3D paso a paso",
-      hours: 3,
+      hours: 4,
       evidenceId: "H08",
-      summary: "Equivalencias 2D→3D en Godot 4, Blender con formato .glb, cámaras 3D, luces y presupuesto de polígonos."
+      summary: "Equivalencias 2D→3D en Godot 4, movimiento relativo a la cámara, modelos .glb desde Blender o IA con su licencia, animación 3D y presupuesto de fotograma medido."
     },
     {
       id: 9,
@@ -127,11 +127,11 @@
       licenseSummary: "MIT 100 % libre, sin regalías ni cuentas obligatorias.",
       languages: "GDScript 4 (similar a Python), C# opcional",
       dimensions: ["2d", "3d"],
-      pcRequirements: "Bajo (funciona fluido en portátiles estándar sin GPU dedicada)",
+      pcRequirements: "Bajo (funciona fluido en portátiles estándar sin GPU —tarjeta gráfica— dedicada)",
       aiCompatibility: 5,
       aiReason: "Escenas (.tscn), configuración (.godot) y scripts (.gd) en texto plano legibles por cualquier IA.",
       strengths: "Descarga liviana (~130 MB), motor 2D nativo real, árbol de escenas claro y exportación rápida.",
-      weaknesses: "Consolas cerradas (Switch/PS/Xbox) requieren portadores externos; ecosistema 3D AAA más joven que Unreal.",
+      weaknesses: "Consolas cerradas (Switch/PS/Xbox) requieren portadores externos; ecosistema 3D AAA (superproducciones) más joven que Unreal.",
       bestFor: "Primer proyecto 2D o 3D independiente, prototipado guiado con IA y control total sin regalías."
     },
     {
@@ -144,7 +144,7 @@
       pcRequirements: "Muy bajo (corre en cualquier navegador moderno y editor web)",
       aiCompatibility: 5,
       aiReason: "100 % código TypeScript/JS; los modelos de IA tienen enorme entrenamiento y cero archivos binarios.",
-      strengths: "Cero fricción para desarrolladores web; publicación inmediata por URL sin descargas.",
+      strengths: "Cero fricción para desarrolladores web; publicación inmediata por URL (dirección web) sin descargas.",
       weaknesses: "No incluye editor visual de escenas nativo completo ni pipeline 3D avanzado (requiere Three.js aparte).",
       bestFor: "Juegos 2D directos al navegador cuando quieres aprovechar React/TypeScript al máximo."
     },
@@ -157,7 +157,7 @@
       dimensions: ["2d"],
       pcRequirements: "Muy bajo (editor liviano en escritorio o navegador)",
       aiCompatibility: 3,
-      aiReason: "Las hojas de eventos JSON son extensas para editar a mano con IA; funciona mejor para prototipos guiados.",
+      aiReason: "Las hojas de eventos JSON (texto estructurado) son extensas para editar a mano con IA; funciona mejor para prototipos guiados.",
       strengths: "Curva de entrada muy amable basada en condiciones y acciones sin sintaxis.",
       weaknesses: "Proyectos medianos pueden volverse difíciles de versionar y migrar fuera de su sistema de eventos.",
       bestFor: "Prototipos 2D rápidos o talleres introductorios sin código textual."
@@ -167,12 +167,12 @@
       name: "Bevy Engine",
       licenseType: "libre",
       licenseSummary: "MIT / Apache-2.0 totalmente libre y modular.",
-      languages: "Rust (arquitectura ECS pura)",
+      languages: "Rust (arquitectura ECS: Sistema de Entidades y Componentes)",
       dimensions: ["2d", "3d"],
-      pcRequirements: "Medio (compilaciones Rust exigen buen procesador y RAM)",
+      pcRequirements: "Medio (compilaciones Rust exigen buen procesador y RAM —memoria principal—)",
       aiCompatibility: 3,
-      aiReason: "Rust tipado da seguridad, pero su API cambia rápido entre versiones y la IA suele mezclar versiones viejas.",
-      strengths: "Rendimiento sobresaliente y arquitectura ECS limpia por diseño.",
+      aiReason: "Rust tipado da seguridad, pero su API (interfaz de programación) cambia rápido entre versiones y la IA suele mezclar versiones viejas.",
+      strengths: "Rendimiento sobresaliente y arquitectura ECS (Entity Component System) limpia por diseño.",
       weaknesses: "Sin editor visual maduro todavía y curva exigente si no dominas lifetimes y borrow checker de Rust.",
       bestFor: "Programadores que ya aman Rust y priorizan rendimiento de bajo nivel."
     },
@@ -185,10 +185,10 @@
       dimensions: ["2d", "3d", "web"],
       pcRequirements: "Medio-alto (editor pesado, 8–16 GB RAM recomendados y varios GB en disco)",
       aiCompatibility: 4,
-      aiReason: "La IA domina C#, pero las escenas (.unity) y prefabs contienen GUIDs complejos donde conviene no tocar YAML a ciegas.",
+      aiReason: "La IA domina C#, pero las escenas (.unity) y prefabs contienen GUIDs (identificadores únicos internos) complejos donde conviene no tocar YAML (texto de configuración) a ciegas.",
       strengths: "Mercado enorme de activos, excelente soporte móvil/consolas y 2D/3D muy maduros.",
       weaknesses: "Tiempos de arranque lentos en equipos modestos y cambios históricos de licencia que obligan a vigilar contrato.",
-      bestFor: "Juegos comerciales multiplataforma (móvil, consolas, VR) y empleabilidad en estudios."
+      bestFor: "Juegos comerciales multiplataforma (móvil, consolas, VR —Realidad Virtual—) y empleabilidad en estudios."
     },
     {
       id: "unreal",
@@ -197,10 +197,10 @@
       licenseSummary: "Propietario; gratuito hasta umbral bruto comercial (regalía del 5 % después [POR CONFIRMAR]).",
       languages: "Blueprints (visual) y C++",
       dimensions: ["3d"],
-      pcRequirements: "Muy alto (GPU dedicada RTX recomendada, 16–32 GB RAM, +60 GB de disco)",
+      pcRequirements: "Muy alto (GPU dedicada NVIDIA RTX recomendada, 16–32 GB RAM, +60 GB de disco)",
       aiCompatibility: 2,
       aiReason: "Los Blueprints son binarios (uasset) que la IA no puede escribir ni leer directamente como texto plano.",
-      strengths: "Fidelidad gráfica 3D cinematográfica (Lumen, Nanite) y herramientas integradas de nivel AAA.",
+      strengths: "Fidelidad gráfica 3D cinematográfica (Lumen, Nanite) y herramientas integradas de nivel AAA (superproducciones).",
       weaknesses: "Sobredimensionado para 2D o primer proyecto; compilación C++ pesada y exige computador potente.",
       bestFor: "Equipos con hardware potente enfocados en 3D realista de alto impacto visual."
     },
@@ -265,21 +265,21 @@
     {
       term: "Game Loop (Bucle de juego)",
       category: "paradigma",
-      webAnalogy: "En web esperas peticiones HTTP; aquí un ciclo corre 60 veces por segundo sin esperar clics.",
+      webAnalogy: "En web esperas peticiones HTTP (HyperText Transfer Protocol); aquí un ciclo corre 60 veces por segundo sin esperar clics.",
       meaning: "Ciclo continuo que lee entradas, actualiza física/lógica y dibuja el siguiente fotograma.",
       gameExample: "_physics_process(delta) moviendo a la guardiana suavemente por el muelle."
     },
     {
-      term: "FPS y deltaTime",
+      term: "FPS (Frames Per Second) y deltaTime",
       category: "paradigma",
       webAnalogy: "Equivale a medir diferencias de Date.now() en animaciones requestAnimationFrame.",
-      meaning: "FPS mide cuadros por segundo; delta es el tiempo exacto desde el cuadro anterior para mantener velocidad constante.",
+      meaning: "FPS (Frames Per Second) mide cuadros o fotogramas por segundo; delta es el tiempo exacto desde el cuadro anterior para mantener velocidad constante.",
       gameExample: "velocity = direccion * 210.0; move_and_slide() usa delta internamente en Godot 4."
     },
     {
       term: "Escena (.tscn) y Nodo",
       category: "godot",
-      webAnalogy: "Igual que un componente React/Vue reutilizable compuesto por etiquetas HTML.",
+      webAnalogy: "Igual que un componente React/Vue reutilizable compuesto por etiquetas HTML (HyperText Markup Language).",
       meaning: "Cada personaje, cristal o nivel es una escena guardada como árbol de nodos especializados.",
       gameExample: "jugador.tscn agrupa CharacterBody2D, Sprite2D, CollisionShape2D y Camera2D."
     },
@@ -300,8 +300,8 @@
     {
       term: "Guardado JSON (user://)",
       category: "godot",
-      webAnalogy: "Reemplaza tablas SQL simples o localStorage mediante un archivo JSON en disco del usuario.",
-      meaning: "Ruta aislada del sistema operativo donde Godot guarda progreso sin permisos de administrador.",
+      webAnalogy: "Reemplaza tablas SQL (Structured Query Language) simples o localStorage mediante un archivo JSON (JavaScript Object Notation) en disco.",
+      meaning: "Ruta aislada del sistema operativo donde Godot guarda progreso en formato texto JSON sin permisos de administrador.",
       gameExample: "user://save.json almacena nivel_actual, cristales, vida y mejor_puntaje."
     },
     {
@@ -326,44 +326,44 @@
       gameExample: "Los muros perimetrales de zona_muelle.tscn impiden salir del escenario."
     },
     {
-      term: "HUD (CanvasLayer)",
+      term: "HUD (Heads-Up Display · CanvasLayer)",
       category: "arte-audio",
-      webAnalogy: "Barra de navegación fija (position: fixed) encima del área con scroll.",
-      meaning: "Capa independiente de la cámara que muestra vida, objetivos y menú de pausa.",
+      webAnalogy: "Barra de navegación fija (position: fixed) encima del área con desplazamiento.",
+      meaning: "HUD (Heads-Up Display) es la capa fija independiente de la cámara que muestra vida, objetivos y menú de pausa.",
       gameExample: "hud.tscn permanece fijo en la esquina superior aunque Camera2D siga a la guardiana."
     },
     {
-      term: "Máquina de estados (FSM)",
+      term: "Máquina de estados finitos (FSM)",
       category: "paradigma",
       webAnalogy: "Igual que un reducer explícito de estados de formulario o pedido.",
-      meaning: "Patrón que mantiene una entidad en un único estado claro por vez y define sus transiciones.",
+      meaning: "FSM (Finite State Machine) es un patrón que mantiene una entidad en un único estado claro por vez y define sus transiciones.",
       gameExample: "El dron alterna entre PATRULLA, PERSECUCION y RETORNO según distancia al jugador."
     },
     {
       term: "Vertical Slice (Corte vertical)",
       category: "ia-flujo",
-      webAnalogy: "MVP funcional de extremo a extremo (base de datos + API + interfaz) de un único módulo.",
+      webAnalogy: "MVP (Minimum Viable Product, Producto Mínimo Viable) funcional de extremo a extremo de un único módulo.",
       meaning: "Muestra pequeña pero completa con arte, audio, controles, victoria y derrota funcionando.",
       gameExample: "zona_muelle.tscn completa antes de diseñar 10 mapas vacíos."
     },
     {
-      term: "GDD (Documento de diseño)",
+      term: "GDD (Game Design Document)",
       category: "ia-flujo",
-      webAnalogy: "Especificación funcional breve (PRD de 1 página) previa a codificar.",
-      meaning: "Resumen vivo con objetivo, bucle central, controles, cámara y límites de alcance.",
+      webAnalogy: "Especificación funcional breve (PRD, Product Requirements Document, de 1 página) previa a codificar.",
+      meaning: "GDD (Documento de Diseño de Videojuego): resumen vivo con objetivo, bucle central, controles, cámara y límites de alcance.",
       gameExample: "Ficha de 1 página que evita pedirle «un mundo abierto» a la IA."
     },
     {
       term: "Game Feel",
       category: "paradigma",
-      webAnalogy: "Microinteracciones, transiciones claras y retroalimentación inmediata en UI.",
+      webAnalogy: "Microinteracciones, transiciones claras y retroalimentación inmediata en UI (User Interface, interfaz de usuario).",
       meaning: "Sensación física satisfactoria al moverse, recoger objetos o recibir daño.",
       gameExample: "Cámara suavizada, destello al ser golpeado, invulnerabilidad justa y sonido WAV."
     },
     {
       term: "Sprite y Sprite Sheet",
       category: "arte-audio",
-      webAnalogy: "Ícono PNG o tira CSS sprites usada en animaciones cuadro por cuadro.",
+      webAnalogy: "Ícono PNG (Portable Network Graphics) o tira CSS sprites usada en animaciones cuadro por cuadro.",
       meaning: "Imagen 2D individual o rejilla uniforme con varios fotogramas de movimiento.",
       gameExample: "guardiana.png y cristal.png en tamaño uniforme de 32x32 píxeles."
     },
@@ -377,8 +377,8 @@
     {
       term: "Licencia MIT vs. Privativa",
       category: "motores",
-      webAnalogy: "Diferencia entre usar PostgreSQL/React (abierto) frente a SaaS propietario por niveles.",
-      meaning: "Define si puedes distribuir y modificar el motor libremente o si aplican regalías y umbrales.",
+      webAnalogy: "Diferencia entre usar PostgreSQL/React (abierto) frente a SaaS (Software como Servicio) propietario por niveles.",
+      meaning: "Define si puedes distribuir y modificar el motor libremente (MIT: licencia abierta del Instituto Tecnológico de Massachusetts) o si aplican regalías y umbrales.",
       gameExample: "Godot 4 y Phaser 3 usan MIT; Unity y Unreal tienen contratos comerciales."
     },
     {
@@ -392,8 +392,8 @@
       term: "PROJECT_CONTEXT.md",
       category: "ia-flujo",
       webAnalogy: "Archivo de arquitectura del repositorio que evita repetir el contexto en cada chat.",
-      meaning: "Contrato maestro con versión del motor, carpetas y prohibiciones para guiar al asistente de IA.",
-      gameExample: "Fija Godot 4.3, GDScript 4 y prohíbe usar nodos obsoletos de Godot 3."
+      meaning: "Contrato maestro con versión del motor, carpetas y prohibiciones para guiar al asistente de IA (Inteligencia Artificial).",
+      gameExample: "Fija Godot 4.7, GDScript 4 y prohíbe usar nodos obsoletos de Godot 3."
     },
     {
       term: "CRTT+L",
@@ -419,15 +419,15 @@
     {
       term: "Malla, Material y PBR",
       category: "3d-publicacion",
-      webAnalogy: "Estructura DOM (malla) combinada con hoja de estilos avanzada (material).",
-      meaning: "Geometría 3D en triángulos más textura de color, rugosidad y respuesta a la luz.",
+      webAnalogy: "Estructura DOM (Document Object Model) combinada con hoja de estilos avanzada (material).",
+      meaning: "Geometría 3D en triángulos más material PBR (Physically Based Rendering, renderizado basado en físicas) con color, rugosidad y respuesta a la luz.",
       gameExample: "Faro modelado en Blender con material mate en piedra y emisivo en la lámpara."
     },
     {
       term: "Formato glTF 2.0 (.glb)",
       category: "3d-publicacion",
       webAnalogy: "El equivalente al JPEG/SVG universal para modelos 3D en motores y web.",
-      meaning: "Estándar abierto que empaqueta malla, texturas y animaciones en un único archivo portable.",
+      meaning: "glTF (GL Transmission Format) es el estándar abierto que empaqueta malla, texturas y animaciones en un único archivo portable .glb.",
       gameExample: "Exportar centinela.glb desde Blender hacia Godot 4 o Three.js sin perder materiales."
     },
     {
@@ -440,8 +440,8 @@
     {
       term: "Exportación Web (HTML5 / WASM)",
       category: "3d-publicacion",
-      webAnalogy: "Compilar una SPA estática lista para subir a cualquier hosting o itch.io.",
-      meaning: "Empaquetado del juego para jugar directamente en navegador sin instalar ejecutables.",
+      webAnalogy: "Compilar una SPA (Single-Page Application, aplicación de una sola página) estática lista para subir a itch.io.",
+      meaning: "Empaquetado HTML5 + WASM (WebAssembly, binario rápido en navegador) + .pck para jugar sin instalar ejecutables.",
       gameExample: "Exportar Centinela del Faro a build/web/ para subirlo gratis a itch.io."
     }
   ];

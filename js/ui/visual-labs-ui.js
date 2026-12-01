@@ -357,11 +357,40 @@
       });
     }
 
+    const exportBtn = document.getElementById("lab3-level-export");
+    const exportBox = document.getElementById("lab3-level-export-box");
+    if (exportBtn && exportBox && typeof vis.exportLevelGridSketch === "function") {
+      exportBtn.addEventListener("click", () => {
+        const sketch = vis.exportLevelGridSketch(levelState.cells, 120);
+        if (sketch.status === "vacio") {
+          exportBox.hidden = true;
+          exportBox.textContent = "";
+          if (statusEl) {
+            updateStatusBox(statusEl, "vacio", sketch.title, sketch.message);
+          }
+          return;
+        }
+        const combined = `Rejilla ASCII (8x5):\n${sketch.ascii}\n\nJSON de coordenadas (120 px/celda):\n${sketch.json}`;
+        exportBox.textContent = combined;
+        exportBox.hidden = false;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(combined).catch(() => {});
+        }
+        if (statusEl) {
+          updateStatusBox(statusEl, sketch.status, sketch.title, sketch.message);
+        }
+      });
+    }
+
     const resetBtn = document.getElementById("lab3-level-reset");
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
         levelState = vis.createLevelGridState();
         evalResult = vis.evaluateLevelGrid(levelState.cells);
+        if (exportBox) {
+          exportBox.hidden = true;
+          exportBox.textContent = "";
+        }
         render();
       });
     }

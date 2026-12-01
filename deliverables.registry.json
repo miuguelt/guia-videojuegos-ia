@@ -1,14 +1,14 @@
 {
-  "version": "2.4.0",
+  "version": "2.5.0",
   "standard": "devbrain.educational-guide",
   "guideId": "guia-videojuegos-ia-2026",
   "status": "active",
   "sourceStatus": "Ruta técnica abierta y autoguiada para desarrolladores web que inician en videojuegos desde cero (sin marco formal institucional SENA). Nota sobre materiales de práctica: todos los escenarios, ejemplos, activos locales y datos de partida incluidos en esta guía se prepararon exclusivamente para aprender y no contienen secretos ni información real.",
   "submission": {
     "packageName": "CENTINELA-DEL-FARO-V1",
-    "format": "Repositorio Git local verificable con el proyecto centinela-del-faro/ en Godot 4 y el Portafolio de Evidencias exportado en Markdown desde el portal.",
+    "format": "Repositorio Git local verificable con el proyecto propio del aprendiz construido por micro-hitos en Godot 4, el proyecto de referencia centinela-del-faro/ y el Portafolio de Evidencias exportado en Markdown desde el portal.",
     "where": "Repositorio local de trabajo y flujo de verificación en GitHub Actions.",
-    "whatIsGraded": "Comprensión del bucle en tiempo real, elección fundamentada de motor, GDD acotado, coherencia audiovisual, uso gobernado de IA con CRTT+L y V.E.R.A., funcionamiento completo de Centinela del Faro en Godot 4, balanceo jugable, proyección a 3D y plano de publicación/transferencia.",
+    "whatIsGraded": "Comprensión del bucle en tiempo real, elección fundamentada de motor, GDD acotado, coherencia audiovisual, uso gobernado de IA con CRTT+L y V.E.R.A., construcción propia y verificada del juego base por micro-hitos en Godot 4, balanceo jugable, proyección a 3D y plano de publicación y transferencia.",
     "competencyMap": [
       {
         "evidenceType": "conocimiento",
@@ -204,7 +204,7 @@
         "Simulador 5"
       ],
       "instructions": "Prepara tu carpeta con .gitignore para Godot 4, haz tu commit base y valida un prompt CRTT+L completo en el Simulador 5.",
-      "example": "Prompt que especifica Godot 4.3, archivo destino res://scripts/jugador.gd y prohibición de sintaxis de Godot 3 como KinematicBody2D.",
+      "example": "Prompt que especifica Godot 4.7, archivo destino res://scripts/jugador.gd y prohibición de sintaxis de Godot 3 como KinematicBody2D.",
       "fields": [
         {
           "key": "prompt_crttl_entorno",
@@ -226,44 +226,64 @@
         "order": 5
       },
       "aiAssist": {
-        "prompt": "Contexto: Acabo de crear el proyecto Centinela del Faro en Godot 4.3 usando el renderizador GL Compatibility en Windows. Rol: Actúa como ingeniero líder de herramientas en Godot 4. Tarea: Redacta el contenido completo de PROJECT_CONTEXT.md con reglas de arquitectura modular, tipado estático en GDScript 4 y manejo de señales. Tono: Preciso y en español de Colombia (es-CO). Límites: Prohíbe APIs obsoletas de Godot 3 como export var, onready var o KinematicBody2D y no incluyas claves ni rutas personales.",
+        "prompt": "Contexto: Acabo de crear el proyecto Centinela del Faro en Godot 4.7 usando el renderizador GL Compatibility en Windows. Rol: Actúa como ingeniero líder de herramientas en Godot 4. Tarea: Redacta el contenido completo de PROJECT_CONTEXT.md con reglas de arquitectura modular, tipado estático en GDScript 4 y manejo de señales. Tono: Preciso y en español de Colombia (es-CO). Límites: Prohíbe APIs obsoletas de Godot 3 como export var, onready var o KinematicBody2D y no incluyas claves ni rutas personales.",
         "verify": "Aplicar V.E.R.A. comprobando que PROJECT_CONTEXT.md prohíba sintaxis Godot 3 y declare los nombres reales de carpetas."
       }
     },
     {
       "id": "H06",
       "code": "GMV-MOD-06",
-      "name": "Hito 6 · Juego Base Centinela del Faro Construido por Micro-Hitos",
-      "purpose": "Integrar jugador, colisiones, cristales con señales, drones con máquina de estados, HUD, audio WAV, dos niveles y guardado JSON.",
+      "name": "Hito 6 · Juego base construido por micro-hitos verificados",
+      "purpose": "Construir en el proyecto propio del aprendiz, y no solo inspeccionar en el de referencia, el jugador con colisiones, el escenario con muros, los recolectables por señal, un enemigo con máquina de estados, el HUD con pausa, la baliza condicional y el guardado en JSON, comprobando cada hito antes de pasar al siguiente.",
       "inputs": [
-        "Módulo 6 del portal",
-        "Carpeta centinela-del-faro/",
+        "Módulo 6 del portal, Fase 3 completa (Hito 0 al Hito 8)",
+        "Carpeta plantilla-juego-propio/ o un proyecto propio con el Hito 0 resuelto",
+        "Carpeta centinela-del-faro/ únicamente como solución de referencia",
+        "Suite centinela-del-faro/tests/test_jugabilidad.gd (npm run test:godot)",
         "Simulador 6"
       ],
-      "instructions": "Recorre los 8 micro-hitos guiados sobre centinela-del-faro/ y valida la estructura de escenas y JSON en el Simulador 6.",
-      "example": "Archivo user://save.json con {\"nivel_actual\":\"zona_torre\",\"cristales\":3,\"vida\":3,\"mejor_puntaje\":8} validado al cargar.",
+      "instructions": "Construye los hitos 0 a 8 en tu propia carpeta, con la carpeta de referencia cerrada mientras intentas cada uno. Después de cada hito, ejecuta la comprobación que indica el módulo con F6 o F5, confirma el comportamiento esperado y guarda un commit nombrando el hito. Abre la referencia solo para comparar cuando algo no coincida. Al cerrar, ejecuta npm run test:godot y valida tu esquema de guardado en el Simulador 6.",
+      "example": "Proyecto propio en D:\\juegos\\centinela-mio que corre con F5 desde el menú hasta terminar la Zona 2 sin errores en el panel Salida, con 9 commits (hito 0 a hito 8), tres capturas del juego propio y la salida GODOT_TESTS_PASSED de la suite de referencia.",
       "fields": [
         {
+          "key": "ruta_proyecto_propio",
+          "label": "Ruta de tu carpeta de proyecto y nombre de la escena principal que fijaste",
+          "type": "text"
+        },
+        {
+          "key": "resultado_pruebas",
+          "label": "Resultado de npm run test:godot y qué comprobó (o el error exacto si falló)",
+          "type": "text"
+        },
+        {
+          "key": "capturas_propias",
+          "label": "Las tres capturas de tu juego: Zona 1 en marcha, HUD con el objetivo completo y baliza desbloqueada",
+          "type": "area"
+        },
+        {
           "key": "registro_hitos_godot",
-          "label": "Resumen de escenas conectadas y prueba JSON",
+          "label": "Un commit por hito, y qué hito te costó más y por qué",
           "type": "area"
         }
       ],
       "checklist": [
-        "2 niveles y pantallas inicio/fin conectados",
-        "Simulador 6 valida esquema JSON y señales"
+        "El proyecto propio abre en Godot 4.7 y corre con F5 del menú al fin de la Zona 2 sin errores en rojo",
+        "Existen las tres capturas del juego propio (Zona 1 en marcha, HUD completo y baliza desbloqueada)",
+        "npm run test:godot se ejecutó y el aprendiz puede explicar qué verifica cada grupo de aserciones",
+        "El historial de Git muestra un commit por hito, del Hito 0 al Hito 8",
+        "El Simulador 6 valida el esquema de guardado en los 4 estados (válido, inválido, vacío y reinicio)"
       ],
-      "criterion": "Todas las rutas res:// apuntan a archivos reales y el guardado JSON valida rangos antes de restaurar partida.",
-      "instrument": "Simulador 6 + ejecución en Godot 4",
-      "evidence": "Proyecto Centinela del Faro ensamblado",
-      "nextStep": "Calibrar balanceo y depurar errores en el Módulo 7",
+      "criterion": "El juego propio se juega de principio a fin: el jugador se detiene en los muros, cada recolectable descuenta una sola vez mediante señal, el enemigo persigue más despacio que el jugador y regresa a su ruta, la pausa deja los botones operativos, la baliza solo se desbloquea al completar el objetivo y un save.json corrupto no cierra el juego. Todas las rutas res:// apuntan a archivos que existen.",
+      "instrument": "Ejecución en Godot 4 del proyecto propio + npm run test:godot sobre el proyecto de referencia + Simulador 6",
+      "evidence": "Proyecto propio jugable construido por micro-hitos, con un commit por hito",
+      "nextStep": "Calibrar balanceo y depurar con IA en el Módulo 7, sobre el juego propio",
       "evidenceType": "producto",
       "station": {
         "sectionId": "m6-fase-4",
         "order": 6
       },
       "aiAssist": {
-        "prompt": "Contexto: Trabajo en Centinela del Faro en Godot 4.3 con el autoload res://scripts/autoload/estado_juego.gd ya creado. Rol: Actúa como programador experto en GDScript 4 y persistencia local. Tarea: Escribe las funciones guardar_partida() y cargar_partida() usando FileAccess y JSON en user://save.json con valores por defecto seguros si el archivo está corrupto. Tono: Limpio, comentado y en español de Colombia (es-CO). Límites: No uses la clase File de Godot 3 ni cierres el juego si falta el archivo.",
+        "prompt": "Contexto: Trabajo en Centinela del Faro en Godot 4.7 con el autoload res://scripts/autoload/estado_juego.gd ya creado. Rol: Actúa como programador experto en GDScript 4 y persistencia local. Tarea: Escribe las funciones guardar_partida() y cargar_partida() usando FileAccess y JSON en user://save.json con valores por defecto seguros si el archivo está corrupto. Tono: Limpio, comentado y en español de Colombia (es-CO). Límites: No uses la clase File de Godot 3 ni cierres el juego si falta el archivo.",
         "verify": "Verificar uso de FileAccess.open y validación explícita de diccionario antes de asignar vida o nivel."
       }
     },
@@ -299,44 +319,57 @@
         "order": 7
       },
       "aiAssist": {
-        "prompt": "Contexto: Al ejecutar zona_muelle.tscn en Godot 4.3 aparece el error 'Invalid call. Nonexistent function move_and_slide in base Node2D' en jugador.gd. Rol: Actúa como ingeniero de depuración en Godot 4. Tarea: Explica la causa exacta del error en la jerarquía de nodos, indica qué tipo de nodo debe heredar el script y entrega un parche mínimo verificado. Tono: Didáctico y en español de Colombia (es-CO). Límites: No reescribas otros archivos del proyecto ni uses sintaxis obsoleta de Godot 3.",
+        "prompt": "Contexto: Al ejecutar zona_muelle.tscn en Godot 4.7 aparece el error 'Invalid call. Nonexistent function move_and_slide in base Node2D' en jugador.gd. Rol: Actúa como ingeniero de depuración en Godot 4. Tarea: Explica la causa exacta del error en la jerarquía de nodos, indica qué tipo de nodo debe heredar el script y entrega un parche mínimo verificado. Tono: Didáctico y en español de Colombia (es-CO). Límites: No reescribas otros archivos del proyecto ni uses sintaxis obsoleta de Godot 3.",
         "verify": "Confirmar que el nodo raíz de jugador.tscn sea CharacterBody2D y el script extienda CharacterBody2D."
       }
     },
     {
       "id": "H08",
       "code": "GMV-MOD-08",
-      "name": "Hito 8 · Proyección del Proyecto Base de 2D a 3D",
-      "purpose": "Traducir las mecánicas de Centinela del Faro a un escenario tridimensional controlando cámara orbital, modelos .glb y presupuesto de rendimiento.",
+      "name": "Hito 8 · Proyección Medida del Proyecto Base de 2D a 3D",
+      "purpose": "Traducir las mecánicas de Centinela del Faro a un escenario tridimensional con movimiento relativo a la cámara, modelos .glb y un presupuesto de fotograma medido en el editor, dejando constancia del origen y la licencia de cada activo 3D.",
       "inputs": [
         "Módulo 8 del portal",
-        "Simulador 8 (Traductor 2D → 3D)"
+        "Simulador 8 (presupuesto de fotograma y transición 2D → 3D)",
+        "Escena prototipo_3d.tscn del repositorio",
+        "Monitores de rendimiento del editor de Godot 4"
       ],
-      "instructions": "Mapea cada nodo 2D a su equivalente 3D y verifica límites de polígonos, luces y formato glTF en el Simulador 8.",
-      "example": "CharacterBody2D → CharacterBody3D, Sprite2D → MeshInstance3D (.glb de Blender), Camera2D → SpringArm3D + Camera3D con 35 mil triángulos.",
+      "instructions": "Ejecuta el prototipo 3D, gira la cámara para comprobar que avanzar lleva hacia donde ella apunta y anota del editor tres cifras: triángulos dibujados, llamadas de dibujo y tiempo de fotograma en milisegundos. Valida esas cifras contra tu plataforma objetivo en el Simulador 8 y registra el origen y la licencia de cada malla, textura o animación que uses.",
+      "example": "Objetivo portátil sin tarjeta dedicada. Medido en el editor: 38k triángulos, 280 llamadas de dibujo y 7,4 ms por fotograma con una luz con sombra (con dos subía a 11,9 ms). Nodos: CharacterBody3D + SpringArm3D + Camera3D con movimiento relativo a la cámara. Activos: faro propio en Blender y roca de Kenney (CC0, consultada el 30/11/2026).",
       "fields": [
         {
           "key": "plano_salto_3d",
-          "label": "Equivalencias 2D → 3D y presupuesto gráfico",
+          "label": "Equivalencias 2D → 3D y plataforma objetivo",
+          "type": "area"
+        },
+        {
+          "key": "presupuesto_medido_3d",
+          "label": "Cifras medidas en el editor: triángulos, llamadas de dibujo y ms por fotograma",
+          "type": "area"
+        },
+        {
+          "key": "origen_licencia_activos_3d",
+          "label": "Origen, licencia y fecha de consulta de cada activo 3D",
           "type": "area"
         }
       ],
       "checklist": [
-        "Usa formato abierto .glb",
-        "Presupuesto de polígonos y luces dentro de límites seguros"
+        "Usa formato abierto .glb y el movimiento es relativo a la cámara",
+        "Las tres cifras del fotograma se midieron en el editor, no se estimaron",
+        "Cada activo 3D declara origen, licencia y fecha de consulta"
       ],
-      "criterion": "Selecciona formatos estándar abiertos (.glb) y cuida iluminación y polígonos para equipos medios.",
-      "instrument": "Simulador 8 + lista V.E.R.A.",
-      "evidence": "Plano de transición 2D a 3D",
+      "criterion": "Selecciona formatos estándar abiertos (.glb), calcula el movimiento respecto a la cámara, sustenta el presupuesto gráfico con cifras medidas para su plataforma objetivo y documenta la licencia de uso de cada activo, incluidos los generados con IA.",
+      "instrument": "Simulador 8 + monitores de rendimiento de Godot 4 + lista V.E.R.A.",
+      "evidence": "Plano medido de transición 2D a 3D con registro de licencias",
       "nextStep": "Preparar exportación y transferencia multimotor en el Módulo 9",
-      "evidenceType": "conocimiento",
+      "evidenceType": "desempeño",
       "station": {
         "sectionId": "m8-fase-4",
         "order": 8
       },
       "aiAssist": {
-        "prompt": "Contexto: Quiero adaptar la escena del jugador de Centinela del Faro de 2D a una vista en tercera persona 3D en Godot 4.3 con un modelo exportado desde Blender. Rol: Actúa como arquitecto de videojuegos 3D en Godot 4. Tarea: Lista los nodos equivalentes para cuerpo, colisión, malla, cámara suavizada e iluminación básica, e indica la configuración de exportación recomendada en Blender. Tono: Claro y en español de Colombia (es-CO). Límites: Usa formato .glb (glTF 2.0) y no propongas más de 2 luces dinámicas con sombras.",
-        "verify": "Comprobar que la lista cite CharacterBody3D, CollisionShape3D, SpringArm3D, Camera3D y exportación glTF 2.0 (.glb)."
+        "prompt": "Contexto: Quiero adaptar la escena del jugador de Centinela del Faro de 2D a una vista en tercera persona 3D en Godot 4.7, con un modelo exportado desde Blender. Rol: Actúa como arquitecto de videojuegos 3D en Godot 4. Tarea: Lista los nodos equivalentes para cuerpo, colisión, malla, cámara suavizada, animación e iluminación básica, explica cómo calcular el movimiento respecto a la orientación de la cámara e indica la configuración de exportación recomendada en Blender. Tono: Claro y en español de Colombia (es-CO). Límites: Usa formato .glb (glTF 2.0), no propongas más de dos luces dinámicas con sombra para un portátil sin tarjeta gráfica dedicada y advierte que cada luz con sombra agrega un pase de render completo.",
+        "verify": "Comprobar que la lista cite CharacterBody3D, CollisionShape3D, SpringArm3D, Camera3D, AnimationTree y exportación glTF 2.0 (.glb), y que el movimiento se calcule a partir de la base de la cámara aplanada sobre el plano del suelo."
       }
     },
     {
@@ -407,7 +440,7 @@
         "order": 10
       },
       "aiAssist": {
-        "prompt": "Contexto: Quiero agregar cooperativo local/LAN para 2 jugadores a Centinela del Faro en Godot 4.3. Rol: Actúa como ingeniero de redes en Godot 4. Tarea: Diseña lobby.tscn con ENetMultiplayerPeer, MultiplayerSpawner y MultiplayerSynchronizer a 20 Hz validando cristales en el servidor. Tono: Claro y en español de Colombia (es-CO). Límites: Usa sintaxis oficial de Godot 4 y no modifiques el guardado local.",
+        "prompt": "Contexto: Quiero agregar cooperativo local/LAN para 2 jugadores a Centinela del Faro en Godot 4.7. Rol: Actúa como ingeniero de redes en Godot 4. Tarea: Diseña lobby.tscn con ENetMultiplayerPeer, MultiplayerSpawner y MultiplayerSynchronizer a 20 Hz validando cristales en el servidor. Tono: Claro y en español de Colombia (es-CO). Límites: Usa sintaxis oficial de Godot 4 y no modifiques el guardado local.",
         "verify": "Confirmar uso de ENetMultiplayerPeer, @rpc de Godot 4 y multiplayer.is_server()."
       }
     },
@@ -443,8 +476,31 @@
         "order": 11
       },
       "aiAssist": {
-        "prompt": "Contexto: Quiero mejorar dron_patrulla.gd en Centinela del Faro (Godot 4.3) para que rodee obstáculos y no vea detrás de los muros. Rol: Actúa como especialista en IA de videojuegos en Godot 4. Tarea: Agrega NavigationAgent2D, RayCast2D y una máquina de 5 estados (PATRULLA, ALERTA, PERSECUCION, BUSQUEDA, RETORNO) con pausa de aviso de 0.5 s. Tono: Modular y en español de Colombia (es-CO). Límites: Usa nodos de Godot 4.3 y mantén intacta la señal jugador_tocado.",
+        "prompt": "Contexto: Quiero mejorar dron_patrulla.gd en Centinela del Faro (Godot 4.7) para que rodee obstáculos y no vea detrás de los muros. Rol: Actúa como especialista en IA de videojuegos en Godot 4. Tarea: Agrega NavigationAgent2D, RayCast2D y una máquina de 5 estados (PATRULLA, ALERTA, PERSECUCION, BUSQUEDA, RETORNO) con pausa de aviso de 0.5 s. Tono: Modular y en español de Colombia (es-CO). Límites: Usa nodos de Godot 4.7 y mantén intacta la señal jugador_tocado.",
         "verify": "Comprobar uso de NavigationAgent2D, RayCast2D y actualización por Timer sin saturar el frame."
+      }
+    }
+  ],
+  "optionalArtifacts": [
+    {
+      "id": "RUTA-AUTOEVAL",
+      "code": "GMV-RUTA-OPT",
+      "name": "Autoevaluación de la Ruta Profesional (opcional)",
+      "required": false,
+      "purpose": "Comprobar que el proyecto propio cumple el criterio de salida de cada fase del ciclo de vida antes de avanzar.",
+      "instructions": "Completa la autoevaluación de cada fase en la Ruta Profesional y adjunta el artefacto que la respalda (GDD, commit, plan de pruebas, página publicada o postmortem).",
+      "checklist": [
+        "Autoevaluación en verde por fase",
+        "Enlace al artefacto que respalda cada fase"
+      ],
+      "criterion": "Cada fase en verde está respaldada por un artefacto verificable; la captura sola no cuenta.",
+      "instrument": "Autoevaluaciones deterministas de ruta-profesional.html",
+      "evidence": "Capturas de las autoevaluaciones y enlaces a los artefactos",
+      "evidenceType": "producto",
+      "station": {
+        "page": "ruta-profesional.html",
+        "sectionId": "ciclo-titulo",
+        "order": 12
       }
     }
   ]

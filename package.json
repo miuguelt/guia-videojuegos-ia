@@ -6,8 +6,8 @@
   "scripts": {
     "generate:godot-assets": "node tools/generate-godot-assets.mjs",
     "package:game": "pwsh -NoProfile -ExecutionPolicy Bypass -File tools/package-centinela-zip.ps1",
-    "test": "node --test tests/portal.test.mjs tests/godot-project.test.mjs tests/start.test.mjs",
-    "test:ci": "node --test --experimental-test-coverage --test-coverage-include=\"**/js/core/*.js\" --test-coverage-include=\"**/js/data/*.js\" --test-coverage-include=\"**/tools/godot-asset-lib.cjs\" --test-coverage-functions=100 --test-coverage-lines=95 --test-coverage-branches=85 tests/portal.test.mjs tests/godot-project.test.mjs tests/start.test.mjs",
+    "test": "node --test tests/portal.test.mjs tests/godot-project.test.mjs tests/start.test.mjs tests/ruta.test.mjs",
+    "test:ci": "node --test --experimental-test-coverage --test-coverage-include=\"**/js/core/*.js\" --test-coverage-include=\"**/js/data/*.js\" --test-coverage-include=\"**/tools/godot-asset-lib.cjs\" --test-coverage-functions=100 --test-coverage-lines=95 --test-coverage-branches=85 tests/portal.test.mjs tests/godot-project.test.mjs tests/start.test.mjs tests/ruta.test.mjs",
     "test:godot": "node tools/run-godot-tests.mjs"
   }
 }

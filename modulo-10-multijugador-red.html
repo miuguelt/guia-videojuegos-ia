@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Módulo 10: multijugador en red con Godot 4, autoridad del servidor, ENetMultiplayerPeer y llamadas a procedimiento remoto validadas." />
   <title>Módulo 10 · Multijugador Tradicional en Red (Godot 4)</title>
   <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
   <link rel="stylesheet" href="css/tokens.css" />
@@ -33,6 +34,8 @@
         <ul class="sidebar-nav">
           <li><a class="sidebar-link" href="index.html"><span>Inicio · Ruta Completa</span></a></li>
           <li><a class="sidebar-link" href="primeros-pasos-godot.html"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="tu-segundo-juego.html"><span>Tu Segundo Juego</span></a></li>
+          <li><a class="sidebar-link" href="ruta-profesional.html"><span>Ruta Profesional</span></a></li>
           <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
           <li><a class="sidebar-link" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
@@ -55,10 +58,10 @@
       <section class="hero-banner">
         <span class="badge">Módulo 10 de 11 · Juego en red en tiempo real sin blockchain</span>
         <h1>Multijugador tradicional en Godot 4: RPC, autoridad de servidor y sincronización</h1>
-        <p>Si ya trabajaste APIs web REST o WebSockets, conoces la regla básica: nunca confíes en lo que envía el navegador del usuario. En videojuegos en red ocurre exactamente lo mismo. En este módulo aprendes cómo conectar dos o más jugadores en red local o internet usando <strong>ENetMultiplayerPeer</strong>, <strong>MultiplayerSpawner</strong>, <strong>MultiplayerSynchronizer</strong> y llamadas <code>@rpc</code> seguras.</p>
+        <p>Si ya trabajaste APIs web REST o WebSockets, conoces la regla básica: nunca confíes en lo que envía el navegador del usuario. En videojuegos en red ocurre exactamente lo mismo. En este módulo aprendes cómo conectar dos o más jugadores en red local o internet usando <strong>ENetMultiplayerPeer</strong>, <strong>MultiplayerSpawner</strong>, <strong>MultiplayerSynchronizer</strong> y llamadas <code>@rpc</code> (<em>Remote Procedure Call</em>, Llamada a Procedimiento Remoto) seguras.</p>
         <div class="summary-strip">
           <strong>En 30 segundos · Qué dominarás en este módulo</strong>
-          <p>Entenderás la diferencia entre autoridad de servidor y cliente, evitarás el saturamiento de red sincronizando a 20 Hz con interpolación, y validarás tu topología multijugador en el Simulador 10.</p>
+          <p>Entenderás la diferencia entre autoridad de servidor y cliente, evitarás el saturamiento de red sincronizando a 20 <strong>Hz</strong> (hercios, es decir, 20 envíos por segundo) con interpolación, y validarás tu topología multijugador en el Simulador 10.</p>
         </div>
       </section>
 
@@ -73,16 +76,24 @@
         <div id="m10-fase-1" class="phase-panel" role="tabpanel">
           <div class="concept-plain-box">
             <strong>En palabras simples (qué es un «servidor autoritativo» y <code>@rpc</code>)</strong>
-            <p>Cuando dos personas juegan por red, cada computador podría intentar contar sus propios puntos o hacer trampa. Por eso un equipo actúa como <strong>árbitro (servidor autoritativo)</strong>: los demás le avisan «quiero moverme a la derecha» y el árbitro confirma si el movimiento es válido y si alguien tocó un cristal. Una llamada <code>@rpc</code> es simplemente el mensaje que viaja por red para pedir o avisar esa acción.</p>
+            <p>Cuando dos personas juegan por red, cada computador podría intentar contar sus propios puntos o hacer trampa. Por eso un equipo actúa como <strong>árbitro (servidor autoritativo)</strong>: los demás le avisan «quiero moverme a la derecha» y el árbitro confirma si el movimiento es válido y si alguien tocó un cristal. Una llamada <code>@rpc</code> (<em>Remote Procedure Call</em>, Llamada a Procedimiento Remoto) es simplemente el mensaje que viaja por red para pedir o avisar esa acción.</p>
           </div>
           <div class="phase-jump-bar">
             <span><strong>Pon a prueba tu arquitectura de red:</strong> valida autoridad y tasa de sincronización en el Simulador 10.</span>
             <button type="button" class="btn btn-primary" data-jump-phase="m10-fase-3">Probar Simulador 10 de Red →</button>
           </div>
           <h2>Del backend web al servidor autoritativo de juego</h2>
+
+          <div class="callout callout-warn">
+            <strong>Antes de empezar: este módulo es una rama aparte, no un paso del juego base.</strong>
+            <p><em>Centinela del Faro</em> es un juego de un jugador y <strong>no tiene una sola línea de red</strong>: no encontrarás <code>ENetMultiplayerPeer</code> ni <code>@rpc</code> en <code>centinela-del-faro/</code>, y no es un olvido. Añadir red al juego base obligaría a reescribir el movimiento, el daño y el guardado, y el entregable del Módulo 9 sigue siendo el juego de un jugador que ya construiste.</p>
+            <p>Entonces, qué haces aquí: aprendes el modelo de autoridad —quién decide qué, y por qué el cliente nunca decide— y, si construyes algo, lo haces como <strong>prototipo separado</strong> en su propio proyecto. Tu evidencia en la estación H10 es la <em>decisión argumentada</em> sobre si tu juego necesita red y con qué topología: eso es lo que se evalúa, no una implementación. Es el mismo criterio del Módulo 8 con el prototipo 3D.</p>
+            <p>Esto es trabajo de verdad, no teoría de relleno: si vienes del desarrollo web, aquí está el punto donde tu experiencia con servidores vale más que la de cualquier recién llegado a los videojuegos, y también donde la intuición web engaña, porque un juego no puede esperar la respuesta del servidor para dibujar el siguiente fotograma.</p>
+          </div>
+
           <p>En una aplicación web, el servidor valida el pago y el saldo en la base de datos. En un videojuego multijugador, el <strong>anfitrión o servidor dedicado</strong> cumple ese mismo papel: es el único dueño de las vidas, los cristales disponibles y las colisiones reales.</p>
           <ol class="steps-list">
-            <li><strong>Peer de transporte (<code>ENetMultiplayerPeer</code>):</strong> abre un puerto UDP liviano para crear servidor (<code>create_server</code>) o conectar clientes (<code>create_client</code>) con mínima latencia.</li>
+            <li><strong>Peer de transporte (<code>ENetMultiplayerPeer</code>):</strong> abre un puerto <strong>UDP</strong> (<em>User Datagram Protocol</em>, protocolo liviano de paquetes en tiempo real) para crear servidor (<code>create_server</code>) o conectar clientes (<code>create_client</code>) con mínima latencia.</li>
             <li><strong><code>MultiplayerSpawner</code>:</strong> replica automáticamente las escenas de jugadores nuevos hacia todos los clientes conectados sin duplicar código manual.</li>
             <li><strong><code>MultiplayerSynchronizer</code>:</strong> envía posición y animación a una tasa controlada (por ejemplo <code>20 Hz</code>) mientras cada cliente interpola el movimiento visual entre paquetes.</li>
             <li><strong>Anotación <code>@rpc</code>:</strong> permite invocar funciones remotas solo cuando el servidor autoriza la acción, separando entradas del jugador de efectos confirmados.</li>
@@ -127,7 +138,10 @@
           </details>
 
           <section class="quiz-card" data-quiz-block aria-labelledby="m10-quiz-titulo">
-            <h3 id="m10-quiz-titulo">Comprobación rápida · 3 preguntas antes de pasar a la comparación</h3>
+            <div class="lab-header">
+              <h3 id="m10-quiz-titulo">Comprobación rápida · 3 preguntas antes de pasar a la comparación</h3>
+              <button type="button" class="btn" data-quiz-reset>Reiniciar chequeo</button>
+            </div>
             <div class="quiz-question" data-quiz-question data-correct="1">
               <p><strong>1. En una arquitectura con servidor autoritativo, ¿quién decide de verdad si el jugador recogió un cristal o recibió daño?</strong></p>
               <div class="btn-row">
@@ -135,7 +149,7 @@
                 <button type="button" class="btn" data-quiz-option data-why="Correcto: los clientes proponen entradas, pero solo el nodo donde multiplayer.is_server() es verdadero confirma colisiones, cristales y vidas.">El servidor/anfitrión validando con <code>multiplayer.is_server()</code>.</button>
                 <button type="button" class="btn" data-quiz-option data-why="El HUD solamente muestra en pantalla el estado que recibe; no gobierna la lógica de red.">El nodo HUD de cada jugador.</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="quiz-question" data-quiz-question data-correct="0">
               <p><strong>2. ¿Para qué sirve el nodo <code>MultiplayerSynchronizer</code> en Godot 4?</strong></p>
@@ -144,7 +158,7 @@
                 <button type="button" class="btn" data-quiz-option data-why="La carga de escenarios .tscn la gestionan SceneTree y MultiplayerSpawner, no el sincronizador de propiedades.">Para descargar mapas completos desde internet.</button>
                 <button type="button" class="btn" data-quiz-option data-why="El emparejamiento en tiendas o lobbies requiere APIs externas o servidores dedicados.">Para publicar juegos automáticamente en Steam.</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="quiz-question" data-quiz-question data-correct="2">
               <p><strong>3. ¿Cómo puedes probar un modo multijugador local en Godot sin necesitar dos computadores físicos?</strong></p>
@@ -153,7 +167,7 @@
                 <button type="button" class="btn" data-quiz-option data-why="Un export HTML5 estático en navegador no actúa como herramienta rápida de depuración simultánea del editor.">Abriendo dos pestañas del Bloc de notas.</button>
                 <button type="button" class="btn" data-quiz-option data-why="Correcto: Godot permite lanzar 2 o más ventanas desde Depurar → Ejecutar múltiples instancias apuntando a 127.0.0.1.">Activando <code>Depurar → Ejecutar múltiples instancias</code> (2 ventanas en <code>127.0.0.1</code>).</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="lab-result" data-quiz-summary data-state="reset" role="status"><p>Responde las 3 preguntas para verificar tu comprensión del módulo.</p></div>
           </section>
@@ -197,11 +211,23 @@
               <strong>Prompt CRTT+L · Añadir modo cooperativo local (2 jugadores) a Centinela del Faro</strong>
               <button type="button" class="btn" data-copy-target="#prompt-m10-1">Copiar prompt</button>
             </div>
-            <pre><code id="prompt-m10-1">Contexto: Centinela del Faro ya funciona en modo individual en Godot 4.3 con jugador.tscn, cristal_energia.tscn y EstadoJuego.
+            <pre><code id="prompt-m10-1">Contexto: Centinela del Faro ya funciona en modo individual en Godot 4.7 con jugador.tscn, cristal_energia.tscn y EstadoJuego.
 Rol: Actúa como ingeniero especialista en redes multijugador en Godot 4.
 Tarea: Propón un lobby mínimo con botones "Crear partida" y "Unirse (127.0.0.1)" usando ENetMultiplayerPeer, un MultiplayerSpawner para jugadores y un MultiplayerSynchronizer a 20 Hz, validando la recolección de cristales únicamente cuando multiplayer.is_server() sea verdadero.
 Tono: Didáctico, paso a paso y en español de Colombia (es-CO).
 Límites: Usa sintaxis oficial de Godot 4 (@rpc y get_multiplayer_authority), nunca NetworkedMultiplayerENet de Godot 3, y no cambies la lógica de guardado JSON local.</code></pre>
+          </article>
+
+          <article class="prompt-box">
+            <div class="prompt-box-header">
+              <strong>Prompt CRTT+L #2 · Sobrevivir a la latencia y a las desconexiones</strong>
+              <button type="button" class="btn" data-copy-target="#prompt-m10-2">Copiar prompt</button>
+            </div>
+            <pre><code id="prompt-m10-2">Contexto: Mi cooperativo de dos jugadores en Godot 4.7 ya usa ENetMultiplayerPeer con autoridad del servidor y sincroniza a 20 Hz, pero el movimiento del otro jugador se ve a saltos y una desconexión deja la partida colgada.
+Rol: Actúa como ingeniero de redes de videojuegos en Godot 4.
+Tarea: Explica cómo interpolar la posición del jugador remoto entre paquetes para que se vea fluido sin romper la autoridad del servidor, y cómo detectar la caída de un par con las señales de multijugador para liberar su personaje y avisar en el HUD sin cerrar la partida.
+Tono: Claro y en español de Colombia (es-CO).
+Límites: Mantén la validación de cristales y de daño en el servidor, no bajes la frecuencia de sincronización por debajo de 20 Hz y no uses temporizadores para simular el estado de la conexión.</code></pre>
           </article>
 
           <section class="lab-card" data-classification="simulación" aria-labelledby="lab10-titulo">
@@ -244,6 +270,29 @@ Límites: Usa sintaxis oficial de Godot 4 (@rpc y get_multiplayer_authority), nu
             </div>
           </section>
 
+          <section class="lab-card" data-classification="simulación" aria-labelledby="lab10-sync-titulo">
+            <div class="lab-header">
+              <h3 id="lab10-sync-titulo">Reloj visual · Frecuencia, latencia e interpolación</h3>
+              <span class="badge">Clasificación: simulación visual</span>
+            </div>
+            <p>Tres marcadores recorren la misma pista: dónde está el jugador según el servidor, dónde lo vio el último paquete recibido y dónde se dibuja después de interpolar. Baja la frecuencia y sube la latencia para ver por qué un cooperativo se siente mal sin que nada falle en el código.</p>
+            <div class="grid-cards">
+              <div class="lab-field">
+                <label for="lab10-sync-hz">Frecuencia de sincronización (Hz)</label>
+                <input id="lab10-sync-hz" type="range" min="2" max="60" step="1" value="20" />
+              </div>
+              <div class="lab-field">
+                <label for="lab10-sync-lat">Latencia de la red (ms)</label>
+                <input id="lab10-sync-lat" type="range" min="0" max="500" step="10" value="80" />
+              </div>
+            </div>
+            <canvas id="lab10-sync-canvas" class="visual-lab-canvas" width="600" height="190" aria-label="Tres pistas paralelas que comparan la posición del servidor, la del último paquete recibido y la posición interpolada que ve el jugador"></canvas>
+            <div class="lab-result" id="lab10-sync-status" data-state="reset" role="status">
+              <strong>Reloj de red listo</strong>
+              <p>Mueve la frecuencia y la latencia para ver el desfase entre lo que decide el servidor y lo que ve el jugador.</p>
+            </div>
+          </section>
+
           <section class="exercise-ladder" aria-labelledby="m10-ladder-titulo">
             <h3 id="m10-ladder-titulo">Escalera de 3 ejercicios · De local a servidor autoritativo</h3>
             <article class="exercise-step card-subtle">
@@ -257,7 +306,7 @@ Límites: Usa sintaxis oficial de Godot 4 (@rpc y get_multiplayer_authority), nu
             <article class="exercise-step card-subtle">
               <span class="badge badge-warn">Ejercicio B · Modificar con pistas (completa el prompt CRTT+L)</span>
               <p>Completa la <strong>Tarea</strong> y los <strong>Límites</strong> para blindar un <code>@rpc</code> de recolección contra clientes tramposos:</p>
-              <pre><code id="prompt-m10-exb">Contexto: En Centinela del Faro cooperativo (Godot 4.3) el cliente envía su entrada y el anfitrión usa ENetMultiplayerPeer.
+              <pre><code id="prompt-m10-exb">Contexto: En Centinela del Faro cooperativo (Godot 4.7) el cliente envía su entrada y el anfitrión usa ENetMultiplayerPeer.
 Rol: Actúa como ingeniero de seguridad y redes en Godot 4.
 Tarea: [Completa aquí: pide añadir una validación en el servidor que compruebe distancia máxima al cristal antes de emitir la confirmación @rpc].
 Tono: Técnico, claro y en español de Colombia (es-CO).
@@ -271,6 +320,69 @@ Límites: [Completa aquí: prohíbe confiar en puntajes enviados por el cliente 
               <span class="badge badge-ok">Ejercicio C · Diseñar la arquitectura de red de tu segundo juego</span>
               <p>Define en la estación H10 si tu segundo juego propio seguirá como experiencia individual o si añadirá modo cooperativo para 2–4 jugadores con servidor autoritativo, detallando qué replica el <code>MultiplayerSynchronizer</code> y qué valida el anfitrión.</p>
             </article>
+          </section>
+
+          <section class="card-subtle" data-godot-hands-on aria-labelledby="m10-manos-titulo">
+            <div class="hands-on-header">
+              <h3 id="m10-manos-titulo">Manos a la obra en Godot 4 · Prueba 2 instancias en red en tu mismo PC</h3>
+              <span class="badge">8 min en Godot 4</span>
+            </div>
+            <p>No necesitas dos computadores para probar multijugador en Godot 4. Configura un prototipo mínimo con <code>ENetMultiplayerPeer</code> y ejecuta dos ventanas a la vez.</p>
+            <figure class="figure-slot">
+              <svg role="img" aria-label="Prueba local de multijugador con 2 instancias en Godot 4: Ventana 1 actúa como Host en puerto 7777 con multiplayer.is_server() y Ventana 2 se conecta a 127.0.0.1 intercambiando mensajes @rpc" viewBox="0 0 840 165">
+                <rect x="20" y="25" width="235" height="108" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"></rect>
+                <text x="36" y="54" fill="var(--ok)" font-size="13" font-weight="700">Ventana 1 · Anfitrión (Host)</text>
+                <text x="36" y="76" fill="var(--text-main)" font-size="11">create_server(7777, 4)</text>
+                <text x="36" y="96" fill="var(--text-main)" font-size="11">Valida con is_server()</text>
+                <text x="36" y="115" fill="var(--text-muted)" font-size="10">Autoridad real de puntos</text>
+
+                <line x1="255" y1="68" x2="355" y2="68" stroke="var(--accent)" stroke-width="2.5"></line>
+                <line x1="355" y1="92" x2="255" y2="92" stroke="var(--warn)" stroke-width="2.5"></line>
+
+                <rect x="355" y="34" width="130" height="88" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+                <text x="420" y="65" text-anchor="middle" fill="var(--accent-strong)" font-size="12" font-weight="700">@rpc</text>
+                <text x="420" y="85" text-anchor="middle" fill="var(--text-main)" font-size="11">ENet local</text>
+                <text x="420" y="103" text-anchor="middle" fill="var(--text-muted)" font-size="10">20 Hz máx.</text>
+
+                <line x1="485" y1="68" x2="585" y2="68" stroke="var(--accent)" stroke-width="2.5"></line>
+                <line x1="585" y1="92" x2="485" y2="92" stroke="var(--warn)" stroke-width="2.5"></line>
+
+                <rect x="585" y="25" width="235" height="108" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+                <text x="601" y="54" fill="var(--accent-strong)" font-size="13" font-weight="700">Ventana 2 · Cliente local</text>
+                <text x="601" y="76" fill="var(--text-main)" font-size="11">create_client("127.0.0.1", 7777)</text>
+                <text x="601" y="96" fill="var(--text-main)" font-size="11">Envía intención o entrada</text>
+                <text x="601" y="115" fill="var(--text-muted)" font-size="10">Recibe estado validado</text>
+              </svg>
+              <figcaption>Diagrama práctico 10: con «Múltiples instancias = 2» en Godot 4 pruebas servidor y cliente sin salir de tu equipo.</figcaption>
+            </figure>
+            <ol class="steps-list">
+              <li>Crea una escena <code>Control</code> sencilla con dos botones: <code>CrearPartida</code> (Host en puerto <code>7777</code>) y <code>Unirse</code> (Cliente a <code>127.0.0.1</code>).</li>
+              <li>Conecta ambos botones al script de red usando <code>ENetMultiplayerPeer.new()</code> y asigna el peer a <code>multiplayer.multiplayer_peer</code>.</li>
+              <li>Añade una función decorada con <code>@rpc("any_peer", "call_local")</code> donde solo el servidor (<code>if not multiplayer.is_server(): return</code>) sume puntaje o valide acciones.</li>
+              <li>En el menú superior de Godot 4 abre <strong>Depurar → Personalizar instancias de ejecución</strong>, activa <strong>Habilitar múltiples instancias</strong> con valor <code>2</code> y presiona <kbd>F5</kbd>.</li>
+              <li>En la ventana 1 presiona <strong>CrearPartida</strong> y en la ventana 2 presiona <strong>Unirse</strong> para ver sincronización real en localhost.</li>
+            </ol>
+            <pre><code>func crear_anfitrion() -&gt; void:
+	var peer: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
+	peer.create_server(7777, 4)
+	multiplayer.multiplayer_peer = peer
+
+func unirse_local() -&gt; void:
+	var peer: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
+	peer.create_client("127.0.0.1", 7777)
+	multiplayer.multiplayer_peer = peer</code></pre>
+            <article class="prompt-box">
+              <div class="prompt-box-header">
+                <strong>Prompt CRTT+L #3 · Crear escena de lobby local con servidor autoritativo en Godot 4</strong>
+                <button type="button" class="btn" data-copy-target="#prompt-m10-3">Copiar prompt</button>
+              </div>
+              <pre><code id="prompt-m10-3">Contexto: Quiero probar multijugador cooperativo para 2 jugadores en Godot 4.7 usando ENetMultiplayerPeer en red local (127.0.0.1:7777).
+Rol: Actúa como ingeniero de red en Godot 4.
+Tarea: Escribe el script completo de una escena lobby_red.tscn con botones CrearPartida y Unirse, aparición de jugadores con MultiplayerSpawner y una llamada @rpc validada con multiplayer.is_server().
+Tono: Práctico y en español de Colombia (es-CO).
+Límites: Usa sintaxis exclusiva de Godot 4 (@rpc, ENetMultiplayerPeer), prohíbe confiar en puntajes enviados por el cliente y explica cómo probar con 2 instancias desde Depurar.</code></pre>
+            </article>
+            <p><strong>Comprobación observable (2 instancias + F5):</strong> al conectar la segunda ventana, ambas muestran los dos personajes y solo el servidor autoriza cambios de estado.</p>
           </section>
         </div>
 
@@ -291,7 +403,7 @@ Límites: [Completa aquí: prohíbe confiar en puntajes enviados por el cliente 
             </div>
             <div class="btn-row">
               <button type="button" class="btn" data-evidence-save>Guardar en Portafolio</button>
-              <span data-evidence-status></span>
+              <span data-evidence-status role="status"></span>
             </div>
           </div>
 
@@ -300,6 +412,12 @@ Límites: [Completa aquí: prohíbe confiar en puntajes enviados por el cliente 
             <a class="btn btn-primary" href="modulo-11-ia-enemigos-navegacion.html">Siguiente: Módulo 11 (IA de Enemigos) →</a>
           </div>
         </div>
+      </section>
+
+      <section class="card" data-comprender-mejor aria-label="Para comprender mejor">
+        <h2>Para comprender mejor</h2>
+        <p>La red es como jugar ajedrez por correo: cada jugada tarda en llegar y alguien debe ser el árbitro que decide qué pasó de verdad. Ese árbitro es la autoridad del servidor.</p>
+        <div class="callout callout-ok"><strong>¿Cómo sé que lo hice bien?</strong><p>Si puedes explicar quién tiene la autoridad en tu topología, qué pasa con 150 ms de latencia y por qué tu juego necesita o no necesita red, decidiste con criterio.</p></div>
       </section>
 
       <footer class="portal-footer">
@@ -312,6 +430,7 @@ Límites: [Completa aquí: prohíbe confiar en puntajes enviados por el cliente 
 
   <script defer src="devbrain-prose.js" data-devbrain-prose-runtime></script>
   <script defer src="js/data/guide-catalog.js"></script>
+  <script defer src="js/registro-entregables.js"></script>
   <script defer src="js/core/store.js"></script>
   <script defer src="js/core/simulators-foundation.js"></script>
   <script defer src="js/core/simulators-production.js"></script>
@@ -320,5 +439,7 @@ Límites: [Completa aquí: prohíbe confiar en puntajes enviados por el cliente 
   <script defer src="js/ui/portal-ui.js"></script>
   <script defer src="js/ui/labs-ui.js"></script>
   <script defer src="js/ui/quiz-ui.js"></script>
+  <script defer src="js/core/simulators-visual-extra.js"></script>
+  <script defer src="js/ui/visual-labs-extra-ui.js"></script>
 </body>
 </html>

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Módulo 7: game feel, balanceo jugable, perfilado con los monitores de rendimiento de Godot y diagnóstico de errores de consola con ayuda de IA." />
   <title>Módulo 7 · Game Feel, Pruebas y Depuración con IA</title>
   <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
   <link rel="stylesheet" href="css/tokens.css" />
@@ -33,6 +34,8 @@
         <ul class="sidebar-nav">
           <li><a class="sidebar-link" href="index.html"><span>Inicio · Ruta Completa</span></a></li>
           <li><a class="sidebar-link" href="primeros-pasos-godot.html"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="tu-segundo-juego.html"><span>Tu Segundo Juego</span></a></li>
+          <li><a class="sidebar-link" href="ruta-profesional.html"><span>Ruta Profesional</span></a></li>
           <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
           <li><a class="sidebar-link" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
@@ -83,8 +86,28 @@
           <div class="grid-cards">
             <article class="card-subtle"><h3>1. Cámara suave</h3><p><code>position_smoothing_enabled = true</code> en <code>Camera2D</code> elimina sacudidas bruscas al girar.</p></article>
             <article class="card-subtle"><h3>2. Invulnerabilidad justa</h3><p>Tras recibir daño, 1,1 segundos de parpadeo evitan perder las 3 vidas en un solo roce.</p></article>
-            <article class="card-subtle"><h3>3. Respuesta multisensorial</h3><p>Cada cristal combina desaparición inmediata, actualización del HUD y tono ascendente WAV.</p></article>
+            <article class="card-subtle"><h3>3. Respuesta multisensorial</h3><p>Cada cristal combina un golpe de escala con <code>create_tween()</code>, destello de partículas, actualización del HUD y tono ascendente WAV.</p></article>
             <article class="card-subtle"><h3>4. Balance matemático</h3><p>Jugador (210 px/s) siempre supera al dron en persecución (135 px/s) para permitir esquivar.</p></article>
+          </div>
+
+          <h3>La herramienta del tercer pilar: <code>create_tween()</code></h3>
+          <p>Un cristal que desaparece de golpe se recoge; un cristal que se infla un instante y se apaga se <em>siente</em> recogido. La diferencia son cuatro líneas, y no hace falta animar nada a mano ni crear un <code>AnimationPlayer</code>: <code>create_tween()</code> interpola una propiedad entre dos valores durante un tiempo dado, y se descarta solo al terminar.</p>
+          <pre><code># En cristal_energia.gd, al momento de recoger: golpe de escala y apagado.
+var efecto := create_tween().set_parallel(true)
+efecto.tween_property(_sprite, "scale", Vector2(1.6, 1.6), 0.18) \
+	.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+efecto.tween_property(_sprite, "modulate:a", 0.0, 0.22)</code></pre>
+          <div class="callout">
+            <strong>Las tres decisiones que hacen que se sienta bien, y no solo que se mueva.</strong>
+            <ul class="steps-list">
+              <li><strong>Duración corta.</strong> Entre <code>0,12</code> y <code>0,25</code> segundos. Más allá de un cuarto de segundo el jugador ya no lo lee como respuesta a lo que hizo, sino como una espera.</li>
+              <li><strong>Curva, no línea.</strong> <code>EASE_OUT</code> arranca rápido y frena: es lo que da la sensación de impacto. Una interpolación lineal se ve mecánica. <code>TRANS_BACK</code> agrega un pequeño sobrepaso, el «rebote» que se nota sin poder nombrarlo.</li>
+              <li><strong>En paralelo.</strong> <code>set_parallel(true)</code> hace que escala y transparencia corran juntas. En cadena, el cristal primero crecería y después se apagaría, y el efecto duraría el doble.</li>
+            </ul>
+          </div>
+          <div class="callout callout-warn">
+            <strong>Dónde no usarlo.</strong>
+            <p><code>create_tween()</code> sirve para lo que se mira, no para lo que choca: no interpoles la posición de un <code>CharacterBody2D</code>, porque le quitas el control a la física y el personaje empezará a atravesar muros. Para mover cuerpos sigue <code>velocity</code> y <code>move_and_slide()</code> dentro de <code>_physics_process</code>. Y cada llamada crea un objeto nuevo: si la haces en cada fotograma, acumulas cientos de interpolaciones peleando por la misma propiedad.</p>
           </div>
 
           <h3>Flujo profesional cuando aparece un error rojo en la consola</h3>
@@ -140,6 +163,18 @@
             </ul>
           </details>
 
+          <details class="accordion-card">
+            <summary>Medir antes de optimizar: monitores de rendimiento y perfilador de Godot</summary>
+            <p>Cuando el juego se siente lento, la reacción instintiva es borrar cosas al azar. El camino profesional es el contrario: medir primero, porque el culpable casi nunca es el que uno sospecha. A 60 cuadros por segundo tienes <strong>16,7 ms</strong> por fotograma para todo; a 30, tienes 33,3 ms. Esa cifra es tu presupuesto y conviene tenerla presente.</p>
+            <ul class="steps-list">
+              <li><strong>Monitores de rendimiento.</strong> Con el juego corriendo desde el editor, el panel de depuración muestra gráficas en vivo. Las tres que importan: tiempo de fotograma (si pasa de 16,7 ms no llegas a 60 cuadros), tiempo de proceso y tiempo de física. Separar proceso de física te dice de inmediato si el problema está en tu lógica o en las colisiones.</li>
+              <li><strong>Perfilador</strong> (<em>Profiler</em>). Registra cuánto tarda cada función tuya por fotograma y las ordena de mayor a menor. Es lo que convierte «va lento» en «la función que revisa enemigos se está ejecutando 200 veces por cuadro».</li>
+              <li><strong>Desde el código,</strong> <code>Performance.get_monitor()</code> te deja mostrar esas mismas cifras en pantalla durante una prueba. Es la forma de medir en el equipo de otra persona, que es donde de verdad importa: tu computador no es el de quien va a jugar.</li>
+              <li><strong>Formas de colisión visibles.</strong> En el menú de depuración puedes activar la vista de las formas de colisión. Es lo primero que se revisa cuando el personaje se queda trabado, atraviesa un muro o recibe daño sin tocar nada: casi siempre la forma no coincide con el dibujo.</li>
+            </ul>
+            <p><strong>La regla práctica:</strong> no optimices nada que no hayas medido, y vuelve a medir después de cada cambio. Optimizar a ciegas suele hacer el código más difícil de leer sin ganar un solo milisegundo. Y si trabajas en 3D, el Módulo 8 reparte ese mismo presupuesto entre geometría, llamadas de dibujo y sombras.</p>
+          </details>
+
           <section class="quiz-card" data-quiz-block aria-labelledby="m7-quiz-titulo">
             <div class="lab-header">
               <h3 id="m7-quiz-titulo">Chequeo rápido de comprensión (3 preguntas)</h3>
@@ -152,7 +187,7 @@
                 <button type="button" class="btn" data-quiz-option data-why="Exacto: el jugador debe tener margen justo para reaccionar y rodear columnas.">Para que quien juega pueda esquivar con habilidad</button>
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: Godot permite cualquier velocidad positiva en float.">Porque Godot 4 limita los enemigos a 135</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="quiz-question" data-quiz-question data-correct="0">
               <p><strong>2.</strong> ¿Qué es lo primero que debes hacer durante una prueba de <em>playtesting silencioso</em>?</p>
@@ -161,7 +196,7 @@
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: guiar verbalmente oculta fallos reales de señalización.">Decirle en voz alta cada paso que debe hacer</button>
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: editar código antes de observar no ataca la causa real.">Reescribir todos los scripts si falla algo</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="quiz-question" data-quiz-question data-correct="2">
               <p><strong>3.</strong> Cuando aparece un error rojo en Godot, ¿qué le entregas a la IA con CRTT+L?</p>
@@ -170,7 +205,7 @@
                 <button type="button" class="btn" data-quiz-option data-why="Incorrecto: una foto borrosa sin archivo ni línea obliga al asistente a adivinar.">Solo una foto recortada sin texto ni archivo</button>
                 <button type="button" class="btn" data-quiz-option data-why="Exacto: mensaje literal, archivo afectado y qué acción lo disparó.">El error literal, archivo, línea y acción que lo provocó</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="lab-result" data-quiz-summary data-state="reset" role="status"><p></p></div>
           </section>
@@ -220,11 +255,11 @@ func recibir_dano(cantidad: int = 1) -&gt; void:
 
           <article class="prompt-box">
             <div class="prompt-box-header">
-              <strong>Prompt CRTT+L #1 · Lista de playtesting de casos límite</strong>
+              <strong>Prompt CRTT+L #1 · Lista de playtesting (pruebas de juego) de casos límite</strong>
               <button type="button" class="btn" data-copy-target="#prompt-m7-1">Copiar prompt</button>
             </div>
-            <pre><code id="prompt-m7-1">Contexto: Acabo de completar los 2 niveles de Centinela del Faro en Godot 4.3 y quiero probarlo a fondo antes de enviarlo a otras personas.
-Rol: Actúa como ingeniero de QA especializado en videojuegos 2D.
+            <pre><code id="prompt-m7-1">Contexto: Acabo de completar los 2 niveles de Centinela del Faro en Godot 4.7 y quiero probarlo a fondo antes de enviarlo a otras personas.
+Rol: Actúa como ingeniero de QA (Quality Assurance, aseguramiento de calidad) especializado en videojuegos 2D.
 Tarea: Entrega una lista de 8 pruebas manuales de jugabilidad cubriendo pausa en medio del nivel, recolección simultánea, primer arranque sin archivo de guardado, victoria final y colisiones contra esquinas.
 Tono: Claro, accionable y en español de Colombia (es-CO).
 Límites: Cada prueba debe indicar acción exacta y resultado esperado observable sin requerir librerías externas.</code></pre>
@@ -235,7 +270,7 @@ Límites: Cada prueba debe indicar acción exacta y resultado esperado observabl
               <strong>Prompt CRTT+L #2 · Diagnosticar un error real de consola en Godot 4</strong>
               <button type="button" class="btn" data-copy-target="#prompt-m7-2">Copiar prompt</button>
             </div>
-            <pre><code id="prompt-m7-2">Contexto: Al ejecutar Centinela del Faro en Godot 4.3 aparece en consola este mensaje exacto: [pega el error literal] dentro de [archivo .gd].
+            <pre><code id="prompt-m7-2">Contexto: Al ejecutar Centinela del Faro en Godot 4.7 aparece en consola este mensaje exacto: [pega el error literal] dentro de [archivo .gd].
 Rol: Actúa como ingeniero de depuración en Godot 4.
 Tarea: En Fase 1 explica cuál es la causa raíz en el árbol de nodos o tipos GDScript 4; en Fase 2 entrega el parche mínimo corregido.
 Tono: Didáctico y en español de Colombia (es-CO).
@@ -314,20 +349,69 @@ Límites: No reescribas otros archivos del proyecto ni uses sintaxis obsoleta de
             <article class="exercise-step card-subtle">
               <span class="badge badge-warn">Ejercicio B · Modificar con pistas (completa el prompt CRTT+L)</span>
               <p>Completa la <strong>Tarea</strong> y los <strong>Límites</strong> para agregar un breve retroceso o destello de daño más claro sin romper el HUD:</p>
-              <pre><code id="prompt-m7-exb">Contexto: En jugador.gd (Godot 4.3) ya existe _invulnerable_restante = tiempo_invulnerable y la señal jugador_herido.
+              <pre><code id="prompt-m7-exb">Contexto: En jugador.gd (Godot 4.7) ya existe _invulnerable_restante = tiempo_invulnerable y la señal jugador_herido.
 Rol: Actúa como especialista en game feel y depuración en Godot 4.
 Tarea: [Completa aquí: pide añadir un cambio de color breve o sacudida suave de Camera2D al recibir daño y verificar que vuelva a su estado normal].
 Tono: Didáctico y en español de Colombia (es-CO).
 Límites: [Completa aquí: exige mantener _invulnerable_restante sin crear nodos duplicados ni usar sintaxis de Godot 3].</code></pre>
               <details class="solution-details">
                 <summary>Ver ejemplo resuelto de prompt CRTT+L (Ejercicio B)</summary>
-                <p><strong>Tarea:</strong> Cuando <code>recibir_dano()</code> se active, tiñe brevemente <code>modulate = Color(1, 0.45, 0.45)</code> por 0,15 s y desplaza suavemente el <code>offset</code> de <code>Camera2D</code> volviendo a <code>Vector2.ZERO</code>.<br /><strong>Límites:</strong> Conserva intacto <code>_invulnerable_restante</code>, no crees nodos adicionales y usa sintaxis válida de Godot 4.3.</p>
+                <p><strong>Tarea:</strong> Cuando <code>recibir_dano()</code> se active, tiñe brevemente <code>modulate = Color(1, 0.45, 0.45)</code> por 0,15 s y desplaza suavemente el <code>offset</code> de <code>Camera2D</code> volviendo a <code>Vector2.ZERO</code>.<br /><strong>Límites:</strong> Conserva intacto <code>_invulnerable_restante</code>, no crees nodos adicionales y usa sintaxis válida de Godot 4.7.</p>
               </details>
             </article>
             <article class="exercise-step card-subtle">
               <span class="badge badge-ok">Ejercicio C · Pulir y probar tu segundo juego paralelo</span>
               <p>Aplica una ventana de invulnerabilidad o respuesta sonora/visual en tu segundo juego paralelo, ejecuta 3 sesiones de <strong>playtesting silencioso</strong> sin dar pistas verbales y registra en la estación H07 los 2 ajustes concretos que surgieron de observar a tus jugadores.</p>
             </article>
+          </section>
+
+          <section class="card-subtle" data-godot-hands-on aria-labelledby="m7-manos-titulo">
+            <div class="hands-on-header">
+              <h3 id="m7-manos-titulo">Manos a la obra en Godot 4 · Cámara suave, destello <code>create_tween()</code> y depurador</h3>
+              <span class="badge">7 min en Godot 4</span>
+            </div>
+            <p>Aplica estos tres ajustes directos en el editor para transformar la sensación de respuesta y cazar errores sin adivinar.</p>
+            <figure class="figure-slot">
+              <svg role="img" aria-label="Línea de tiempo del Game Feel al recibir un impacto: t=0.0s choque con sonido y señal, t=0.18s destello con create_tween y seguimiento suave de Camera2D, t=1.0s fin de invulnerabilidad" viewBox="0 0 840 155">
+                <line x1="65" y1="68" x2="775" y2="68" stroke="var(--accent)" stroke-width="3"></line>
+                <rect x="25" y="18" width="215" height="90" rx="10" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2"></rect>
+                <text x="41" y="45" fill="var(--warn)" font-size="12" font-weight="700">t = 0.0 s · Impacto</text>
+                <text x="41" y="65" fill="var(--text-main)" font-size="11">Suena dano.wav y se activa</text>
+                <text x="41" y="82" fill="var(--text-main)" font-size="11">_invulnerable_restante = 1.0</text>
+
+                <rect x="295" y="18" width="250" height="90" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+                <text x="311" y="45" fill="var(--accent-strong)" font-size="12" font-weight="700">t = 0.0 → 0.18 s · Respuesta</text>
+                <text x="311" y="65" fill="var(--text-main)" font-size="11">create_tween() tiñe modulate</text>
+                <text x="311" y="82" fill="var(--text-main)" font-size="11">Camera2D sigue con Speed 6.0</text>
+
+                <rect x="600" y="18" width="215" height="90" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"></rect>
+                <text x="616" y="45" fill="var(--ok)" font-size="12" font-weight="700">t = 1.0 s · Recuperado</text>
+                <text x="616" y="65" fill="var(--text-main)" font-size="11">Control limpio sin bloqueo</text>
+                <text x="616" y="82" fill="var(--text-main)" font-size="11">Punto F9 verifica en vivo</text>
+              </svg>
+              <figcaption>Diagrama práctico 7: cómo se combinan invulnerabilidad justa, destello visual y seguimiento suave de cámara.</figcaption>
+            </figure>
+            <ol class="steps-list">
+              <li><strong>Cámara suave:</strong> abre <code>scenes/entidades/jugador.tscn</code>, selecciona el nodo hijo <code>Camera2D</code> y en el <strong>Inspector</strong> activa <strong>Position Smoothing → Enabled</strong> con <strong>Speed = 6.0</strong>.</li>
+              <li><strong>Destello de daño con <code>create_tween()</code>:</strong> en <code>scripts/jugador.gd</code>, cuando el jugador recibe daño, anima el color <code>modulate</code> hacia rojo suave y devuélvelo a blanco en 0.18 s sin bloquear el movimiento.</li>
+              <li><strong>Depurar en vivo:</strong> haz clic en el margen izquierdo de la línea <code>_invulnerable_restante = tiempo_invulnerable</code> para poner un punto rojo de interrupción (o presiona <kbd>F9</kbd>), corre con <kbd>F5</kbd> y choca contra un dron para inspeccionar variables en el panel inferior <strong>Depurador → Pila</strong>.</li>
+            </ol>
+            <pre><code>func _destello_dano() -&gt; void:
+	var tween: Tween = create_tween()
+	modulate = Color(1.0, 0.45, 0.45)
+	tween.tween_property(self, "modulate", Color.WHITE, 0.18)</code></pre>
+            <article class="prompt-box">
+              <div class="prompt-box-header">
+                <strong>Prompt CRTT+L #3 · Añadir Game Feel y parpadeo seguro con create_tween()</strong>
+                <button type="button" class="btn" data-copy-target="#prompt-m7-3">Copiar prompt</button>
+              </div>
+              <pre><code id="prompt-m7-3">Contexto: En mi proyecto de Godot 4.7 el jugador recibe daño en jugador.gd y quiero que se sienta claro sin bloquear los controles ni romper la física.
+Rol: Actúa como especialista en Game Feel y depuración en Godot 4.
+Tarea: Entrega el código GDScript 4 de un efecto breve con create_tween() sobre modulate y escala, más los pasos en el Inspector para suavizar Camera2D y verificar en Depurador que no queden errores rojos.
+Tono: Claro y en español de Colombia (es-CO).
+Límites: Prohibido animar position con create_tween() en CharacterBody2D y prohibido usar nodos Tween de Godot 3.</code></pre>
+            </article>
+            <p><strong>Comprobación observable (F5 + F9):</strong> la cámara sigue al jugador con suavidad, el golpe tiñe brevemente el sprite y el depurador se detiene justo en tu línea al activar <code>F9</code>.</p>
           </section>
         </div>
 
@@ -337,7 +421,7 @@ Límites: [Completa aquí: exige mantener _invulnerable_restante sin crear nodos
             <li class="checklist-item"><input type="checkbox" id="chk-m7-v" data-vera-check="m7-v" /><label for="chk-m7-v"><strong>V · Verificar:</strong> Comprobaste que la velocidad del jugador supera la del dron y hay ventana de invulnerabilidad activa.</label></li>
             <li class="checklist-item"><input type="checkbox" id="chk-m7-e" data-vera-check="m7-e" /><label for="chk-m7-e"><strong>E · Examinar:</strong> Probaste los cuatro estados del Simulador 7 y verificaste el menú de pausa con <code>Esc / P</code>.</label></li>
             <li class="checklist-item"><input type="checkbox" id="chk-m7-r" data-vera-check="m7-r" /><label for="chk-m7-r"><strong>R · Revisar:</strong> Validaste que la consola de Depuración no arroje errores ni rutas rotas al cambiar de nivel.</label></li>
-            <li class="checklist-item"><input type="checkbox" id="chk-m7-a" data-vera-check="m7-a" /><label for="chk-m7-a"><strong>A · Atribuir:</strong> Documentaste tus ajustes de balanceo en la estación H07.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m7-a" data-vera-check="m7-a" /><label for="chk-m7-a"><strong>A · Atribuir:</strong> Documentaste tus ajustes de balanceo y las cifras que mediste antes y después en la estación H07.</label></li>
           </ul>
 
           <div class="evidence-station" data-evidence-station="H07">
@@ -348,7 +432,7 @@ Límites: [Completa aquí: exige mantener _invulnerable_restante sin crear nodos
             </div>
             <div class="btn-row">
               <button type="button" class="btn" data-evidence-save>Guardar en Portafolio</button>
-              <span data-evidence-status></span>
+              <span data-evidence-status role="status"></span>
             </div>
           </div>
 
@@ -357,6 +441,12 @@ Límites: [Completa aquí: exige mantener _invulnerable_restante sin crear nodos
             <a class="btn btn-primary" href="modulo-8-salto-2d-a-3d.html">Continuar al Módulo 8 · El Salto de 2D a 3D →</a>
           </div>
         </div>
+      </section>
+
+      <section class="card" data-comprender-mejor aria-label="Para comprender mejor">
+        <h2>Para comprender mejor</h2>
+        <p>El game feel es la sazón: los ingredientes son los mismos, pero una pizca de temblor de cámara, un sonido a tiempo y una pausa de impacto cambian el plato. Depurar es probar la sopa antes de servirla.</p>
+        <div class="callout callout-ok"><strong>¿Cómo sé que lo hice bien?</strong><p>Si tres personas juegan sin tu ayuda y las cifras de tus ajustes (velocidad, invulnerabilidad, radio del dron) cambiaron por lo que observaste y no por intuición, balanceaste con evidencia.</p></div>
       </section>
 
       <footer class="portal-footer">
@@ -368,6 +458,7 @@ Límites: [Completa aquí: exige mantener _invulnerable_restante sin crear nodos
 
   <script defer src="devbrain-prose.js" data-devbrain-prose-runtime></script>
   <script defer src="js/data/guide-catalog.js"></script>
+  <script defer src="js/registro-entregables.js"></script>
   <script defer src="js/core/store.js"></script>
   <script defer src="js/core/simulators-foundation.js"></script>
   <script defer src="js/core/simulators-production.js"></script>

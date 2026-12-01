@@ -65,3 +65,171 @@
 - **Evolución real de `centinela-del-faro/` en Godot 4.7.2 (`tools/godot-asset-lib.cjs`, `downloads/centinela-del-faro.zip`, `js/data/centinela-bundle.js`):**
   - Se generó la hoja animada `assets/sprites/guardiana_sheet.png` (128×32, 4 fotogramas; `8 PNG + 3 WAV`) conectada a `AnimatedSprite2D` en `jugador.tscn`/`jugador.gd`, `CPUParticles2D` (`Destello`) en `cristal_energia.tscn`/`cristal_energia.gd`, capas/máscaras explícitas en `project.godot` y entidades, y la nueva **Zona 3 táctica jugable** (`scenes/niveles/zona_faro_tactico.tscn` con `TileMapLayer`, malla horneada `NavigationRegion2D`, 5 cristales y 2 enemigos `DronTactico` en `scripts/dron_tactico.gd` con `NavigationAgent2D` y `RayCast2D`).
 - **Validación verificada (#23):** `npm run package:game` (`centinela-del-faro.zip` 87 624 bytes y 64 archivos en `centinela-bundle.js`), `npm run test:ci` (`14/14` en verde, `100,00 %` funciones/líneas, `97,89 %` ramas), `npm run test:godot` (`29/29 PASS:`, `GODOT_TESTS_PASSED`), `Test-PromptCanon.ps1`, `Test-DevBrainEducationalGuide.ps1 -Strict`, `Test-GuideDeliverables.ps1 -Strict`, `Test-WebQuality.ps1` (`39 archivos, 0 errores, 0 advertencias`) y QA en navegador sobre `http://localhost:8051/guides/guia-videojuegos-ia/`.
+
+## Iteración 8 · 2026-11-30 (Módulo 8 a nivel profesional, coherencia transversal y auditoría del workspace)
+
+- **Código 3D de referencia corregido (`centinela-del-faro/`):** `scripts/jugador_3d.gd` pasó a calcular el movimiento **respecto a la base de la cámara aplanada sobre el plano del suelo**, que es el error número uno al pasar de 2D a 3D y que el propio módulo presentaba como enfoque profesional. Se añadieron gravedad desde `ProjectSettings`, salto con `is_on_floor()` y la acción `saltar`, giro interpolado con `lerp_angle()` con guarda para dirección casi vertical, capas `3d_physics` espejando las 2D, colisión real del faro, `AudioStreamPlayer3D` y un nodo con `visibility_range` como ejemplo de nivel de detalle.
+- **Módulo 8 reescrito:** callout «cuándo NO pasar a 3D», tabla de equivalencias ampliada con animación y navegación, acordeones de escala y ejes Blender→Godot, elección de motor de render (Forward+ / Mobile / Compatibility), comparación antipatrón contra solución con los dos bloques de GDScript, SVG del presupuesto de fotograma, protocolo «malla de IA → producción» en siete pasos, acordeones de animación 3D con `AnimationTree` y de perfilado con los monitores de Godot, y un tercer prompt CRTT+L.
+- **Era de la IA:** carril nuevo de generadores de malla y rigging en el Módulo 8 (Meshy, Tripo, Rodin, Mixamo, Rigify) y de imagen, voz y música en el Módulo 4, con el recuadro de licencias que antes no existía en ninguna página: el derecho depende del plan vigente **al generar**, «gratis» puede exigir atribución, y tener licencia no es ser dueño. Toda condición marcada `[POR CONFIRMAR]`.
+- **Simulador 8 ampliado:** `evaluate2dTo3dLab` incorpora llamadas de dibujo, materiales únicos y plataforma objetivo con umbrales propios, y devuelve el reparto del fotograma en milisegundos. El modelo de costo es explícito: cada luz con sombra agrega un pase de render, de modo que una escena puede respetar todos los límites por separado y aun así no caber.
+- **Hito H08 elevado de `conocimiento` a `desempeño`:** era el único hito avanzado en el que el aprendiz no construía ni medía nada. Ahora exige tres cifras tomadas del editor y el registro de origen y licencia de cada activo.
+- **Cuatro laboratorios visuales nuevos** en los módulos que no tenían ninguno: comparador de motores por perfil (M2), auditor de los cinco pilares CRTT+L (M5), semáforo de publicación (M9) y reloj de sincronización en red con interpolación (M10), en `js/core/simulators-visual-extra.js` y `js/ui/visual-labs-extra-ui.js`.
+- **Huecos estructurales cerrados:** M11 recibió el bloque de dos carriles de IA que era el único módulo sin él; M10 y M11, su segundo prompt CRTT+L; M9, M10 y M11, el botón de reinicio del chequeo. Los once módulos quedaron uniformes en carriles, prompts y reinicio.
+- **Contenido que faltaba:** Git LFS y `.gitattributes` para binarios (M5), perfilado y presupuesto de fotograma (M7), plataformas objetivo y niveles de equipo (M9), navegación `NavigationRegion3D` y `NavigationAgent3D` como puente desde el Módulo 8 (M11).
+- **Coherencia transversal:** 79 reemplazos llevaron el portal de «Godot 4.3» a «Godot 4.7 o superior», se unificó Blender 5.3 (el Módulo 8 citaba dos versiones en la misma página), se fijó «corte vertical» como forma canónica, se añadió `<meta name="description">` a las 15 páginas, fecha de vigencia visible en portada y guía docente, `role="status"` en la retroalimentación del chequeo y en el aviso de guardado, y `card-subtle` en los ejercicios de M1, M2, M4 y M5 para que el componente se vea igual en los once. El Módulo 8 pasó de 3 a 4 horas y el curso de 30 a 31, con la secuencia didáctica del manifiesto corregida (sumaba 24 frente a 30 declaradas).
+- **Correcciones menores con efecto real:** el reinicio del visor `SpringArm3D` devolvía valores distintos a los iniciales; los informes de los simuladores usaban punto decimal en lugar de coma; `docs/architecture/README.md` contenía un carácter de control que rompía el enlace a las excepciones; `AGENTS.md` enlazaba dos documentos inexistentes; había dos ADR numerados `001`.
+- **Documentación de arquitectura:** `ADR-003` registra la decisión de profundidad técnica 3D y el tratamiento de la IA generativa; `docs/architecture/exceptions.md` declara las excepciones vigentes al presupuesto modular; `docs/AUDITORIA_GUIAS_WORKSPACE.md` recoge la auditoría de las nueve guías educativas del workspace.
+- **Contención horizontal en pantallas estrechas (Regla 7.4):** medir las 15 páginas a 320 px destapó un desbordamiento que ninguna compuerta detectaba, porque no es un problema de clases sino de cálculo de ancho mínimo. Una rejilla de una sola pista toma como mínimo el ancho de su contenido, así que un identificador como `ProjectSettings.get_setting("physics/3d/default_gravity")` o un bloque de GDScript estiraba el contenedor y arrastraba toda la página. Se corrigió en cuatro lugares: `minmax(0, 1fr)` en los 23 contenedores de una columna y en `.portal-shell`, `.grid-two` e `.ia-lanes`; `max-inline-size: 100%` en `pre`; `overflow-wrap: anywhere` en el código en prosa con su `text-layout-exception` declarada, porque `break-word` no reduce el ancho mínimo intrínseco; y `.btn-row > *` acotado para que una opción de chequeo con etiqueta larga baje de línea. Verificado en las **15 páginas y todas sus fases a 320, 390, 768, 1440, 1920 y 2560 px: cero desbordamientos**. La prueba 12 fija esas invariantes para que no vuelvan.
+- **Validación medida:** `npm run test:ci` en verde (**17 pruebas**, **100,00 % funciones**, **100,00 % líneas**, **98,04 % ramas**); `npm run test:godot` con **43 aserciones `PASS:`** contra Godot Engine 4.7.2 y salida `GODOT_TESTS_PASSED`; `Test-PromptCanon.ps1` código `0`; `Test-GuideDeliverables.ps1 -Strict` (`status: passed`, 11 estaciones, portafolio activo); `Test-DevBrainEducationalGuide.ps1 -Strict` (`status: passed`, 0 errores, 0 advertencias); auditoría de la Regla 7.4 sobre 3 194 archivos del workspace sin ningún hallazgo en esta guía; `npm run package:game` regenerado (`89 943` bytes, 64 archivos sincronizados).
+
+## Iteración 9 · 2026-11-30 (Carril de construcción desde cero y evidencia de producto)
+
+Pregunta que originó la iteración: si el contenido guía de verdad al aprendiz en la **construcción**
+de videojuegos. La ruta estaba completa en todo menos en el acto de construir, y lo medido fue
+concreto: **1 de 15 páginas** traía pasos de editor, **6 de esos 8 bloques** estaban dentro de
+acordeones cerrados, **ninguna página** enseñaba a crear un proyecto nuevo ni a declarar el Mapa de
+Entrada, la suite de **43 aserciones** tenía **0 referencias** en el portal, y el hito de producto
+`H06` pedía una nota de texto libre sobre la carpeta ya resuelta. La decisión completa está en
+[`ADR-004`](docs/architecture/ADR/ADR-004-carril-de-construccion-desde-cero.md).
+
+- **Rampa de entrada completada (`primeros-pasos-godot.html`):** paso nuevo para crear un proyecto
+  en blanco con sus cuatro decisiones (nombre, carpeta vacía, renderizador `GL Compatibility` y por
+  qué) y la primera escena en seis pasos: nodo raíz, hijo visible, guardar como `.tscn`, adjuntar
+  script, fijar escena principal y la diferencia entre `F5`, `F6` y `F8`. Antes la página solo
+  enseñaba a **importar** el proyecto terminado.
+- **Los cinco bloqueos del minuto uno,** que no estaban en ninguna parte: SmartScreen bloqueando el
+  ejecutable portable, «no hay escena principal definida», el aviso de conversión entre versiones
+  4.x, la reimportación tras borrar `.godot/` y la sangría mixta al pegar código de un chat.
+  Registrados como `ERR-09` a `ERR-13` en el glosario, que pasa de 8 a 13 bloqueos.
+- **Módulo 6 reestructurado: de lectura guiada a construcción.** Los 8 bloques «Pasos en Godot 4»
+  subieron al cuerpo visible de la Fase 3 y la «Lectura guiada» de `jugador.gd` y `dron_patrulla.gd`
+  bajó a un acordeón, declarada como la respuesta para comparar **después** de intentar cada hito.
+  El encabezado dejó de ofrecer «inspeccionarlo, jugarlo y recrearlo» como tres opciones
+  equivalentes: la ruta es construir en carpeta propia.
+- **Hito 0, que no tiene prompt:** proyecto, carpetas, las **6 acciones del Mapa de Entrada**, los
+  **5 nombres de capas de física**, `git init` y el `PROJECT_CONTEXT.md` propio. Es lo único que la
+  IA no puede hacer, y omitirlo deja al jugador del Hito 2 sin moverse **sin ningún error en rojo**.
+- **Nueve bloques «Comprueba antes de seguir»** (Hito 0 al 8) con qué tecla presionar, qué debe
+  verse u oírse, el fallo más probable con su causa, y qué verifica la suite automática.
+- **La suite de pruebas deja de ser invisible:** el Módulo 6 enseña `npm run test:godot`, explica
+  qué comprueban las aserciones y pide escribir la comprobación equivalente para la escena propia.
+- **`H06` pasa de nota libre a evidencia de producto:** 4 campos (ruta del proyecto propio,
+  resultado de las pruebas, tres capturas del juego propio y un *commit* por hito), 5 ítems de
+  chequeo observables y un criterio que nombra los comportamientos exigidos. Misma corrección que la
+  Iteración 8 aplicó a `H08`, ahora sobre el hito donde más pesaba. Registro en versión `2.5.0`.
+- **El contrato del registro se renderiza en las 11 estaciones.** `js/registro-entregables.js` era
+  código muerto que ninguna página cargaba: ahora `portal-ui.js` lo lee y pinta el criterio de
+  aceptación, lo que el registro debe incluir y la lista de chequeo. El guardado no cambió, sigue
+  siendo una nota por estación, para no partir el Portafolio exportable.
+- **El juego propio del aprendiz recibe andamio:** carpeta `plantilla-juego-propio/` con el Hito 0
+  resuelto (renderizador, resolución, 6 acciones, 5 capas, `.gitignore` y `PROJECT_CONTEXT.md` con
+  huecos), dejando la escena principal y el Autoload sin definir **a propósito**. Nueva página
+  `tu-segundo-juego.html` con las tres opciones del Módulo 3, los 6 hitos con criterio observable y
+  mensaje de *commit*, y el hilo completo de qué avanza ese proyecto en cada módulo. El portal pasa
+  de 15 a **16 páginas**, enlazadas desde las 16.
+- **Herramienta de empaquetado generalizada:** `tools/package-centinela-zip.ps1` produce ahora dos
+  paquetes y dos módulos de descarga offline (`CentinelaBundle` y `PlantillaBundle`), y
+  `portal-ui.js` enruta cada botón al suyo con su propio mensaje de estado.
+- **Defectos de contenido corregidos, lo que el portal enseñaba sin que existiera:**
+  - El Ejercicio B del Módulo 8 afirmaba que el `.glb` del repositorio «trae tres animaciones en un
+    `AnimationPlayer` importado». `faro_estilizado.glb` es un edificio estático, `tools/generar_faro_blender.py`
+    no crea ninguna acción y **ninguna de las 12 escenas declara `AnimationPlayer`**. El ejercicio
+    ahora parte de la verdad —`Jugador3D` es una cápsula sin animaciones— y empieza por comprobar
+    qué trae el modelo que el aprendiz consiga, anotando los nombres reales de las pistas.
+  - Los bloques «PROFESIONAL» de los módulos 6 y 8 eran fragmentos sin firma de función: un
+    `return {}` suelto da error de parseo al pegarlo. Ahora son funciones completas y copiables,
+    tomadas del código real (`_leer_diccionario_guardado()` y `direccion_relativa_a_camara()`).
+  - `Tween` / `create_tween()` no aparecía en el portal **ni en el proyecto**, en una guía con un
+    módulo dedicado al *game feel*. Entra como herramienta del tercer pilar en el Módulo 7, con las
+    tres decisiones que lo hacen funcionar y dónde no usarlo, y se implementa en `cristal_energia.gd`
+    como golpe de recogida.
+  - El Módulo 1 presentaba `Input.get_vector("mover_izquierda", …)` **cuatro módulos antes** de que
+    el Módulo 5 enseñara el Mapa de Entrada. Aviso en el sitio donde aparece el código.
+  - `_process` y `_physics_process` se contrastaban sin regla de decisión. Ahora es explícita: si el
+    resultado puede chocar con algo va en `_physics_process`; si solo se ve, en `_process`.
+  - `change_scene_to_file` aparecía **una vez** en todo el portal, con cinco escenas que
+    transicionan. Se explica en el Hito 7, junto con por qué el Autoload del Hito 1 es lo único que
+    sobrevive al cambio de escena.
+  - `AudioStreamPlayer` aparecía cuatro veces en el portal y **una sola en el módulo de audio**. El
+    Módulo 4 añade los tres nodos de reproducción, el volumen en decibelios (y por qué `0` no es
+    silencio), los buses y el bucle de música, que se activa en la importación y no en el nodo.
+  - El HUD se enseñaba solo como `CanvasLayer`, sin anclas ni contenedores. El Hito 6 añade anclaje
+    y `HBoxContainer`/`VBoxContainer`, porque la interfaz por coordenadas funciona en la pantalla
+    del aprendiz y se desarma al exportar.
+  - Las ramas del Módulo 8 (prototipo 3D) y del Módulo 10 (red, con **cero líneas de red** en el
+    proyecto) no se declaraban como tales. Las dos lo declaran ahora: son prototipos aparte, el
+    entregable del Módulo 9 sigue siendo el juego 2D y su evidencia es la decisión argumentada.
+  - El título de la escalera se escribía de dos formas («Escalera de 3 ejercicios» en 7 módulos y
+    «Escalera de práctica en 3 niveles» en 4), lo que hacía que una búsqueda por una de ellas
+    pareciera revelar módulos sin escalera. Unificado en los once.
+  - `centinela-del-faro/PROJECT_CONTEXT.md` nombraba `pantalla_victoria.gd` y `pantalla_derrota.gd`,
+    que no existen. Corregido a `pantalla_final.gd`, con la suite de pruebas y la regla de
+    interpolaciones documentadas.
+- **Horas:** el Módulo 6 pasa de 4 a **6 horas** y el curso de 31 a **33**; la fase de apropiación
+  del manifiesto, de 7 a 9. Construir no cabía en las 4 horas que bastaban para leer. Actualizado en
+  el manifiesto, el catálogo, la portada, la guía docente y el README.
+- **Guía docente:** recuadro nuevo sobre qué cambia en el Módulo 6 (el aprendiz construye en su
+  carpeta y la referencia se queda cerrada), por qué el Hito 0 decide la clase y cómo usar los
+  bloques de comprobación como ritmo de la sesión.
+- **Prueba 13 nueva** (`tests/portal.test.mjs`): vigila la rampa de entrada, los `ERR-09` a
+  `ERR-13`, el Hito 0 con sus 6 acciones y 5 capas, los 8 bloques de pasos de editor, los 9 de
+  comprobación, que **ningún hito quede escondido en un acordeón**, el hilo de las 11 estaciones en
+  la página del juego propio, que las 16 páginas la enlacen, que la plantilla declare entrada y
+  capas y deje escena principal y Autoload sin definir, que `H06` exija 4 campos y 5 comprobaciones,
+  la coherencia de horas entre manifiesto y catálogo, el título unificado de la escalera, y que
+  `create_tween()` exista en el código y el Módulo 8 no afirme que el `.glb` trae animaciones.
+- **Validación medida:** `npm run test:ci` en verde (**18 pruebas**, **100,00 % funciones**,
+  **100,00 % líneas**, **98,05 % ramas**); `npm run test:godot` con **64 aserciones `PASS:`** contra
+  Godot Engine 4.7.2 y salida `GODOT_TESTS_PASSED` (43 previas más 21: el golpe de recogida
+  interpolado, las 6 acciones de entrada y los 5 nombres de capa del Hito 0, el reinicio de partida
+  del Hito 8 y el refresco reactivo del HUD del Hito 6); `Validate-HtmlCodeBlocks.ps1 -Mode audit` sobre 16
+  archivos con 0 incidencias; `Test-PromptCanon.ps1` código `0`;
+  `Test-DevBrainEducationalGuide.ps1 -Strict` (`status: passed`, 0 errores, 0 advertencias);
+  `Test-GuideDeliverables.ps1 -Strict` (`status: passed`, 11 estaciones, portafolio activo);
+  auditoría estática de la Regla 7.4 con 0 hallazgos y auditoría visual de las **16 páginas en 112
+  vistas (320, 390, 768, 1440, 1920 y 2560 px) con 0 hallazgos**; `npm run package:game` regenerando
+  `centinela-del-faro.zip` (`90 791` bytes, 64 archivos) y `plantilla-juego-propio.zip`
+  (`7 585` bytes, 10 archivos).
+- **Pendiente que esta iteración no cierra:** el recorrido de extremo a extremo con una persona
+  aprendiz real. Ahora está acotado: partir de `plantilla-juego-propio/` y llegar al Hito 2 con un
+  jugador que se mueve, sin abrir la carpeta de referencia. Si algún paso obliga a mirar la
+  solución, ese paso está incompleto.
+
+
+## Iteración 10 · 2026-11-30 (GDD descargable, recuadros «Para comprender mejor» y Ruta Profesional)
+- **GDD descargable de «Centinela del Faro» y plantilla en blanco:**
+  - `downloads/gdd-centinela-del-faro.html`: documento offline-first e imprimible (`@media print` para guardar como PDF desde el navegador) con las 13 secciones del juego ejemplo alineadas con el Módulo 3 y `centinela-del-faro/PROJECT_CONTEXT.md`.
+  - `downloads/plantilla-gdd.md`: plantilla en blanco para que cada persona redacte el GDD de su propio proyecto.
+  - Enlaces directos incorporados en `modulo-3-gdd-vertical-slice.html`.
+- **Recuadros didácticos en los 11 módulos:**
+  - Se añadió el bloque `data-comprender-mejor` («Para comprender mejor») en `modulo-1` a `modulo-11` con una analogía del concepto central y la sección verificable «¿Cómo sé que lo hice bien?».
+- **Ruta Profesional (`ruta-profesional.html`):**
+  - Nueva página final del portal enlazada desde la barra lateral, `index.html`, `modulo-9-publicacion-multimotor.html` y `modulo-11-ia-enemigos-navegacion.html`.
+  - Recorre las 7 fases del ciclo de vida (concepción, preproducción/GDD, prototipo, producción por hitos, pruebas/QA, lanzamiento y mantenimiento) con entregable, errores comunes, 2 diagramas SVG inline del flujo, tabla comparativa «Bien hecho» frente a «Mal hecho», 5 plantillas descargables en `downloads/` (`plantilla-gdd.md`, `plan-hitos-backlog.md`, `plan-pruebas-qa.md`, `checklist-lanzamiento.md`, `postmortem.md`) y autoevaluaciones deterministas sin `setTimeout` (`js/core/route-assessment.js` + `js/ui/route-ui.js`).
+  - `deliverables.registry.json` registra la autoevaluación de la ruta (`RUTA-AUTOEVAL`) como evidencia opcional (`required: false`).
+- **Validación medida:** `npm run test:ci` en verde (**25 pruebas**, **99,95 % funciones**, **97,94 % líneas**, **100,00 % ramas**, incluyendo `tests/ruta.test.mjs`), `Test-PromptCanon.ps1` código `0`, `Validate-HtmlCodeBlocks.ps1 -Mode audit` sobre `18` archivos con `0` incidencias, `Test-WebQuality.ps1` sobre `47` archivos con `0` errores y `0` advertencias, `Test-DevBrainEducationalGuide.ps1 -Strict` (`status: passed`), `Test-GuideDeliverables.ps1 -Strict` (`status: passed`) y `text-layout-audit.mjs --fail-on-violations` código `0`.
+
+## Iteración 11 · 2026-11-30 (Prototipado rápido de niveles / Greyboxing con IA controlada)
+- **Módulo 3 (`modulo-3-gdd-vertical-slice.html`):**
+  - Se incorporó la sección práctica **«Cómo prototipar niveles rápido (*Greyboxing* antes del arte)»** con las 3 métricas espaciales mínimas (tamaño del jugador, ancho mínimo de pasillo de `2,5×` a `3×` y zona segura inicial) y nota de equivalencia 3D con `CSGBox3D` hacia el Módulo 8.
+  - Se añadió el **Prompt CRTT+L #3** de prototipado controlado en 2 pasos: primero boceto ASCII + JSON validado contra métricas y la Regla de los 4 pasos, y luego traducción controlada a bloques `StaticBody2D` + `ColorRect` sin inventar mecánicas ni romper rutas `res://`.
+  - Se amplió el Constructor visual de nivel 8×5 con el botón `#lab3-level-export` y el visor `#lab3-level-export-box` mediante `exportLevelGridSketch` (`js/core/simulators-visual.js` y `js/ui/visual-labs-ui.js`).
+- **Módulo 6 y Glosario (`modulo-6-construccion-centinela.html`, `glosario.html`):**
+  - Se enlazó el flujo de *greyboxing* en 2 pasos con la construcción de `zona_muelle.tscn` y `zona_torre.tscn` en Godot, y se añadió la definición de *Greyboxing* (Bloqueo geométrico) al glosario.
+
+## Iteración 12 · 2026-12-01 (Práctica paso a paso en Godot 4 M1–M11, Estudio offline de `.wav` y buses de audio)
+- **Estudio Offline de Efectos `.wav` (`js/core/audio-synth.js`, `js/ui/audio-synth-ui.js`, `modulo-4-arte-ui-audio.html`):**
+  - Se creó el motor puro UMD `GuideAudioSynth` (sin `setTimeout`, 5 preajustes, validación en los 4 estados `valido`/`invalido`/`vacio`/`reset`, síntesis PCM 16-bit mono `RIFF`/`WAVE` a 22050 Hz y generador de fragmento GDScript 4).
+  - En el Módulo 4 se integraron las 3 vías de obtención/generación de audio (estudio offline descargable en `.wav`, herramientas gratuitas `jsfxr`/Audacity/script local, e IA/bancos `CC0`), junto con **3 ejemplos completos en Godot 4** (`AudioStreamPlayer`, `AudioStreamPlayer2D`, música `.ogg` en bucle con buses `Master`, `Musica` y `Efectos` y `AudioServer`), Prompt CRTT+L #3 y mini-receta de `AnimatedSprite2D` + `CanvasLayer`.
+- **Bloques uniformes «Manos a la obra en Godot 4» (`modulo-1`..`modulo-11`):**
+  - Se añadió el bloque `data-godot-hands-on` en la Fase 3 de los 11 módulos combinando pasos en el editor Godot 4, fragmento GDScript 4 o escena mínima, prompt **CRTT+L** replicable en el proyecto propio y comprobación observable (`F5`/`F6`).
+- **Buses de audio en proyectos Godot (`centinela-del-faro/default_bus_layout.tres`, `plantilla-juego-propio/default_bus_layout.tres`):**
+  - Se configuró la disposición de buses `Master`, `Musica` y `Efectos` en ambos `project.godot` y se regeneraron los paquetes descargables `.zip` y `*-bundle.js` mediante `npm run package:game`.
+
+## Iteración 13 · 2026-12-01 (13 diagramas técnicos SVG, 5 ilustraciones editoriales PNG y UX de «Manos a la obra en Godot 4»)
+- **5 ilustraciones editoriales raster en paleta Verde Salvia (`img/*.png`):**
+  - Se generaron y exportaron en formato PNG (`1280×720`, sin texto incrustado) `hero-faro-editorial.png` (`index.html`), `primeros-pasos-estudio.png` (`primeros-pasos-godot.html`), `m4-estudio-audio-arte.png` (`modulo-4-arte-ui-audio.html`), `m6-centinela-escena.png` (`modulo-6-construccion-centinela.html`) y `m8-faro-3d-escena.png` (`modulo-8-salto-2d-a-3d.html`).
+- **13 diagramas técnicos SVG inline adaptables a modo claro y oscuro:**
+  - Se añadió 1 diagrama técnico SVG con variables `var(--...)` dentro de `[data-godot-hands-on]` en cada uno de los 11 módulos (`M1`–`M11`), más el mapa conceptual de las 6 piezas de Godot 4 en `glosario.html` y la línea de tiempo visual del Hito 0 al Hito 6 en `tu-segundo-juego.html`.
+- **Diseño dedicado de lectura y copia rápida (`css/components.css`, `js/ui/portal-ui.js`):**
+  - Tarjeta acentuada para `[data-godot-hands-on]`, insignia de tiempo estimado (`.hands-on-header`), círculos numerados en pasos, teclas físicas `<kbd>` y función `enhanceHandsOnCodeBlocks()` para dotar de botón **Copiar código** a cada bloque GDScript 4 sin usar `setTimeout`.

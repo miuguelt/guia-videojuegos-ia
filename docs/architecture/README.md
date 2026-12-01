@@ -17,4 +17,4 @@ Documenta dominio, ritmo de cambio, integraciones, persistencia, concurrencia y 
 - Los límites disparan una revisión de cohesión, complejidad, dependencias y ritmo de cambio; se divide por responsabilidades distintas, no para crear archivos triviales.
 - Gate: Test-DevBrainModularity.ps1 -Path . -ChangedOnly -FailOnViolations.
 
-Registra decisiones transversales en esta carpeta y excepciones temporales en xceptions.md.
+Registra decisiones transversales en esta carpeta y excepciones temporales en [exceptions.md](exceptions.md).

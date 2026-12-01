@@ -13,12 +13,16 @@ config_version=5
 config/name="Centinela del Faro"
 config/description="Videojuego base 2D Top-Down de la guía educativa Creación de Videojuegos desde Cero en la Era de la IA."
 run/main_scene="res://scenes/menu_principal.tscn"
-config/features=PackedStringArray("4.3", "GL Compatibility")
+config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://assets/sprites/icono_faro.png"
 
 [autoload]
 
 EstadoJuego="*res://scripts/autoload/estado_juego.gd"
+
+[audio]
+
+buses/default_bus_layout="res://default_bus_layout.tres"
 
 [display]
 
@@ -59,6 +63,12 @@ pausar={
 ]
 }
 
+saltar={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":32,"key_label":0,"unicode":32,"location":0,"echo":false,"script":null)
+]
+}
+
 [layer_names]
 
 2d_physics/layer_1="Muros"
@@ -66,6 +76,11 @@ pausar={
 2d_physics/layer_3="Cristales"
 2d_physics/layer_4="Enemigos"
 2d_physics/layer_5="Baliza"
+3d_physics/layer_1="Muros"
+3d_physics/layer_2="Jugador"
+3d_physics/layer_3="Cristales"
+3d_physics/layer_4="Enemigos"
+3d_physics/layer_5="Baliza"
 
 [rendering]
 

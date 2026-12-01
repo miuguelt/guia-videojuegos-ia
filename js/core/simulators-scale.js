@@ -48,7 +48,7 @@
 
     if (diagnostics.length > 0) {
       const repairPrompt = [
-        "Contexto: Al probar Centinela del Faro en Godot 4.3 detecté estos problemas en jugador.gd y dron_patrulla.gd.",
+        "Contexto: Al probar Centinela del Faro en Godot 4.7 detecté estos problemas en jugador.gd y dron_patrulla.gd.",
         "Rol: Actúa como ingeniero de jugabilidad y depuración en Godot 4.",
         `Tarea: Corrige ${diagnostics.join(" y ")} manteniendo movimiento fluido en 8 direcciones.`,
         "Tono: Directo y en español de Colombia (es-CO).",
@@ -71,63 +71,208 @@
     };
   }
 
+  // Presupuesto de fotograma por plataforma objetivo. A 60 FPS el motor dispone
+  // de 16,7 ms por cuadro para TODO: geometría, luces, lógica y físicas.
+  // Los coeficientes enseñan el orden de magnitud; la cifra real de cada equipo
+  // solo la da el perfilador de Godot. Las draw calls y los materiales unicos
+  // suelen pesar mas que el conteo de triangulos, y por eso aqui tambien se miden.
+  const PLATFORM_BUDGETS = {
+    pc: {
+      label: "PC de escritorio con tarjeta gráfica dedicada",
+      fps: 60,
+      maxPolyK: 500,
+      maxDrawCalls: 2000,
+      maxShadowLights: 4,
+      maxMaterials: 120,
+      msPerPolyK: 0.006,
+      msPerDrawCall: 0.0015
+    },
+    laptop: {
+      label: "Portátil estándar sin tarjeta gráfica dedicada",
+      fps: 60,
+      maxPolyK: 150,
+      maxDrawCalls: 800,
+      maxShadowLights: 2,
+      maxMaterials: 60,
+      msPerPolyK: 0.02,
+      msPerDrawCall: 0.004
+    },
+    web: {
+      label: "Navegador web (HTML5 + WebAssembly)",
+      fps: 60,
+      maxPolyK: 80,
+      maxDrawCalls: 400,
+      maxShadowLights: 1,
+      maxMaterials: 40,
+      msPerPolyK: 0.04,
+      msPerDrawCall: 0.009
+    }
+  };
+
+  const NODE_MAPPING_3D = [
+    "CharacterBody2D -> CharacterBody3D",
+    "Sprite2D -> MeshInstance3D (.glb)",
+    "CollisionShape2D -> CollisionShape3D",
+    "Area2D -> Area3D",
+    "Camera2D -> SpringArm3D + Camera3D",
+    "AnimatedSprite2D -> AnimationPlayer del .glb + AnimationTree",
+    "NavigationAgent2D -> NavigationAgent3D sobre NavigationRegion3D"
+  ];
+
+  function round1(value) {
+    return Math.round(value * 10) / 10;
+  }
+
+  function frameBudgetMs(fps) {
+    return round1(1000 / fps);
+  }
+
+  // En espanol de Colombia el separador decimal es la coma: 16,7 ms, no 16.7 ms.
+  function conComa(valor) {
+    return String(valor).replace(".", ",");
+  }
+
+  // Reparto estimado del fotograma. La clave es que cada luz con sombra obliga
+  // a dibujar la escena otra vez para construir su mapa de sombras: con dos
+  // luces, el motor recorre la geometria tres veces (1 pase base + 2 de sombra).
+  // Por eso las sombras son lo primero que se recorta cuando falta rendimiento.
+  function estimateFrameCost(budget, polyCountK, drawCalls, shadowLights) {
+    const passes = 1 + shadowLights;
+    const geometry = polyCountK * budget.msPerPolyK * passes;
+    const calls = drawCalls * budget.msPerDrawCall * passes;
+    const total = geometry + calls;
+    const available = frameBudgetMs(budget.fps);
+    return {
+      passes,
+      geometry: round1(geometry),
+      calls: round1(calls),
+      total: round1(total),
+      available,
+      headroom: round1(available - total),
+      usedPercent: Math.round((total / available) * 100)
+    };
+  }
+
+  function formatBudgetReport(budget, polyCountK, drawCalls, shadowLights, materials, cost) {
+    return [
+      "Plataforma objetivo: " + budget.label,
+      "Presupuesto por fotograma a " + budget.fps + " FPS: " + conComa(cost.available) + " ms",
+      "",
+      "  Pases de render: 1 base + " + shadowLights + " de sombra = " + cost.passes,
+      "  Geometría    " + polyCountK + "k triángulos x " + cost.passes + " pases -> " + conComa(cost.geometry) + " ms",
+      "  Dibujo       " + drawCalls + " llamadas x " + cost.passes + " pases -> " + conComa(cost.calls) + " ms",
+      "  Materiales   " + materials + " únicos (cada uno rompe el agrupamiento de dibujo)",
+      "  ---------------------------------------------",
+      "  Contenido 3D estimado: " + conComa(cost.total) + " ms (" + cost.usedPercent + " % del presupuesto)",
+      "  Margen libre para lógica y físicas: " + conComa(cost.headroom) + " ms",
+      "",
+      "Equivalencias aplicadas:"
+    ]
+      .concat(NODE_MAPPING_3D.map(function (line) { return "  " + line; }))
+      .concat([
+        "",
+        "Esta es una estimación para dimensionar la escena. Confirma siempre con",
+        "el perfilador de Godot y los monitores de rendimiento en el equipo real."
+      ])
+      .join("\n");
+  }
+
+  // Un campo que el formulario trae en blanco significa "falta por definir".
+  // Un campo ausente en la llamada usa el valor por omision del curso.
+  function readOptionalNumber(raw, fallback) {
+    if (raw === undefined) return { blank: false, value: fallback };
+    if (raw === null || raw === "") return { blank: true, value: 0 };
+    return { blank: false, value: Number(raw) };
+  }
+
   function evaluate2dTo3dLab(input, mode) {
     if (mode === "reset") {
       return {
         status: "reset",
-        title: "Traductor 2D → 3D reiniciado",
-        message: "Selecciona formato de modelo 3D, presupuesto de triángulos y luces dinámicas para validar la evolución a 3D.",
+        title: "Traductor 2D -> 3D reiniciado",
+        message: "Elige plataforma objetivo, formato del modelo y presupuesto de triángulos, llamadas de dibujo, materiales y luces.",
         extra: ""
       };
     }
 
     const data = input && typeof input === "object" ? input : {};
     const modelFormat = String(data.modelFormat || "").trim().toLowerCase();
+    const platformKey = String(data.targetPlatform || "laptop").trim().toLowerCase();
     const polyCountK = Number(data.polyCountK);
     const dynamicLights = Number(data.dynamicLights);
+    const drawCallsField = readOptionalNumber(data.drawCalls, 300);
+    const materialsField = readOptionalNumber(data.uniqueMaterials, 12);
 
-    if (!modelFormat || !data.polyCountK || data.dynamicLights === "" || data.dynamicLights === undefined) {
+    if (
+      !modelFormat ||
+      !data.polyCountK ||
+      data.dynamicLights === "" ||
+      data.dynamicLights === undefined ||
+      drawCallsField.blank ||
+      materialsField.blank
+    ) {
       return {
         status: "vacio",
         title: "Falta configurar el presupuesto 3D",
-        message: "Define formato de exportación desde Blender, miles de triángulos por escena y cantidad de luces con sombra.",
+        message: "Define formato de exportación, plataforma objetivo, triángulos, llamadas de dibujo, materiales únicos y luces con sombra.",
         extra: ""
       };
     }
 
+    const budget = PLATFORM_BUDGETS[platformKey];
+    if (!budget) {
+      return {
+        status: "invalido",
+        title: "Plataforma objetivo desconocida",
+        message: "Elige una plataforma válida: pc, laptop o web. El presupuesto gráfico depende de dónde va a correr el juego.",
+        extra: ""
+      };
+    }
+
+    const drawCalls = drawCallsField.value;
+    const uniqueMaterials = materialsField.value;
     const issues = [];
+
     if (modelFormat !== "glb") {
-      issues.push("evita usar archivos .blend crudos o formatos cerrados; exporta en glTF 2.0 (.glb)");
+      issues.push("exporta en glTF 2.0 (.glb) en vez de .blend crudo o formatos cerrados");
     }
-    if (!Number.isFinite(polyCountK) || polyCountK <= 0 || polyCountK > 150) {
-      issues.push("mantén la primera escena 3D bajo 150 mil triángulos para fluidez en portátiles estándar");
+    if (!Number.isFinite(polyCountK) || polyCountK <= 0 || polyCountK > budget.maxPolyK) {
+      issues.push("mantén los triángulos entre 1k y " + budget.maxPolyK + "k para " + budget.label);
     }
-    if (!Number.isFinite(dynamicLights) || dynamicLights < 1 || dynamicLights > 6) {
-      issues.push("limita las luces dinámicas con sombra entre 1 y 6 para evitar caídas de FPS");
+    if (!Number.isFinite(dynamicLights) || dynamicLights < 1 || dynamicLights > budget.maxShadowLights) {
+      issues.push("usa entre 1 y " + budget.maxShadowLights + " luz(ces) con sombra en esta plataforma");
+    }
+    if (!Number.isFinite(drawCalls) || drawCalls <= 0 || drawCalls > budget.maxDrawCalls) {
+      issues.push("baja las llamadas de dibujo a " + budget.maxDrawCalls + " o menos uniendo mallas y reutilizando materiales");
+    }
+    if (!Number.isFinite(uniqueMaterials) || uniqueMaterials <= 0 || uniqueMaterials > budget.maxMaterials) {
+      issues.push("reduce los materiales únicos a " + budget.maxMaterials + " o menos agrupándolos en un atlas");
     }
 
     if (issues.length > 0) {
       return {
         status: "invalido",
         title: "Presupuesto o formato 3D riesgoso",
-        message: `Ajusta antes de importar: ${issues.join("; ")}.`,
+        message: "Ajusta antes de importar: " + issues.join("; ") + ".",
         extra: ""
       };
     }
 
-    const mapping = [
-      "CharacterBody2D → CharacterBody3D",
-      "Sprite2D → MeshInstance3D (.glb)",
-      "CollisionShape2D → CollisionShape3D",
-      "Area2D → Area3D",
-      "Camera2D → SpringArm3D + Camera3D"
-    ].join("\n");
+    const cost = estimateFrameCost(budget, polyCountK, drawCalls, dynamicLights);
+    if (cost.headroom <= 0) {
+      return {
+        status: "invalido",
+        title: "La escena agota el fotograma completo",
+        message: "El contenido 3D ya consume " + conComa(cost.total) + " ms de los " + conComa(cost.available) + " ms disponibles: no queda margen para lógica ni físicas. Perfila y recorta.",
+        extra: formatBudgetReport(budget, polyCountK, drawCalls, dynamicLights, uniqueMaterials, cost)
+      };
+    }
 
     return {
       status: "valido",
-      title: "Arquitectura 3D optimizada y portable (.glb)",
-      message: `Escena lista con ${polyCountK}k triángulos y ${dynamicLights} luz(es) dinámica(s) usando formato abierto glTF 2.0.`,
-      extra: mapping
+      title: "Escena 3D dentro del presupuesto (" + cost.usedPercent + " % del fotograma)",
+      message: polyCountK + "k triángulos, " + drawCalls + " llamadas de dibujo y " + dynamicLights + " luz(ces) con sombra caben en " + budget.label + " dejando " + conComa(cost.headroom) + " ms libres.",
+      extra: formatBudgetReport(budget, polyCountK, drawCalls, dynamicLights, uniqueMaterials, cost)
     };
   }
 
@@ -232,7 +377,7 @@
     }
 
     const prompt = [
-      `Contexto: Quiero extender Centinela del Faro en Godot 4.3 a cooperativo local/LAN para ${maxPlayers} jugadores usando ENetMultiplayerPeer.`,
+      `Contexto: Quiero extender Centinela del Faro en Godot 4.7 a cooperativo local/LAN para ${maxPlayers} jugadores usando ENetMultiplayerPeer.`,
       "Rol: Actúa como ingeniero de redes y multijugador en Godot 4.",
       `Tarea: Diseña la escena lobby.tscn, el nodo MultiplayerSpawner y las llamadas @rpc con autoridad de servidor a ${syncRateHz} Hz e interpolación suave.`,
       "Tono: Didáctico, paso a paso y en español de Colombia (es-CO).",
@@ -295,11 +440,11 @@
     }
 
     const prompt = [
-      "Contexto: En Centinela del Faro (Godot 4.3) quiero mejorar dron_patrulla.gd agregando NavigationAgent2D y RayCast2D.",
+      "Contexto: En Centinela del Faro (Godot 4.7) quiero mejorar dron_patrulla.gd agregando NavigationAgent2D y RayCast2D.",
       "Rol: Actúa como especialista en inteligencia artificial para videojuegos en Godot 4.",
       `Tarea: Implementa una máquina de estados (PATRULLA, ALERTA, PERSECUCION, BUSQUEDA, RETORNO) con visión de ${visionRangePx} px, pausa de alerta de ${alertDelaySec} s y línea de visión real.`,
       "Tono: Claro y en español de Colombia (es-CO).",
-      "Límites: Entrega código modular para Godot 4.3 sin bloquear el hilo principal y respetando NavigationServer2D."
+      "Límites: Entrega código modular para Godot 4.7 sin bloquear el hilo principal y respetando NavigationServer2D."
     ].join("\n");
 
     return {
@@ -311,6 +456,10 @@
   }
 
   return {
+    PLATFORM_BUDGETS,
+    conComa,
+    frameBudgetMs,
+    estimateFrameCost,
     evaluateDebugBalanceLab,
     evaluate2dTo3dLab,
     evaluateTransferPublishLab,

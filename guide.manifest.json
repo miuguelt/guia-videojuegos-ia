@@ -42,13 +42,13 @@
     ]
   },
   "duration": {
-    "recommendedTotalHours": "30 horas",
-    "hours": 30
+    "recommendedTotalHours": "33 horas",
+    "hours": 33
   },
   "project": {
     "caseStudy": "Centinela del Faro: aventura de acción 2D con vista superior (Top-Down) en dos zonas costeras con cristales de energía, drones patrulleros, HUD, audio local y guardado en JSON",
     "challenge": "Pasar desde nivel cero en videojuegos —apoyándose en lógica web previa— a dirigir un agente de IA para construir, probar, pulir y exportar Centinela del Faro en Godot 4 sin escribir código manual desde cero, consolidando un molde reutilizable para cualquier juego y motor.",
-    "finalProduct": "Proyecto jugable centinela-del-faro/ completo en Godot 4.3+ (2 niveles, escenas .tscn, scripts GDScript 4, sprites PNG y audio WAV locales) junto con los 9 hitos verificados en el Portafolio de Evidencias.",
+    "finalProduct": "Proyecto jugable centinela-del-faro/ completo en Godot 4.7 o superior (2 niveles, escenas .tscn, scripts GDScript 4, sprites PNG y audio WAV locales) junto con los 9 hitos verificados en el Portafolio de Evidencias.",
     "deliverablesRegistry": "deliverables.registry.json",
     "checkpoints": [
       {
@@ -97,7 +97,7 @@
         "id": "CP-08",
         "name": "Módulo 8 · El Salto de 2D a 3D",
         "evidence": "H08",
-        "criterion": "Mapea nodos 2D a sus equivalentes 3D y controla presupuesto de polígonos, luces y formato glTF/.glb en el Simulador 8."
+        "criterion": "Mapea nodos 2D a sus equivalentes 3D, calcula el movimiento respecto a la cámara y sustenta con cifras medidas el presupuesto de triángulos, llamadas de dibujo, materiales y luces para su plataforma objetivo en el Simulador 8, declarando la licencia de cada activo 3D."
       },
       {
         "id": "CP-09",
@@ -130,26 +130,26 @@
       "phase": "contextualization",
       "name": "Contextualización: diseño mínimo (GDD), coherencia audiovisual y entorno gobernado por IA",
       "purpose": "Acotar ideas a un corte vertical construible, evitar el efecto Frankenstein en arte/sonido y preparar Godot 4, Git, CRTT+L y V.E.R.A.",
-      "hours": 6
+      "hours": 8
     },
     {
       "phase": "appropriation",
       "name": "Apropiación: construcción incremental de Centinela del Faro y depuración con IA",
-      "purpose": "Ensamblar jugador, colisiones, cristales, drones con IA de patrulla, HUD, audio, dos niveles, guardado JSON y pulido jugable mediante micro-hitos.",
+      "purpose": "Construcción propia e incremental del juego base por micro-hitos verificados, con comprobación observable tras cada hito y depuración asistida por IA.",
       "hours": 9
     },
     {
       "phase": "transfer",
-      "name": "Transferencia: salto al 3D, publicación real y adaptación a otros motores y géneros",
-      "purpose": "Proyectar las mecánicas hacia entornos 3D, exportar compilaciones jugables y adaptar el molde base a Unity, Unreal Engine 5, Phaser 3 o nuevos géneros.",
-      "hours": 5
+      "name": "Transferencia: salto medido al 3D, multijugador, IA de enemigos, publicación real y adaptación a otros motores y géneros",
+      "purpose": "Proyectar las mecánicas hacia entornos 3D con presupuesto de fotograma medido, introducir red autoritativa e IA táctica de enemigos, exportar compilaciones jugables y adaptar el molde base a Unity, Unreal Engine 5, Phaser 3 o nuevos géneros.",
+      "hours": 12
     }
   ],
   "evidence": {
     "knowledge": [
       "Tabla de traducción de conceptos Web/CRUD a bucle de juego (H01)",
       "Registro de decisión técnica comparando los 8 motores del mercado (H02)",
-      "Mapa de equivalencias de arquitectura 2D a 3D y presupuesto gráfico (H08)"
+      "Plano medido de transición 2D a 3D con presupuesto de fotograma y registro de licencias de activos (H08)"
     ],
     "performance": [
       "GDD de 1 página con corte vertical acotado (H03)",
@@ -171,30 +171,90 @@
     ]
   },
   "glossary": [
-    { "term": "Game Loop", "meaning": "Bucle infinito que lee entradas, actualiza lógica física y dibuja fotogramas decenas de veces por segundo." },
-    { "term": "FPS", "meaning": "Fotogramas por segundo; número de veces que el juego actualiza pantalla en un segundo." },
-    { "term": "deltaTime", "meaning": "Tiempo transcurrido desde el último fotograma; garantiza misma velocidad en cualquier monitor." },
-    { "term": "Escena (.tscn)", "meaning": "Árbol modular de nodos reutilizables en Godot, equivalente a un componente compuesto en web." },
-    { "term": "Nodo", "meaning": "Unidad básica en Godot con una responsabilidad específica (cuerpo físico, imagen, cámara o sonido)." },
-    { "term": "Señal (Signal)", "meaning": "Evento desacoplado que un nodo emite cuando algo ocurre, similar a un EventEmitter en frontend." },
-    { "term": "CharacterBody2D", "meaning": "Nodo de Godot 4 diseñado para personajes controlados por el jugador o enemigos que chocan con muros." },
-    { "term": "Area2D", "meaning": "Región detectora de superposiciones para objetos recolectables, portales o zonas de daño." },
-    { "term": "StaticBody2D", "meaning": "Cuerpo físico inmóvil para paredes, suelos y obstáculos sólidos del escenario." },
-    { "term": "HUD", "meaning": "Capa fija en pantalla (CanvasLayer) que muestra vidas, cristales recolectados, objetivo y pausa." },
-    { "term": "Sprite Sheet", "meaning": "Imagen única con múltiples cuadros de animación o piezas organizadas en cuadrícula." },
-    { "term": "Tilemap", "meaning": "Sistema de rejilla que permite construir mapas grandes reutilizando baldosas de una sola hoja." },
-    { "term": "Máquina de estados (FSM)", "meaning": "Patrón que organiza el comportamiento de entidades en estados excluyentes como Patrulla, Persecución y Retorno." },
-    { "term": "Vertical Slice", "meaning": "Porción pequeña pero completa del juego con todas sus mecánicas esenciales funcionando juntas." },
-    { "term": "GDD", "meaning": "Documento conciso que fija reglas, bucle central, cámara y alcance antes de pedir código a la IA." },
-    { "term": "Game Feel", "meaning": "Sensación física de respuesta al jugar lograda con retroalimentación visual, sonora, cámara y tiempos justos." },
-    { "term": "Autoload (Singleton)", "meaning": "Nodo global que permanece vivo al cambiar entre niveles para conservar puntajes y guardado." },
-    { "term": "glTF / .glb", "meaning": "Formato abierto estándar recomendado para importar modelos, materiales y animaciones 3D en motores modernos." },
-    { "term": "CRTT+L", "meaning": "Método canónico de redacción de prompts: Contexto, Rol, Tarea, Tono y Límites." },
-    { "term": "V.E.R.A.", "meaning": "Protocolo humano posterior para Verificar, Examinar con pruebas, Revisar calidad/licencias y Atribuir cambios." }
+    {
+      "term": "Game Loop",
+      "meaning": "Bucle infinito que lee entradas, actualiza lógica física y dibuja fotogramas decenas de veces por segundo."
+    },
+    {
+      "term": "FPS",
+      "meaning": "Fotogramas por segundo; número de veces que el juego actualiza pantalla en un segundo."
+    },
+    {
+      "term": "deltaTime",
+      "meaning": "Tiempo transcurrido desde el último fotograma; garantiza misma velocidad en cualquier monitor."
+    },
+    {
+      "term": "Escena (.tscn)",
+      "meaning": "Árbol modular de nodos reutilizables en Godot, equivalente a un componente compuesto en web."
+    },
+    {
+      "term": "Nodo",
+      "meaning": "Unidad básica en Godot con una responsabilidad específica (cuerpo físico, imagen, cámara o sonido)."
+    },
+    {
+      "term": "Señal (Signal)",
+      "meaning": "Evento desacoplado que un nodo emite cuando algo ocurre, similar a un EventEmitter en frontend."
+    },
+    {
+      "term": "CharacterBody2D",
+      "meaning": "Nodo de Godot 4 diseñado para personajes controlados por el jugador o enemigos que chocan con muros."
+    },
+    {
+      "term": "Area2D",
+      "meaning": "Región detectora de superposiciones para objetos recolectables, portales o zonas de daño."
+    },
+    {
+      "term": "StaticBody2D",
+      "meaning": "Cuerpo físico inmóvil para paredes, suelos y obstáculos sólidos del escenario."
+    },
+    {
+      "term": "HUD",
+      "meaning": "Capa fija en pantalla (CanvasLayer) que muestra vidas, cristales recolectados, objetivo y pausa."
+    },
+    {
+      "term": "Sprite Sheet",
+      "meaning": "Imagen única con múltiples cuadros de animación o piezas organizadas en cuadrícula."
+    },
+    {
+      "term": "Tilemap",
+      "meaning": "Sistema de rejilla que permite construir mapas grandes reutilizando baldosas de una sola hoja."
+    },
+    {
+      "term": "Máquina de estados (FSM)",
+      "meaning": "Patrón que organiza el comportamiento de entidades en estados excluyentes como Patrulla, Persecución y Retorno."
+    },
+    {
+      "term": "Vertical Slice",
+      "meaning": "Porción pequeña pero completa del juego con todas sus mecánicas esenciales funcionando juntas."
+    },
+    {
+      "term": "GDD",
+      "meaning": "Documento conciso que fija reglas, bucle central, cámara y alcance antes de pedir código a la IA."
+    },
+    {
+      "term": "Game Feel",
+      "meaning": "Sensación física de respuesta al jugar lograda con retroalimentación visual, sonora, cámara y tiempos justos."
+    },
+    {
+      "term": "Autoload (Singleton)",
+      "meaning": "Nodo global que permanece vivo al cambiar entre niveles para conservar puntajes y guardado."
+    },
+    {
+      "term": "glTF / .glb",
+      "meaning": "Formato abierto estándar recomendado para importar modelos, materiales y animaciones 3D en motores modernos."
+    },
+    {
+      "term": "CRTT+L",
+      "meaning": "Método canónico de redacción de prompts: Contexto, Rol, Tarea, Tono y Límites."
+    },
+    {
+      "term": "V.E.R.A.",
+      "meaning": "Protocolo humano posterior para Verificar, Examinar con pruebas, Revisar calidad/licencias y Atribuir cambios."
+    }
   ],
   "sources": [
     {
-      "title": "Godot Engine 4.3+ Official Documentation",
+      "title": "Godot Engine 4.7 o superior Official Documentation",
       "locator": "https://docs.godotengine.org/en/stable/",
       "use": "Contrato técnico de nodos 2D/3D, GDScript 4, señales, guardado en user:// y exportación multiplataforma."
     },

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ruta profesional para construir un videojuego respetando el ciclo de vida del desarrollo de software: fases, criterios de salida verificables, errores comunes, autoevaluaciones y plantillas." / />
+  <title>Ruta Profesional · Del Concepto al Juego Publicado</title>
+  <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+  <div class="portal-shell">
+    <header class="portal-topbar">
+      <div class="topbar-brand">
+        <button type="button" class="btn menu-toggle-btn" data-menu-toggle aria-expanded="false" aria-controls="navegacion-lateral">Menú</button>
+        <a class="topbar-title" href="index.html">Videojuegos desde Cero con IA</a>
+      </div>
+      <div class="topbar-actions">
+        <span class="badge">Avance: <strong data-progress-percent>0 %</strong></span>
+        <button type="button" class="btn" data-theme-toggle aria-pressed="false">Tema: Salvia Clara</button>
+      </div>
+    </header>
+
+    <aside id="navegacion-lateral" class="portal-sidebar" data-sidebar aria-label="Navegación de módulos">
+      <div class="card-subtle">
+        <strong>Tu progreso</strong>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" data-progress-bar style="inline-size: 0%"></div></div>
+        <p>Módulos: <strong data-progress-completed>0 / 11</strong> · Labs: <strong data-progress-labs>0 / 11</strong></p>
+      </div>
+      <nav aria-label="Mapa del curso">
+        <ul class="sidebar-nav">
+          <li><a class="sidebar-link" href="index.html"><span>Inicio · Ruta Completa</span></a></li>
+          <li><a class="sidebar-link" href="primeros-pasos-godot.html"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="tu-segundo-juego.html"><span>Tu Segundo Juego</span></a></li>
+          <li><a class="sidebar-link is-active" href="ruta-profesional.html" aria-current="page"><span>Ruta Profesional</span></a></li>
+          <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
+          <li><a class="sidebar-link" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-3-gdd-vertical-slice.html" data-nav-module="3"><span>3. GDD y Corte Vertical</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-4-arte-ui-audio.html" data-nav-module="4"><span>4. Arte, UI y Audio</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-5-entorno-ia-git.html" data-nav-module="5"><span>5. Godot 4, Git e IA</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-6-construccion-centinela.html" data-nav-module="6"><span>6. Construir Centinela</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-7-gamefeel-depuracion.html" data-nav-module="7"><span>7. Game Feel y Debug</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-8-salto-2d-a-3d.html" data-nav-module="8"><span>8. Salto de 2D a 3D</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-9-publicacion-multimotor.html" data-nav-module="9"><span>9. Publicar y Transferir</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-10-multijugador-red.html" data-nav-module="10"><span>10. Multijugador en Red</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="modulo-11-ia-enemigos-navegacion.html" data-nav-module="11"><span>11. IA de Enemigos</span><span class="badge" data-nav-status>Pend.</span></a></li>
+          <li><a class="sidebar-link" href="glosario.html"><span>Glosario y Errores</span></a></li>
+        </ul>
+      </nav>
+      <button type="button" class="btn" data-reset-progress>Reiniciar progreso</button>
+    </aside>
+
+    <main id="contenido-principal" class="portal-main">
+      <section class="hero-banner">
+        <span class="badge">Paso final · Después del Módulo 9</span>
+        <h1>Ruta profesional: de la idea al juego publicado</h1>
+        <p>Terminaste la guía y ya construiste <em>Centinela del Faro</em> y tu segundo juego. Esta ruta es el mapa para el siguiente proyecto, el que harás sin una guía al lado. Recorre las siete fases del ciclo de vida del desarrollo de software aplicado a videojuegos. Cada fase tiene un entregable, un criterio de salida que puedes comprobar, los errores más comunes y una autoevaluación. La regla es una sola: <strong>no pases a la siguiente fase sin cumplir el criterio de salida de la actual</strong>.</p>
+        <p>Estas plantillas y ejemplos se prepararon para aprender. Úsalos con los datos de tu propio proyecto.</p>
+        <img src="img/m3-vertical-slice.svg" alt="Diagrama del corte vertical: un nivel completo con arte, audio, interfaz, victoria y derrota antes de ampliar el contenido." />
+      </section>
+
+      <section class="card" aria-labelledby="ciclo-titulo">
+        <h2 id="ciclo-titulo">El ciclo de vida completo</h2>
+        <p>El desarrollo no es una línea recta. Las pruebas devuelven trabajo a producción y el mantenimiento alimenta la siguiente versión. Lo que sí es fijo es el orden de las decisiones: nadie programa un sistema que el GDD no justifica, y nadie publica algo que no pasó por pruebas.</p>
+        <figure class="figure-slot">
+          <svg role="img" aria-label="Ciclo de vida del videojuego en siete fases: concepción, preproducción, prototipo, producción, pruebas, lanzamiento y mantenimiento, con una flecha de retorno de pruebas a producción y otra de mantenimiento a concepción." viewBox="0 0 900 230">
+            <g font-size="13" font-weight="700">
+              <rect x="10" y="40" width="110" height="60" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+              <text x="22" y="75" fill="var(--accent-strong)">1. Concepción</text>
+              <rect x="138" y="40" width="110" height="60" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+              <text x="146" y="68" fill="var(--accent-strong)">2. Preproduc.</text>
+              <text x="160" y="88" fill="var(--text-main)" font-weight="400" font-size="12">GDD</text>
+              <rect x="266" y="40" width="110" height="60" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+              <text x="280" y="75" fill="var(--accent-strong)">3. Prototipo</text>
+              <rect x="394" y="40" width="110" height="60" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+              <text x="404" y="68" fill="var(--accent-strong)">4. Producción</text>
+              <text x="418" y="88" fill="var(--text-main)" font-weight="400" font-size="12">por hitos</text>
+              <rect x="522" y="40" width="110" height="60" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+              <text x="534" y="75" fill="var(--accent-strong)">5. Pruebas/QA</text>
+              <rect x="650" y="40" width="110" height="60" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"></rect>
+              <text x="656" y="75" fill="var(--ok)">6. Lanzamiento</text>
+              <rect x="778" y="40" width="112" height="60" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+              <text x="782" y="75" fill="var(--accent-strong)">7. Mantenim.</text>
+            </g>
+            <g stroke="var(--accent)" stroke-width="2.5" fill="none">
+              <line x1="120" y1="70" x2="138" y2="70"></line>
+              <line x1="248" y1="70" x2="266" y2="70"></line>
+              <line x1="376" y1="70" x2="394" y2="70"></line>
+              <line x1="504" y1="70" x2="522" y2="70"></line>
+              <line x1="632" y1="70" x2="650" y2="70"></line>
+              <line x1="760" y1="70" x2="778" y2="70"></line>
+              <path d="M577 100 C577 140, 449 140, 449 100"></path>
+              <path d="M834 100 C834 200, 65 200, 65 100" stroke-dasharray="6 5"></path>
+            </g>
+            <text x="452" y="150" font-size="12" fill="var(--text-main)">Cada error encontrado vuelve a producción</text>
+            <text x="330" y="222" font-size="12" fill="var(--text-main)">El postmortem y los comentarios inician la siguiente versión</text>
+          </svg>
+          <figcaption>Diagrama R.1. Las siete fases y sus dos ciclos de retorno.</figcaption>
+        </figure>
+        <p data-route-summary role="status">Fases con criterio de salida cumplido: 0 de 7.</p>
+      </section>
+
+      <section class="card" aria-labelledby="fase-flujo-titulo">
+        <h2 id="fase-flujo-titulo">Cómo se trabaja dentro de cada fase</h2>
+        <p>Todas las fases repiten el mismo ciclo corto. Primero planeas qué vas a entregar y cómo vas a saber que está bien. Luego lo construyes, lo verificas contra ese criterio y lo registras en Git y en tu Portafolio de Evidencias. Si la verificación falla, regresas a construir; no avanzas.</p>
+        <figure class="figure-slot">
+          <svg role="img" aria-label="Flujo dentro de cada fase: planear el entregable y su criterio, construir, verificar contra el criterio y registrar en Git y en el Portafolio de Evidencias; si la verificación falla, se vuelve a construir." viewBox="0 0 760 160">
+            <g font-size="13" font-weight="700">
+              <rect x="10" y="40" width="160" height="60" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+              <text x="24" y="66" fill="var(--accent-strong)">Planear</text>
+              <text x="24" y="86" fill="var(--text-main)" font-weight="400" font-size="12">entregable + criterio</text>
+              <rect x="200" y="40" width="160" height="60" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+              <text x="214" y="75" fill="var(--accent-strong)">Construir</text>
+              <rect x="390" y="40" width="160" height="60" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+              <text x="404" y="66" fill="var(--accent-strong)">Verificar</text>
+              <text x="404" y="86" fill="var(--text-main)" font-weight="400" font-size="12">pruebas + V.E.R.A.</text>
+              <rect x="580" y="40" width="170" height="60" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"></rect>
+              <text x="594" y="66" fill="var(--ok)">Registrar</text>
+              <text x="594" y="86" fill="var(--text-main)" font-weight="400" font-size="12">commit + Portafolio</text>
+            </g>
+            <g stroke="var(--accent)" stroke-width="2.5" fill="none">
+              <line x1="170" y1="70" x2="200" y2="70"></line>
+              <line x1="360" y1="70" x2="390" y2="70"></line>
+              <line x1="550" y1="70" x2="580" y2="70"></line>
+              <path d="M470 100 C470 145, 280 145, 280 100"></path>
+            </g>
+            <text x="300" y="150" font-size="12" fill="var(--text-main)">Si falla, se vuelve a construir</text>
+          </svg>
+          <figcaption>Diagrama R.2. El ciclo planear, construir, verificar y registrar.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card" data-route-phase="concepcion" aria-labelledby="f1-titulo">
+        <h2 id="f1-titulo">Fase 1 · Concepción</h2>
+        <p><strong>Entregable:</strong> una frase de concepto, el público, la plataforma y el mayor riesgo identificado. <strong>Repasa:</strong> <a href="modulo-1-del-crud-al-gameloop.html">Módulo 1</a> y <a href="modulo-2-motores-mercado.html">Módulo 2</a>.</p>
+        <div class="callout callout-warn"><strong>Errores comunes.</strong><p>Empezar por la historia o el mundo y no por lo que hace quien juega. Elegir un género masivo (mundo abierto, multijugador masivo) como primer proyecto. No nombrar el riesgo, que luego aparece a mitad de la producción.</p></div>
+        <div data-route-check="concepcion"></div>
+      </section>
+
+      <section class="card" data-route-phase="preproduccion" aria-labelledby="f2-titulo">
+        <h2 id="f2-titulo">Fase 2 · Preproducción y GDD</h2>
+        <p><strong>Entregable:</strong> <code>docs/GDD.md</code> con bucle, victoria y derrota medibles, lista de lo que queda fuera y micro-hitos; además, el plan de hitos y el backlog. <strong>Repasa:</strong> <a href="modulo-3-gdd-vertical-slice.html">Módulo 3</a> y <a href="modulo-4-arte-ui-audio.html">Módulo 4</a>.</p>
+        <div class="callout callout-warn"><strong>Errores comunes.</strong><p>Escribir un documento de 40 páginas que nadie actualiza. Usar adjetivos como criterio («que sea divertido») en vez de números. No escribir qué queda fuera, lo que abre la puerta a agregar funciones sin fin.</p></div>
+        <div data-route-check="preproduccion"></div>
+      </section>
+
+      <section class="card" data-route-phase="prototipo" aria-labelledby="f3-titulo">
+        <h2 id="f3-titulo">Fase 3 · Prototipo</h2>
+        <p><strong>Entregable:</strong> el bucle central jugable con formas grises y notas de tres pruebas de juego con otras personas. <strong>Repasa:</strong> <a href="modulo-5-entorno-ia-git.html">Módulo 5</a> y el Hito 0 del <a href="modulo-6-construccion-centinela.html">Módulo 6</a>.</p>
+        <div class="callout callout-warn"><strong>Errores comunes.</strong><p>Pulir arte antes de saber si el bucle funciona. Probar solo uno mismo, que ya sabe cómo se juega. Enamorarse del prototipo y no aceptar descartarlo cuando la evidencia lo pide.</p></div>
+        <div data-route-check="prototipo"></div>
+      </section>
+
+      <section class="card" data-route-phase="produccion" aria-labelledby="f4-titulo">
+        <h2 id="f4-titulo">Fase 4 · Producción por hitos</h2>
+        <p><strong>Entregable:</strong> un commit jugable por hito, backlog actualizado, licencias anotadas y <code>PROJECT_CONTEXT.md</code> al día. <strong>Repasa:</strong> <a href="modulo-6-construccion-centinela.html">Módulo 6</a>, <a href="modulo-8-salto-2d-a-3d.html">Módulo 8</a>, <a href="modulo-10-multijugador-red.html">Módulo 10</a> y <a href="modulo-11-ia-enemigos-navegacion.html">Módulo 11</a>.</p>
+        <div class="callout callout-warn"><strong>Errores comunes.</strong><p>Pedir a la IA tres sistemas a la vez y no saber cuál rompió el juego. Hacer commits con el proyecto sin compilar. Aceptar código de IA sin pasarlo por V.E.R.A. Usar activos descargados sin revisar su licencia.</p></div>
+        <div data-route-check="produccion"></div>
+      </section>
+
+      <section class="card" data-route-phase="pruebas" aria-labelledby="f5-titulo">
+        <h2 id="f5-titulo">Fase 5 · Pruebas y QA</h2>
+        <p><strong>Entregable:</strong> plan de pruebas ejecutado, reportes de errores reproducibles, medición de rendimiento y suite automatizada en verde. <strong>Repasa:</strong> <a href="modulo-7-gamefeel-depuracion.html">Módulo 7</a>.</p>
+        <div class="callout callout-warn"><strong>Errores comunes.</strong><p>Probar solo el camino feliz. Reportar «a veces se traba» sin pasos para reproducirlo. Medir el rendimiento en el equipo de desarrollo y no en el equipo objetivo.</p></div>
+        <div data-route-check="pruebas"></div>
+      </section>
+
+      <section class="card" data-route-phase="lanzamiento" aria-labelledby="f6-titulo">
+        <h2 id="f6-titulo">Fase 6 · Lanzamiento</h2>
+        <p><strong>Entregable:</strong> versión etiquetada, ejecutable probado en una carpeta limpia y página de publicación completa. <strong>Repasa:</strong> <a href="modulo-9-publicacion-multimotor.html">Módulo 9</a>.</p>
+        <div class="callout callout-warn"><strong>Errores comunes.</strong><p>Publicar sin probar en otro equipo. Olvidar los créditos de los activos. Subir una página sin capturas ni controles.</p></div>
+        <div data-route-check="lanzamiento"></div>
+      </section>
+
+      <section class="card" data-route-phase="mantenimiento" aria-labelledby="f7-titulo">
+        <h2 id="f7-titulo">Fase 7 · Mantenimiento y cierre</h2>
+        <p><strong>Entregable:</strong> comentarios centralizados, versiones de corrección con notas de cambio y un postmortem con datos.</p>
+        <div class="callout callout-warn"><strong>Errores comunes.</strong><p>Corregir directamente sobre la versión publicada sin etiquetar. Escribir el postmortem con impresiones en lugar de datos. No convertir lo aprendido en acciones para el próximo proyecto.</p></div>
+        <div data-route-check="mantenimiento"></div>
+      </section>
+
+      <section class="card" aria-labelledby="ejemplos-titulo">
+        <h2 id="ejemplos-titulo">Criterio profesional: bien hecho frente a mal hecho</h2>
+        <p>Tener criterio es reconocer la diferencia antes de que alguien te la señale. Compara cada par y fíjate en qué hace verificable a la versión correcta.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Artefacto</th><th>Mal hecho</th><th>Bien hecho</th><th>Por qué</th></tr></thead>
+            <tbody>
+              <tr><td>Victoria en el GDD</td><td>«Ganas cuando completas el nivel.»</td><td>«Ganas al reunir los 3 cristales de la zona y cruzar la baliza; pierdes al llegar a 0 de 3 vidas.»</td><td>Se puede probar con una sola partida.</td></tr>
+              <tr><td>Mensaje de commit</td><td><code>cambios</code></td><td><code>feat(dron): agrega estado RETORNO al salir del radio</code></td><td>Dice qué cambió y dónde, y permite revertirlo solo.</td></tr>
+              <tr><td>Reporte de error</td><td>«El dron falla a veces.»</td><td>«Severidad mayor. 1. Iniciar zona_muelle. 2. Entrar al radio del dron. 3. Salir por la esquina superior. Esperado: RETORNO. Obtenido: queda quieto. 4 de 5 intentos.»</td><td>Cualquier persona lo reproduce y sabe cuándo está corregido.</td></tr>
+              <tr><td>Prompt a la IA</td><td>«Hazme el enemigo.»</td><td>Un prompt CRTT+L con contexto del proyecto, rol, una sola tarea, tono y límites (Godot 4, GDScript tipado, sin tocar otros archivos).</td><td>Acota la respuesta y facilita revisarla con V.E.R.A.</td></tr>
+              <tr><td>Hito</td><td>«Hacer el HUD.»</td><td>«HUD: vidas y cristales cambian en vivo al recibir daño y al recoger; Esc pausa y reanuda.»</td><td>El hito tiene un criterio observable de salida.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="plantillas-titulo">
+        <h2 id="plantillas-titulo">Plantillas para tu próximo proyecto</h2>
+        <p>Descárgalas y guárdalas en la carpeta <code>docs/</code> de tu proyecto. Junto con la <a href="tu-segundo-juego.html">plantilla del juego propio</a>, cubren todas las fases.</p>
+        <div class="grid-cards">
+          <article class="card-subtle"><h3>GDD de ejemplo</h3><p>El documento completo de <em>Centinela del Faro</em>, listo para imprimir o guardar en PDF.</p><a class="btn" href="downloads/gdd-centinela-del-faro.html">Abrir el GDD de ejemplo</a></article>
+          <article class="card-subtle"><h3>Plantilla de GDD</h3><p>Fases 1 y 2. Las 13 secciones en blanco para tu juego.</p><a class="btn" href="downloads/plantilla-gdd.md" download>Descargar plantilla-gdd.md</a></article>
+          <article class="card-subtle"><h3>Plan de hitos y backlog</h3><p>Fases 2 y 4. Hitos con criterio de salida e historias priorizadas.</p><a class="btn" href="downloads/plan-hitos-backlog.md" download>Descargar plan-hitos-backlog.md</a></article>
+          <article class="card-subtle"><h3>Plan de pruebas y QA</h3><p>Fase 5. Casos de prueba, formato de reporte de errores y pruebas de juego.</p><a class="btn" href="downloads/plan-pruebas-qa.md" download>Descargar plan-pruebas-qa.md</a></article>
+          <article class="card-subtle"><h3>Checklist de lanzamiento</h3><p>Fase 6. Construcción, contenido legal y página de publicación.</p><a class="btn" href="downloads/checklist-lanzamiento.md" download>Descargar checklist-lanzamiento.md</a></article>
+          <article class="card-subtle"><h3>Postmortem</h3><p>Fase 7. Balance con datos y acciones para el próximo proyecto.</p><a class="btn" href="downloads/postmortem.md" download>Descargar postmortem.md</a></article>
+        </div>
+        <div class="callout callout-ok">
+          <strong>Evidencia opcional.</strong>
+          <p>Si quieres sumarla a tu Portafolio de Evidencias, guarda una captura de cada autoevaluación en verde junto con el enlace al commit o al documento que la respalda. La captura sola no demuestra nada: lo que cuenta es el artefacto.</p>
+        </div>
+      </section>
+
+      <footer class="portal-footer">
+        <a class="btn" href="modulo-9-publicacion-multimotor.html">← Módulo 9 · Publicación</a>
+        <a class="btn" href="glosario.html">Glosario y errores frecuentes</a>
+        <a class="btn btn-primary" href="index.html">Volver al inicio</a>
+      </footer>
+    </main>
+  </div>
+
+  <script defer src="devbrain-prose.js" data-devbrain-prose-runtime></script>
+  <script defer src="js/data/guide-catalog.js"></script>
+  <script defer src="js/core/store.js"></script>
+  <script defer src="js/ui/portal-ui.js"></script>
+  <script defer src="js/core/route-assessment.js"></script>
+  <script defer src="js/ui/route-ui.js"></script>
+</body>
+</html>

@@ -30,8 +30,16 @@ test("1. Configuración project.godot v5 y documentación base del juego existen
     assert.match(ini, new RegExp(`^${action}=\\{`, "m"), `Falta acción ${action} en project.godot`);
   }
 
-  for (const doc of ["PROJECT_CONTEXT.md", ".gitignore", "README.md"]) {
+  for (const doc of ["PROJECT_CONTEXT.md", ".gitignore", "README.md", "default_bus_layout.tres"]) {
     assert.ok(fs.existsSync(path.join(GODOT_DIR, doc)), `Falta ${doc} en centinela-del-faro/`);
+  }
+  assert.match(ini, /buses\/default_bus_layout="res:\/\/default_bus_layout\.tres"/);
+
+  for (const projDir of [GODOT_DIR, path.join(ROOT_DIR, "plantilla-juego-propio")]) {
+    const busLayout = fs.readFileSync(path.join(projDir, "default_bus_layout.tres"), "utf8");
+    assert.match(busLayout, /type="AudioBusLayout"/);
+    assert.match(busLayout, /&"Musica"/);
+    assert.match(busLayout, /&"Efectos"/);
   }
 });
 

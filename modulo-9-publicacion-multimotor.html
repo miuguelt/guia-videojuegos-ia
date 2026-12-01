@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Módulo 9: publicar el juego para Windows y navegador web, niveles de hardware y plataforma objetivo, y traducir el molde base a otros motores y géneros." />
   <title>Módulo 9 · Publicación Real y Transferencia Multimotor</title>
   <link rel="stylesheet" href="devbrain-prose.css" data-devbrain-prose />
   <link rel="stylesheet" href="css/tokens.css" />
@@ -33,6 +34,8 @@
         <ul class="sidebar-nav">
           <li><a class="sidebar-link" href="index.html"><span>Inicio · Ruta Completa</span></a></li>
           <li><a class="sidebar-link" href="primeros-pasos-godot.html"><span>Primeros Pasos: Godot 4</span></a></li>
+          <li><a class="sidebar-link" href="tu-segundo-juego.html"><span>Tu Segundo Juego</span></a></li>
+          <li><a class="sidebar-link" href="ruta-profesional.html"><span>Ruta Profesional</span></a></li>
           <li><a class="sidebar-link" href="guia-docente.html"><span>Guía del Docente</span></a></li>
           <li><a class="sidebar-link" href="modulo-1-del-crud-al-gameloop.html" data-nav-module="1"><span>1. CRUD al Game Loop</span><span class="badge" data-nav-status>Pend.</span></a></li>
           <li><a class="sidebar-link" href="modulo-2-motores-mercado.html" data-nav-module="2"><span>2. 8 Motores</span><span class="badge" data-nav-status>Pend.</span></a></li>
@@ -55,7 +58,7 @@
       <section class="hero-banner">
         <span class="badge">Módulo 9 de 11 · Cierre, empaquetado y transferencia universal</span>
         <h1>Publica tu juego y traslada esta arquitectura a cualquier género o motor</h1>
-        <p>Un proyecto en tu carpeta local cobra vida cuando otra persona lo juega desde su navegador o su computador. En este cierre aprendes a exportar <strong>Centinela del Faro</strong> para Windows o Web (publicable gratis en <strong>itch.io</strong>) y obtienes el plano exacto para transformar este molde base hacia otros géneros (plataformas, RPG, roguelite) o recrearlo en <strong>Unity, Unreal Engine 5 o Phaser 3</strong> dirigiendo a la IA.</p>
+        <p>Un proyecto en tu carpeta local cobra vida cuando otra persona lo juega desde su navegador o su computador. En este cierre aprendes a exportar <strong>Centinela del Faro</strong> para Windows o Web (publicable gratis en <strong>itch.io</strong>) y obtienes el plano exacto para transformar este molde base hacia otros géneros (plataformas, RPG —juego de rol—, roguelite) o recrearlo en <strong>Unity, Unreal Engine 5 o Phaser 3</strong> dirigiendo a la IA.</p>
         <div class="summary-strip">
           <strong>En 30 segundos · Qué lograrás al cerrar la ruta</strong>
           <p>Dominarás los pasos de exportación segura, tendrás la matriz de traducción hacia otros motores y géneros, y descargarás tu <strong>Portafolio de Evidencias</strong> completo en Markdown.</p>
@@ -73,7 +76,7 @@
         <div id="m9-fase-1" class="phase-panel" role="tabpanel">
           <div class="concept-plain-box">
             <strong>En palabras simples (qué significa «exportar» tu juego)</strong>
-            <p>Tu carpeta de trabajo solo corre cuando tienes Godot instalado. <strong>Exportar</strong> significa empaquetar el juego en un archivo ejecutable (<code>.exe</code> en Windows) o en una página web jugable (<code>index.html</code> + <code>.wasm</code>) para que cualquier persona juegue con un doble clic o desde un enlace en itch.io, sin instalar Godot.</p>
+            <p>Tu carpeta de trabajo solo corre cuando tienes Godot instalado. <strong>Exportar</strong> significa empaquetar el juego en un archivo ejecutable (<code>.exe</code> en Windows) o en una página web jugable en <strong>HTML5</strong> (<code>index.html</code> + <strong>WASM</strong>, <em>WebAssembly</em> <code>.wasm</code>, código rápido para navegador + paquete de recursos <strong>PCK</strong> <code>.pck</code>) para que cualquier persona juegue con un doble clic o desde un enlace en itch.io, sin instalar Godot.</p>
           </div>
           <div class="phase-jump-bar">
             <span><strong>Prepara tu lanzamiento y próximo motor:</strong> verifica requisitos y genera tu prompt de transferencia en el Simulador 9.</span>
@@ -152,14 +155,56 @@
             <summary>Paso a paso · Exportar para Windows (.exe) y Web (HTML5 en itch.io)</summary>
             <ol>
               <li><strong>Instala las plantillas de exportación:</strong> en Godot abre <code>Editor → Administrar plantillas de exportación</code> y descarga el paquete oficial de tu versión una sola vez.</li>
-              <li><strong>Exportar para Windows:</strong> en <code>Proyecto → Exportar → Añadir → Windows Desktop</code>, marca <strong>Embed PCK</strong> (o entrega siempre el <code>.exe</code> y el <code>.pck</code> juntos dentro de una carpeta <code>builds/windows/</code>).</li>
-              <li><strong>Exportar para Web (HTML5):</strong> añade el preset <code>Web</code>, deja <strong>Thread Support</strong> desactivado para evitar el error de <code>SharedArrayBuffer</code> en servidores sin cabeceras especiales, y exporta hacia <code>builds/web/index.html</code> con resolución <code>960×540</code>.</li>
+              <li><strong>Exportar para Windows:</strong> en <code>Proyecto → Exportar → Añadir → Windows Desktop</code>, marca <strong>Embed PCK</strong> (incrustar el paquete <code>.pck</code> con los recursos del juego) o entrega siempre el <code>.exe</code> y el <code>.pck</code> juntos dentro de una carpeta <code>builds/windows/</code>.</li>
+              <li><strong>Exportar para Web (HTML5):</strong> añade el preset <code>Web</code>, deja <strong>Thread Support</strong> (soporte multihilo) desactivado para evitar el bloqueo de <code>SharedArrayBuffer</code> en servidores web que no envían cabeceras especiales de aislamiento entre pestañas (<strong>COOP/COEP</strong>, <em>Cross-Origin Opener/Embedder Policy</em>), y exporta hacia <code>builds/web/index.html</code> con resolución <code>960×540</code>.</li>
               <li><strong>Subir a itch.io:</strong> comprime el contenido de <code>builds/web/</code> en un <code>.zip</code> donde <code>index.html</code> quede en la raíz del archivo comprimido, marca <em>"This file will be played in the browser"</em> y comprueba el juego completo antes de hacerlo público.</li>
             </ol>
           </details>
 
+          <details class="accordion-card">
+            <summary>A quién le va a correr tu juego: plataformas objetivo y niveles de equipo</summary>
+            <p>Publicar no es solo generar el archivo. Es decidir en qué equipos quieres que funcione y decirlo en la página del juego, porque un jugador que descarga algo que no le corre no vuelve. Define tus niveles antes de exportar, no después de los primeros reclamos.</p>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Objetivo</th>
+                    <th>Qué debes probar antes de publicar</th>
+                    <th>Lo que falla con más frecuencia</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Windows de escritorio</strong></td>
+                    <td>Ejecutar la compilación en un equipo distinto al tuyo, sin Godot instalado y desde una carpeta con espacios y tildes en el nombre.</td>
+                    <td>Rutas que solo existen en tu equipo y archivos de datos que olvidaste empaquetar.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Navegador web</strong></td>
+                    <td>Abrir la página subida en un celular y en un navegador distinto al tuyo; revisar la consola del navegador.</td>
+                    <td>Nombres de archivo con mayúsculas y tildes, que en el servidor sí distinguen; audio que no arranca hasta que el jugador interactúa; memoria agotada en equipos modestos.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Portátil sin tarjeta gráfica dedicada</strong></td>
+                    <td>Medir el tiempo de fotograma con los monitores de rendimiento en el nivel más cargado del juego.</td>
+                    <td>Dar por bueno el rendimiento porque en tu equipo va fluido.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Celular o tableta</strong></td>
+                    <td>Controles del tamaño de un dedo, texto legible a esa distancia y la pantalla en vertical y en horizontal.</td>
+                    <td>Interfaz pensada para teclado y botones diminutos que nadie puede acertar.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Declara los requisitos en la página del juego:</strong> sistema operativo, si necesita tarjeta gráfica dedicada, cuánta memoria pide y con qué controles se juega. Una línea honesta evita la mayoría de los comentarios negativos. Y si tu juego es 3D, el presupuesto por plataforma del Módulo 8 es justamente lo que sustenta esa declaración.</p>
+          </details>
+
           <section class="quiz-card" data-quiz-block aria-labelledby="m9-quiz-titulo">
-            <h3 id="m9-quiz-titulo">Comprobación rápida · 3 preguntas antes de pasar a la comparación</h3>
+            <div class="lab-header">
+              <h3 id="m9-quiz-titulo">Comprobación rápida · 3 preguntas antes de pasar a la comparación</h3>
+              <button type="button" class="btn" data-quiz-reset>Reiniciar chequeo</button>
+            </div>
             <div class="quiz-question" data-quiz-question data-correct="1">
               <p><strong>1. ¿Por qué un juego exportado a HTML5 puede cargar perfecto en Windows dentro de Godot, pero fallar en itch.io con un sprite faltante?</strong></p>
               <div class="btn-row">
@@ -167,7 +212,7 @@
                 <button type="button" class="btn" data-quiz-option data-why="Correcto: Windows ignora diferencias entre Guardiana.png y guardiana.png, pero los servidores web Linux exigen coincidencia exacta en minúsculas.">Porque los servidores web distinguen mayúsculas y minúsculas en los nombres de archivo.</button>
                 <button type="button" class="btn" data-quiz-option data-why="itch.io permite proyectos HTML5 gratuitos sin activar hilos especiales si dejas Thread Support desactivado.">Porque itch.io exige comprar una licencia comercial antes de probar.</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="quiz-question" data-quiz-question data-correct="0">
               <p><strong>2. ¿Qué ajuste conviene desactivar en el preset Web de Godot para evitar el bloqueo por <code>SharedArrayBuffer</code> en itch.io si tu juego 2D no usa hilos paralelos?</strong></p>
@@ -176,7 +221,7 @@
                 <button type="button" class="btn" data-quiz-option data-why="La resolución del proyecto no controla las cabeceras de seguridad COOP/COEP del navegador.">Cambiar la resolución a 1920×1080.</button>
                 <button type="button" class="btn" data-quiz-option data-why="El archivo project.godot no se incluye suelto en itch.io; va compilado dentro del paquete web.">Eliminar el archivo <code>project.godot</code>.</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="quiz-question" data-quiz-question data-correct="2">
               <p><strong>3. ¿Qué archivo debe quedar en la raíz exacta del <code>.zip</code> cuando subes una versión HTML5 a itch.io?</strong></p>
@@ -185,7 +230,7 @@
                 <button type="button" class="btn" data-quiz-option data-why="La carpeta completa de código fuente no es una build exportada para navegador.">La carpeta raíz con <code>.godot/</code>.</button>
                 <button type="button" class="btn" data-quiz-option data-why="Correcto: itch.io busca index.html junto a los archivos .wasm, .pck y .js exportados por Godot."><code>index.html</code> junto al <code>.pck</code> y <code>.wasm</code> exportados.</button>
               </div>
-              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-feedback hidden role="status"></div>
             </div>
             <div class="lab-result" data-quiz-summary data-state="reset" role="status"><p>Responde las 3 preguntas para verificar tu comprensión del módulo.</p></div>
           </section>
@@ -229,7 +274,7 @@
               <strong>Prompt CRTT+L #1 · Traducir Centinela del Faro a otro género en Godot 4</strong>
               <button type="button" class="btn" data-copy-target="#prompt-m9-1">Copiar prompt</button>
             </div>
-            <pre><code id="prompt-m9-1">Contexto: Ya domino la arquitectura modular de Centinela del Faro en Godot 4.3 (EstadoJuego, HUD, señales, audio WAV y guardado JSON).
+            <pre><code id="prompt-m9-1">Contexto: Ya domino la arquitectura modular de Centinela del Faro en Godot 4.7 (EstadoJuego, HUD, señales, audio WAV y guardado JSON).
 Rol: Actúa como arquitecto senior de videojuegos en Godot 4.
 Tarea: Transforma ese molde base en un juego de [plataformas 2D / RPG por turnos / roguelite arena], detallando qué archivos se reutilizan intactos, qué cambia en jugador.gd y los primeros 3 micro-hitos.
 Tono: Claro, estructurado y en español de Colombia (es-CO).
@@ -238,7 +283,7 @@ Límites: No generes todo el juego en una sola respuesta; entrega pasos verifica
 
           <article class="prompt-box">
             <div class="prompt-box-header">
-              <strong>Prompt CRTT+L #2 · Migrar el molde hacia Unity (C#) o Phaser 3 (TS)</strong>
+              <strong>Prompt CRTT+L #2 · Migrar el molde hacia Unity (C#) o Phaser 3 (TypeScript / TS)</strong>
               <button type="button" class="btn" data-copy-target="#prompt-m9-2">Copiar prompt</button>
             </div>
             <pre><code id="prompt-m9-2">Contexto: Quiero reconstruir la arquitectura de Centinela del Faro ahora en [Unity C# / Phaser 3 TypeScript] manteniendo separación de estado global, entidades, UI y guardado local.
@@ -294,6 +339,29 @@ Límites: No inventes librerías externas de pago ni omitas la verificación de 
             </div>
           </section>
 
+          <section class="lab-card" data-classification="comprobación estática" aria-labelledby="lab9-release-titulo">
+            <div class="lab-header">
+              <h3 id="lab9-release-titulo">Semáforo visual · Qué falta para publicar de verdad</h3>
+              <span class="badge">Clasificación: comprobación estática</span>
+            </div>
+            <p>Marca solo lo que ya comprobaste de verdad sobre la compilación, no lo que piensas hacer. El semáforo es útil justamente cuando está en rojo.</p>
+            <ul class="checklist-stack">
+              <li class="checklist-item"><input type="checkbox" id="rel-equipo" data-release-check="probadoOtroEquipo" /><label for="rel-equipo">Probé la compilación en un equipo distinto al mío, sin Godot instalado.</label></li>
+              <li class="checklist-item"><input type="checkbox" id="rel-nombres" data-release-check="nombresEnMinuscula" /><label for="rel-nombres">Ningún archivo del proyecto tiene tildes ni mayúsculas en su nombre.</label></li>
+              <li class="checklist-item"><input type="checkbox" id="rel-licencias" data-release-check="licenciasRegistradas" /><label for="rel-licencias">Registré origen, licencia y fecha de consulta de cada activo, incluidos los de IA.</label></li>
+              <li class="checklist-item"><input type="checkbox" id="rel-pausa" data-release-check="pausaReinicio" /><label for="rel-pausa">Pausar y reiniciar funcionan sin cerrar el juego.</label></li>
+              <li class="checklist-item"><input type="checkbox" id="rel-requisitos" data-release-check="requisitosDeclarados" /><label for="rel-requisitos">La página del juego declara sistema, memoria, tarjeta gráfica y controles.</label></li>
+            </ul>
+            <div class="btn-row">
+              <button type="button" class="btn" id="lab9-release-reset" data-lab-reset>Reiniciar semáforo</button>
+            </div>
+            <canvas id="lab9-release-canvas" class="visual-lab-canvas" width="600" height="180" aria-label="Semáforo de cinco comprobaciones de publicación con barra de avance en porcentaje"></canvas>
+            <div class="lab-result" id="lab9-release-status" data-state="reset" role="status">
+              <strong>Semáforo listo</strong>
+              <p>Marca cada comprobación que ya hiciste sobre tu compilación.</p>
+            </div>
+          </section>
+
           <section class="exercise-ladder" aria-labelledby="m9-ladder-titulo">
             <h3 id="m9-ladder-titulo">Escalera de 3 ejercicios · Cierre, publicación real y transferencia</h3>
             <article class="exercise-step card-subtle">
@@ -307,7 +375,7 @@ Límites: No inventes librerías externas de pago ni omitas la verificación de 
             <article class="exercise-step card-subtle">
               <span class="badge badge-warn">Ejercicio B · Modificar con pistas (completa el prompt CRTT+L)</span>
               <p>Completa la <strong>Tarea</strong> y los <strong>Límites</strong> para preparar la exportación Web de tu juego hacia itch.io:</p>
-              <pre><code id="prompt-m9-exb">Contexto: Mi proyecto en Godot 4.3 funciona con F5 en Windows (960x540) y quiero publicarlo en HTML5 (itch.io) dentro de builds/web/.
+              <pre><code id="prompt-m9-exb">Contexto: Mi proyecto en Godot 4.7 funciona con F5 en Windows (960x540) y quiero publicarlo en HTML5 (itch.io) dentro de builds/web/.
 Rol: Actúa como ingeniero de lanzamiento para videojuegos independientes.
 Tarea: [Completa aquí: pide la lista exacta de verificación de preset Web, tamaño de ventana, prueba en carpeta limpia y archivo index.html dentro del .zip].
 Tono: Directo, accionable y en español de Colombia (es-CO).
@@ -322,6 +390,66 @@ Límites: [Completa aquí: exige mantener SharedArrayBuffer desactivado si no us
               <p>Exporta tu segundo juego propio paralelo a Web (HTML5) o Windows, pruébalo en una carpeta limpia fuera del editor, publícalo en <strong>itch.io</strong> (puede ser como borrador privado o público) y descarga tu <strong>Portafolio de Evidencias</strong> completo en la Fase 4.</p>
             </article>
           </section>
+
+          <section class="card-subtle" data-godot-hands-on aria-labelledby="m9-manos-titulo">
+            <div class="hands-on-header">
+              <h3 id="m9-manos-titulo">Manos a la obra en Godot 4 · Exportación limpia en 5 pasos para PC y Web (itch.io)</h3>
+              <span class="badge">8 min en Godot 4</span>
+            </div>
+            <p>Nunca subas la carpeta cruda de tu proyecto. Sigue esta secuencia exacta en el editor para generar un paquete jugable y probarlo antes de publicar.</p>
+            <figure class="figure-slot">
+              <svg role="img" aria-label="Flujo de publicación: Proyecto Exportar en Godot 4 genera builds web fuera del repositorio, prueba local con servidor HTTP en puerto 8080, compresión en ZIP y subida a itch.io" viewBox="0 0 840 155">
+                <rect x="15" y="25" width="185" height="96" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"></rect>
+                <text x="30" y="53" fill="var(--accent-strong)" font-size="13" font-weight="700">1. Preset Web / PC</text>
+                <text x="30" y="75" fill="var(--text-main)" font-size="11">Proyecto → Exportar</text>
+                <text x="30" y="95" fill="var(--text-muted)" font-size="10">Sin Thread Support</text>
+                <line x1="200" y1="73" x2="230" y2="73" stroke="var(--accent)" stroke-width="2.5"></line>
+
+                <rect x="230" y="25" width="190" height="96" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+                <text x="245" y="53" fill="var(--accent-strong)" font-size="13" font-weight="700">2. Carpeta aislada</text>
+                <text x="245" y="75" fill="var(--text-main)" font-size="11">../builds/web/index.html</text>
+                <text x="245" y="95" fill="var(--text-muted)" font-size="10">Fuera de .godot/ y .gd</text>
+                <line x1="420" y1="73" x2="450" y2="73" stroke="var(--accent)" stroke-width="2.5"></line>
+
+                <rect x="450" y="25" width="190" height="96" rx="10" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2"></rect>
+                <text x="465" y="53" fill="var(--warn)" font-size="13" font-weight="700">3. Prueba HTTP local</text>
+                <text x="465" y="75" fill="var(--text-main)" font-size="11">http.server 8080</text>
+                <text x="465" y="95" fill="var(--text-muted)" font-size="10">Juega partida completa</text>
+                <line x1="640" y1="73" x2="670" y2="73" stroke="var(--ok)" stroke-width="2.5"></line>
+
+                <rect x="670" y="25" width="155" height="96" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"></rect>
+                <text x="685" y="53" fill="var(--ok)" font-size="13" font-weight="700">4. ZIP en itch.io</text>
+                <text x="685" y="75" fill="var(--text-main)" font-size="11">index.html en raíz</text>
+                <text x="685" y="95" fill="var(--text-muted)" font-size="10">Jugable en navegador</text>
+              </svg>
+              <figcaption>Diagrama práctico 9: secuencia exacta para que tu juego corra en cualquier computador o navegador sin archivos faltantes.</figcaption>
+            </figure>
+            <ol class="steps-list">
+              <li><strong>Instala plantillas una sola vez:</strong> en Godot 4 ve a <strong>Editor → Gestionar plantillas de exportación</strong> y presiona <em>Descargar e instalar</em> para tu versión exacta.</li>
+              <li><strong>Crea los presets:</strong> abre <strong>Proyecto → Exportar → Añadir…</strong> y agrega <strong>Web</strong> (para jugar en navegador en itch.io) y/o <strong>Windows Desktop</strong>.</li>
+              <li><strong>Exporta en carpeta aparte:</strong> crea una carpeta fuera de <code>centinela-del-faro/</code> (por ejemplo <code>../builds/web/</code>), guarda el archivo principal como <code>index.html</code> (en Web) y deja <em>Thread Support</em> desactivado para máxima compatibilidad en itch.io.</li>
+              <li><strong>Prueba fuera del editor:</strong> en Windows abre el <code>.exe</code> en una carpeta aislada; en Web ejecuta <code>python -m http.server 8080</code> dentro de <code>builds/web/</code> y juega una partida completa.</li>
+              <li><strong>Comprime y sube:</strong> empaqueta el contenido interno de <code>builds/web/</code> en un <code>.zip</code> (donde <code>index.html</code> quede en la raíz del ZIP) y súbelo a itch.io marcando <em>This file will be played in the browser</em>.</li>
+            </ol>
+            <pre><code># Estructura exacta del ZIP para itch.io Web (sin carpeta .godot/ ni .gd sueltos):
+mi_juego_web.zip
+├── index.html
+├── index.js
+├── index.wasm
+└── index.pck</code></pre>
+            <article class="prompt-box">
+              <div class="prompt-box-header">
+                <strong>Prompt CRTT+L #3 · Auditar tu exportación de Godot 4 antes de subirla a itch.io</strong>
+                <button type="button" class="btn" data-copy-target="#prompt-m9-3">Copiar prompt</button>
+              </div>
+              <pre><code id="prompt-m9-3">Contexto: Acabo de exportar mi juego en Godot 4.7 (preset Web y Windows Desktop) y quiero evitar los errores típicos de pantalla negra o rutas rotas al publicarlo en itch.io.
+Rol: Actúa como ingeniero de lanzamiento y QA para juegos independientes.
+Tarea: Revisa esta lista de archivos exportados y entrégame un checklist de verificación previa (resolución 960x540, sensibilidad a mayúsculas en rutas res://, prueba local con servidor HTTP y ajustes de ventana en itch.io).
+Tono: Directo y en español de Colombia (es-CO).
+Límites: No sugieras subir la carpeta fuente con project.godot ni activar hilos SharedArrayBuffer si el juego es 2D ligero.</code></pre>
+            </article>
+            <p><strong>Comprobación observable:</strong> el juego carga desde <code>http://localhost:8080</code> (o desde el <code>.exe</code> aislado) sin errores en consola del navegador.</p>
+          </section>
         </div>
 
         <div id="m9-fase-4" class="phase-panel" role="tabpanel" hidden>
@@ -330,7 +458,7 @@ Límites: [Completa aquí: exige mantener SharedArrayBuffer desactivado si no us
             <li class="checklist-item"><input type="checkbox" id="chk-m9-v" data-vera-check="m9-v" /><label for="chk-m9-v"><strong>V · Verificar:</strong> Revisaste licencias y rutas en minúsculas antes de empaquetar.</label></li>
             <li class="checklist-item"><input type="checkbox" id="chk-m9-e" data-vera-check="m9-e" /><label for="chk-m9-e"><strong>E · Examinar:</strong> Validaste los cuatro estados del Simulador 9 y exportaste o planeaste tu build Web/PC.</label></li>
             <li class="checklist-item"><input type="checkbox" id="chk-m9-r" data-vera-check="m9-r" /><label for="chk-m9-r"><strong>R · Revisar:</strong> Confirmaste que tu nuevo proyecto propio nace con GDD acotado, Git y <code>PROJECT_CONTEXT.md</code>.</label></li>
-            <li class="checklist-item"><input type="checkbox" id="chk-m9-a" data-vera-check="m9-a" /><label for="chk-m9-a"><strong>A · Atribuir:</strong> Consolidaste y descargaste tu Portafolio de Evidencias en Markdown.</label></li>
+            <li class="checklist-item"><input type="checkbox" id="chk-m9-a" data-vera-check="m9-a" /><label for="chk-m9-a"><strong>A · Atribuir:</strong> Consolidaste y descargaste tu Portafolio de Evidencias en Markdown, con los créditos y las licencias de todos los activos que viajan en la compilación publicada.</label></li>
           </ul>
 
           <div class="evidence-station" data-evidence-station="H09">
@@ -341,7 +469,7 @@ Límites: [Completa aquí: exige mantener SharedArrayBuffer desactivado si no us
             </div>
             <div class="btn-row">
               <button type="button" class="btn" data-evidence-save>Guardar en Portafolio</button>
-              <span data-evidence-status></span>
+              <span data-evidence-status role="status"></span>
             </div>
           </div>
 
@@ -450,7 +578,14 @@ void AJugadorCentinela::RecogerCristal() {
         </div>
       </section>
 
+      <section class="card" data-comprender-mejor aria-label="Para comprender mejor">
+        <h2>Para comprender mejor</h2>
+        <p>Publicar es como entregar una casa: no basta con que la casa exista, debe abrir la puerta con la llave del dueño. La carpeta limpia en otro equipo es esa llave.</p>
+        <div class="callout callout-ok"><strong>¿Cómo sé que lo hice bien?</strong><p>Si alguien descarga tu juego desde la página pública, lo abre sin instalar Godot y encuentra los créditos dentro del juego, la publicación está completa. El siguiente paso es la <a href="ruta-profesional.html">Ruta Profesional</a>.</p></div>
+      </section>
+
       <footer class="portal-footer">
+        <a class="btn" href="ruta-profesional.html">Ruta Profesional: tu próximo juego</a>
         <a class="btn" href="modulo-11-ia-enemigos-navegacion.html">← Módulo 11 · IA de Enemigos</a>
         <span class="badge">Cierre tras ruta recomendada: M8 → M10 → M11 → M9</span>
         <a class="btn" href="modulo-8-salto-2d-a-3d.html">← Módulo 8</a>
@@ -461,6 +596,7 @@ void AJugadorCentinela::RecogerCristal() {
 
   <script defer src="devbrain-prose.js" data-devbrain-prose-runtime></script>
   <script defer src="js/data/guide-catalog.js"></script>
+  <script defer src="js/registro-entregables.js"></script>
   <script defer src="js/core/store.js"></script>
   <script defer src="js/core/simulators-foundation.js"></script>
   <script defer src="js/core/simulators-production.js"></script>
@@ -469,5 +605,7 @@ void AJugadorCentinela::RecogerCristal() {
   <script defer src="js/ui/portal-ui.js"></script>
   <script defer src="js/ui/labs-ui.js"></script>
   <script defer src="js/ui/quiz-ui.js"></script>
+  <script defer src="js/core/simulators-visual-extra.js"></script>
+  <script defer src="js/ui/visual-labs-extra-ui.js"></script>
 </body>
 </html>
