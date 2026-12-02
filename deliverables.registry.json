@@ -14,11 +14,10 @@
         "evidenceType": "conocimiento",
         "artifacts": [
           "H01",
-          "H02",
-          "H08"
+          "H02"
         ],
-        "criterion": "Traduce conceptos web/CRUD a bucle en tiempo real, fundamenta la elección entre 8 motores y mapea arquitectura 2D a 3D optimizada.",
-        "instrument": "Simuladores 1, 2 y 8 + listas de chequeo V.E.R.A.",
+        "criterion": "Traduce conceptos web/CRUD a bucle en tiempo real y fundamenta la elección entre 8 motores del mercado.",
+        "instrument": "Simuladores 1 y 2 + listas de chequeo V.E.R.A.",
         "learningResult": "RAP-01"
       },
       {
@@ -28,10 +27,11 @@
           "H04",
           "H05",
           "H07",
+          "H08",
           "H10"
         ],
-        "criterion": "Acota un GDD a corte vertical, define arte y audio coherentes, configura entorno con CRTT+L y Git, y depura balanceo y errores de consola.",
-        "instrument": "Simuladores 3, 4, 5 y 7 + comprobaciones V.E.R.A.",
+        "criterion": "Acota un GDD a corte vertical, define arte y audio coherentes, configura entorno con CRTT+L y Git, depura balanceo, mide presupuesto 3D y diseña red autoritativa.",
+        "instrument": "Simuladores 3, 4, 5, 7, 8 y 10 + comprobaciones V.E.R.A.",
         "learningResult": "RAP-02"
       },
       {
@@ -41,8 +41,8 @@
           "H09",
           "H11"
         ],
-        "criterion": "Consolida el proyecto ejecutable Centinela del Faro en Godot 4 y completa la lista de publicación y transferencia a otros motores o géneros.",
-        "instrument": "Simuladores 6 y 9 + validación estructural de centinela-del-faro/ y Portafolio de Evidencias",
+        "criterion": "Consolida el proyecto ejecutable Centinela del Faro en Godot 4 con IA táctica en Zona 3 y completa la lista de publicación y transferencia a otros motores o géneros.",
+        "instrument": "Simuladores 6, 9 y 11 + validación estructural de centinela-del-faro/ y Portafolio de Evidencias",
         "learningResult": "RAP-04"
       }
     ]

@@ -83,6 +83,22 @@
             <span><strong>¿Quieres comprobarlo ahora?</strong> Mira la carrera en vivo entre 30, 60 y 144 FPS en el Simulador 1.</span>
             <button type="button" class="btn btn-primary" data-jump-phase="m1-fase-3">Probar Simulador 1 en vivo →</button>
           </div>
+          <section class="mental-map-card" data-mental-map aria-label="Mapa mental del proceso del Módulo 1">
+            <div class="layer-badge-row">
+              <span class="layer-pill layer-pill-essential">Ruta Esencial · Imagen mental del Módulo 1</span>
+              <span class="layer-pill layer-pill-depth">Profundización plegable más abajo</span>
+            </div>
+            <div class="mental-map-steps">
+              <article class="mental-map-step"><strong>1. Qué traes</strong><p>Tu lógica web CRUD: peticiones HTTP, DOM y tablas SQL.</p></article>
+              <article class="mental-map-step"><strong>2. Qué ocurre por dentro</strong><p>El juego corre 60 fotos/s leyendo teclas y multiplicando por <code>delta</code>.</p></article>
+              <article class="mental-map-step"><strong>3. Qué cambia en el juego</strong><p>Tu guardiana se mueve igual a 30, 60 o 144 FPS sin congelarse por SQL.</p></article>
+              <article class="mental-map-step"><strong>4. Siguiente paso</strong><p>Elegir en el Módulo 2 el motor donde vivirá este bucle.</p></article>
+            </div>
+            <figure class="figure-slot editorial-figure">
+              <img src="img/m1-gameloop-escena.png" alt="Ilustración editorial del bucle de juego continuo a 60 fotogramas por segundo: cuadros de animación en circuito cerrado mostrando a la guardiana avanzar paso a paso con teclas y un cristal luminoso." />
+              <figcaption>Imagen mental del Módulo 1: el juego no espera un clic; gira en un ciclo continuo que lee teclas, calcula con <code>deltaTime</code> y redibuja cada fotograma.</figcaption>
+            </figure>
+          </section>
           <h2>Tu experiencia web traducida a videojuegos</h2>
           <p>No empiezas en blanco: casi toda pieza de un videojuego tiene un equivalente directo en desarrollo web tradicional. Observa esta traducción antes de tocar un motor:</p>
           <div class="table-scroll">
@@ -158,8 +174,8 @@
             <p><strong>No montes PostgreSQL ni APIs REST</strong> (interfaces de programación web bajo arquitectura <em>Representational State Transfer</em>) para guardar la posición del personaje por cuadro ni el avance de un juego de un jugador. Mover consultas de red dentro del bucle de 60 FPS congela la pantalla. Usa memoria rápida durante la partida y un archivo local JSON (como <code>user://save.json</code>) al completar zonas o pausar; reserva servidores remotos solo para multijugador en línea o tablas de récords globales.</p>
           </div>
 
-          <details class="accordion-card">
-            <summary>Coordenadas 2D y vectores: dónde está (0, 0) y por qué la diagonal no debe ir más rápido</summary>
+          <details class="accordion-card depth-card">
+            <summary><span class="layer-pill layer-pill-depth">Profundización</span> Coordenadas 2D y vectores: dónde está (0, 0) y por qué la diagonal no debe ir más rápido</summary>
             <p>En diseño web o tablas de datos rara vez piensas en píxeles de pantalla como ejes matemáticos. En Godot 2D, la esquina <strong>superior izquierda es <code>(0, 0)</code></strong>: avanzar a la derecha suma en <code>X</code> y bajar suma en <code>Y</code> (al revés que en el colegio).</p>
             <p>Si presionas Derecha y Abajo al mismo tiempo sin normalizar el vector, sumas <code>(1, 1)</code> cuya longitud es <code>√2 ≈ 1,41</code>: tu personaje caminaría <strong>41 % más rápido en diagonal</strong>. Por eso usamos <code>Input.get_vector(...)</code>, que recorta automáticamente esa flecha a longitud <code>1,0</code>.</p>
           </details>

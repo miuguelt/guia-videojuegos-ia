@@ -9,7 +9,11 @@
     :root { --tinta: #1f2a2a; --suave: #5b6b68; --acento: #3f6f5e; --fondo: #fbfaf6; --borde: #d7dcd5; }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, "Segoe UI", sans-serif; color: var(--tinta); background: var(--fondo); line-height: 1.6; }
-    main { inline-size: 100%; padding: clamp(1rem, 4vw, 3rem); }
+    /* La región de lectura se declara contenedor para poder medir su ancho real:
+       la Regla 7.4 fija el umbral de justificación en el ancho de la región, no
+       en el de la pantalla. Con padding de hasta 3rem por lado, una consulta de
+       pantalla justificaría párrafos que todavía no llegan a 40rem. */
+    main { container-type: inline-size; inline-size: 100%; padding: clamp(1rem, 4vw, 3rem); }
     h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin: 0 0 .25rem; color: var(--acento); }
     h2 { font-size: clamp(1.15rem, 2vw, 1.4rem); margin: 2rem 0 .5rem; border-block-end: 2px solid var(--borde); padding-block-end: .25rem; }
     p, li { inline-size: 100%; text-align: start; overflow-wrap: break-word; hyphens: none; }
@@ -22,7 +26,7 @@
     code { font-family: Consolas, monospace; background: #eef2ec; padding: 0 .25rem; border-radius: 4px; }
     .acciones { margin-block: 1rem; }
     .acciones a { color: var(--acento); }
-    @media (min-width: 40rem) { p, li { text-align: justify; text-align-last: start; } }
+    @container (min-width: 40rem) { p, li { text-align: justify; text-align-last: start; } }
     @media print {
       body { background: #fff; }
       main { padding: 0; }

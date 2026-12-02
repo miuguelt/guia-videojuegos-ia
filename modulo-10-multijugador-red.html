@@ -83,6 +83,22 @@
             <span><strong>Pon a prueba tu arquitectura de red:</strong> valida autoridad y tasa de sincronización en el Simulador 10.</span>
             <button type="button" class="btn btn-primary" data-jump-phase="m10-fase-3">Probar Simulador 10 de Red →</button>
           </div>
+          <section class="mental-map-card" data-mental-map aria-label="Mapa mental del proceso del Módulo 10">
+            <div class="layer-badge-row">
+              <span class="layer-pill layer-pill-essential">Ruta Esencial · Imagen mental del Módulo 10</span>
+              <span class="layer-pill layer-pill-depth">Profundización plegable más abajo</span>
+            </div>
+            <div class="mental-map-steps">
+              <article class="mental-map-step"><strong>1. Entrada del cliente</strong><p>Cada jugador envía solo sus intenciones (teclas), nunca su puntaje final.</p></article>
+              <article class="mental-map-step"><strong>2. Árbitro autoritativo</strong><p>El servidor con <code>ENetMultiplayerPeer</code> valida daño, cristales y posición real.</p></article>
+              <article class="mental-map-step"><strong>3. Sincronización acotada</strong><p><code>MultiplayerSynchronizer</code> y <code>@rpc</code> reparten estado a tasa fija con interpolación suave.</p></article>
+              <article class="mental-map-step"><strong>4. Siguiente paso</strong><p>Añadir navegación A* e IA táctica de enemigos en el Módulo 11.</p></article>
+            </div>
+            <figure class="figure-slot editorial-figure">
+              <img src="img/m10-red-servidor-clientes.png" alt="Ilustración editorial de un faro central luminoso actuando como servidor autoritativo conectado mediante pulsos de datos a tres islas de jugadores sincronizados." />
+              <figcaption>Imagen mental del Módulo 10: un solo servidor decide qué ocurrió de verdad y sincroniza el estado hacia todos los clientes conectados.</figcaption>
+            </figure>
+          </section>
           <h2>Del backend web al servidor autoritativo de juego</h2>
 
           <div class="callout callout-warn">
@@ -128,8 +144,8 @@
             <p><strong>No agregues red en el primer prototipo de un curso inicial.</strong> Construye primero el núcleo jugable local (Módulos 1–7) y valida que la mecánica sea divertida en una sola pantalla antes de sumar sincronización por red.</p>
           </div>
 
-          <details class="accordion-card">
-            <summary>Anatomía de <code>@rpc</code> y cómo probar 2 jugadores en un solo computador</summary>
+          <details class="accordion-card depth-card">
+            <summary><span class="layer-pill layer-pill-depth">Profundización</span> Anatomía de <code>@rpc</code> y cómo probar 2 jugadores en un solo computador</summary>
             <p>Una etiqueta <code>@rpc</code> en GDScript marca una función para ejecutarse a través de la red. Sus dos parámetros más importantes dicen <strong>quién puede llamarla</strong> y <strong>si requiere confirmación</strong>:</p>
             <ul>
               <li><code>@rpc("any_peer", "call_local", "reliable")</code>: cualquier cliente puede solicitar una acción (por ejemplo, enviar su dirección o pedir abrir una puerta), pero dentro de esa función el servidor verifica <code>if not multiplayer.is_server(): return</code> antes de cambiar puntajes o inventario.</li>

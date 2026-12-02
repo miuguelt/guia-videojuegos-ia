@@ -1367,3 +1367,41 @@ test("14. Motor de síntesis .wav offline (audio-synth.js) cubre presets, 4 esta
   assert.ok(sandbox.GuideAudioSynth);
   assert.equal(typeof sandbox.GuideAudioSynth.generateWavBytes, "function");
 });
+
+test("15. Doble capa pedagógica, mapas mentales, 13 PNG editoriales y coherencia manifiesto-registro", () => {
+  const moduleFiles = [
+    ["modulo-1-del-crud-al-gameloop.html", "img/m1-gameloop-escena.png"],
+    ["modulo-2-motores-mercado.html", "img/m2-motores-taller.png"],
+    ["modulo-3-gdd-vertical-slice.html", "img/m3-vertical-slice-plano.png"],
+    ["modulo-4-arte-ui-audio.html", "img/m4-estudio-audio-arte.png"],
+    ["modulo-5-entorno-ia-git.html", "img/m5-flujo-ia-git-escena.png"],
+    ["modulo-6-construccion-centinela.html", "img/m6-centinela-escena.png"],
+    ["modulo-7-gamefeel-depuracion.html", "img/m7-gamefeel-laboratorio.png"],
+    ["modulo-8-salto-2d-a-3d.html", "img/m8-faro-3d-escena.png"],
+    ["modulo-9-publicacion-multimotor.html", "img/m9-publicacion-mundos.png"],
+    ["modulo-10-multijugador-red.html", "img/m10-red-servidor-clientes.png"],
+    ["modulo-11-ia-enemigos-navegacion.html", "img/m11-ia-tactica-escena.png"]
+  ];
+
+  for (const [file, pngRel] of moduleFiles) {
+    const html = fs.readFileSync(path.join(ROOT_DIR, file), "utf8");
+    assert.match(html, /data-mental-map/, `${file} debe incluir mapa mental visual en Fase 1`);
+    assert.match(html, /layer-pill-essential/, `${file} debe declarar capa Ruta Esencial`);
+    assert.match(html, /class="accordion-card depth-card"/, `${file} debe marcar acordeones de Profundización`);
+    assert.ok(html.includes(pngRel), `${file} debe referenciar su ilustración editorial ${pngRel}`);
+    assert.ok(fs.existsSync(path.join(ROOT_DIR, pngRel)), `Debe existir ${pngRel} en disco`);
+  }
+
+  const registry = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, "deliverables.registry.json"), "utf8"));
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, "guide.manifest.json"), "utf8"));
+  const byType = { conocimiento: [], "desempeño": [], producto: [] };
+  for (const art of registry.artifacts) {
+    if (byType[art.evidenceType]) byType[art.evidenceType].push(art.id);
+  }
+  for (const entry of registry.submission.competencyMap) {
+    assert.deepEqual(entry.artifacts, byType[entry.evidenceType], `competencyMap debe coincidir con artifacts en ${entry.evidenceType}`);
+  }
+  assert.equal(manifest.evidence.knowledge.length, byType.conocimiento.length);
+  assert.equal(manifest.evidence.performance.length, byType["desempeño"].length);
+  assert.equal(manifest.evidence.product.length, byType.producto.length);
+});

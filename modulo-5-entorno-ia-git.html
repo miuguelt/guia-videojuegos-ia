@@ -90,6 +90,22 @@
             <span><strong>¿Quieres probar un prompt antes de enviarlo?</strong> Audita tus instrucciones CRTT+L en el Simulador 5.</span>
             <button type="button" class="btn btn-primary" data-jump-phase="m5-fase-3">Probar Validador CRTT+L →</button>
           </div>
+          <section class="mental-map-card" data-mental-map aria-label="Mapa mental del proceso del Módulo 5">
+            <div class="layer-badge-row">
+              <span class="layer-pill layer-pill-essential">Ruta Esencial · Imagen mental del Módulo 5</span>
+              <span class="layer-pill layer-pill-depth">Profundización plegable más abajo</span>
+            </div>
+            <div class="mental-map-steps">
+              <article class="mental-map-step"><strong>1. Punto seguro Git</strong><p>Guardas estado sano con <code>git commit</code> antes de cada cambio.</p></article>
+              <article class="mental-map-step"><strong>2. Contexto + CRTT+L</strong><p>Entregas <code>PROJECT_CONTEXT.md</code> y un prompt con límites claros para Godot 4.7.</p></article>
+              <article class="mental-map-step"><strong>3. Prueba en Godot</strong><p>Ejecutas con <kbd>F5</kbd>, lees la consola y ajustas valores <code>@export</code> en el Inspector.</p></article>
+              <article class="mental-map-step"><strong>4. Siguiente paso</strong><p>Construir los 8 micro-hitos de <em>Centinela del Faro</em> en el Módulo 6.</p></article>
+            </div>
+            <figure class="figure-slot editorial-figure">
+              <img src="img/m5-flujo-ia-git-escena.png" alt="Ilustración editorial de un escritorio de desarrollo con pantalla dividida mostrando árbol de nodos y línea de tiempo Git conectados a un prisma de asistencia IA y un plano técnico." />
+              <figcaption>Imagen mental del Módulo 5: tú gobiernas el proyecto con Git y <code>PROJECT_CONTEXT.md</code>; la IA genera parches acotados que verificas en Godot 4.</figcaption>
+            </figure>
+          </section>
           <h2>Tu flujo de trabajo seguro en cuatro pasos repetibles</h2>
           <figure class="figure-slot">
             <svg role="img" aria-label="Ciclo repetible: punto de guardado Git, prompt CRTT+L, prueba en Godot con F5 y revisión V.E.R.A." viewBox="0 0 840 175">
@@ -168,8 +184,8 @@
             <p><strong>No pidas cambios grandes sin hacer commit antes</strong> y nunca olvides indicar la versión exacta (Godot 4.7). La mayoría de errores que frustran a principiantes ocurren porque el asistente genera sintaxis de Godot 3 (<code>move_and_slide(velocity)</code> con argumento) o porque no hay respaldo Git al cual volver.</p>
           </div>
 
-          <details class="accordion-card">
-            <summary>Comandos literales de Git y configuración del Mapa de Entrada (<code>InputMap</code>) en Godot 4</summary>
+          <details class="accordion-card depth-card">
+            <summary><span class="layer-pill layer-pill-depth">Profundización</span> Comandos literales de Git y configuración del Mapa de Entrada (<code>InputMap</code>) en Godot 4</summary>
             <div class="grid-two">
               <div>
                 <h4>4 comandos Git que salvan tu proyecto</h4>
@@ -191,8 +207,8 @@ git restore .             # Si algo falla: vuelve al último punto</code></pre>
             </div>
           </details>
 
-          <details class="accordion-card">
-            <summary>Git y archivos binarios: cuándo necesitas Git LFS y cómo se configura</summary>
+          <details class="accordion-card depth-card">
+            <summary><span class="layer-pill layer-pill-depth">Profundización</span> Git y archivos binarios: cuándo necesitas Git LFS y cómo se configura</summary>
             <p>Git fue diseñado para texto. Guarda cada versión de un archivo de texto como la diferencia respecto de la anterior, y eso lo hace muy eficiente con tu código <code>.gd</code> y tus escenas <code>.tscn</code>. Con un <code>.png</code>, un <code>.wav</code> o un <code>.glb</code> no puede hacer eso: guarda el archivo completo cada vez que cambia. Veinte versiones de una textura de 4 MB son 80 MB en tu repositorio, para siempre, aunque solo exista una en tu carpeta.</p>
             <ul class="steps-list">
               <li><strong>Qué resuelve Git LFS</strong> (<em>Large File Storage</em>, almacenamiento de archivos grandes): guarda en el repositorio un puntero de texto liviano y manda el archivo real a un almacén aparte. Tu historia queda pequeña y clonar vuelve a ser rápido.</li>

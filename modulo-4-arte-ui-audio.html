@@ -83,6 +83,18 @@
             <span><strong>Escucha y previsualiza en vivo:</strong> prueba paleta, escala de sprites y sonido Web Audio en el Simulador 4.</span>
             <button type="button" class="btn btn-primary" data-jump-phase="m4-fase-3">Probar Simulador 4 + Audio →</button>
           </div>
+          <section class="mental-map-card" data-mental-map aria-label="Mapa mental del proceso del Módulo 4">
+            <div class="layer-badge-row">
+              <span class="layer-pill layer-pill-essential">Ruta Esencial · Imagen mental del Módulo 4</span>
+              <span class="layer-pill layer-pill-depth">Profundización plegable más abajo</span>
+            </div>
+            <div class="mental-map-steps">
+              <article class="mental-map-step"><strong>1. Reglas previas</strong><p>Fijas paleta, vista y escala (<code>32×32</code> / <code>48×48</code>) antes de crear archivos.</p></article>
+              <article class="mental-map-step"><strong>2. Fuentes limpias</strong><p>Combinas IA controlada, estudio offline <code>.wav</code> y bancos <strong>CC0</strong> verificados.</p></article>
+              <article class="mental-map-step"><strong>3. Integración Godot</strong><p>Importas PNG sin borrosidad y enrutas audio a buses <code>Master</code>, <code>Musica</code> y <code>Efectos</code>.</p></article>
+              <article class="mental-map-step"><strong>4. Siguiente paso</strong><p>Preparar tu entorno Godot 4, Git y prompts CRTT+L en el Módulo 5.</p></article>
+            </div>
+          </section>
           <h2>Estrategia híbrida de activos para tu videojuego</h2>
           <div class="grid-cards">
             <article class="card-subtle"><h3>1. Prototipo con bloques claros</h3><p>Primero valida colisiones y jugabilidad con cuadrados o círculos limpios (o activos generados localmente como los PNG de <code>centinela-del-faro/assets/sprites/</code>).</p></article>
@@ -161,8 +173,8 @@
             <p><strong>No descargues imágenes al azar de Google Imágenes</strong> ni mezcles un personaje pixel art 16x16 con un enemigo ilustrado en alta definición 2048x2048 y música de cine. Además de verse incoherente (<em>efecto Frankenstein</em>), publicar un juego con activos sin licencia te expone a retiros por derechos de autor.</p>
           </div>
 
-          <details class="accordion-card">
-            <summary>Spritesheets animados (<code>AnimatedSprite2D</code>), mapas por baldosas (<code>TileMapLayer</code>) y partículas (<code>CPUParticles2D</code>)</summary>
+          <details class="accordion-card depth-card">
+            <summary><span class="layer-pill layer-pill-depth">Profundización</span> Spritesheets animados (<code>AnimatedSprite2D</code>), mapas por baldosas (<code>TileMapLayer</code>) y partículas (<code>CPUParticles2D</code>)</summary>
             <ul class="steps-list">
               <li><strong>Hoja de animación (Spritesheet):</strong> es una sola imagen horizontal dividida en cuadros iguales (ej. <code>centinela-del-faro/assets/sprites/guardiana_sheet.png</code> de 128×32 con 4 cuadros de 32×32). En <code>jugador.tscn</code>, el nodo <code>AnimatedSprite2D</code> reproduce <em>reposo</em> o <em>caminar</em> según tu movimiento.</li>
               <li><strong>Mapa por baldosas (<code>TileMapLayer</code>):</strong> en vez de estirar una sola foto gigante de fondo, pintas suelo y muros con bloques reutilizables de 48×48 (<code>TileSet</code>). La Zona 3 (<code>zona_faro_tactico.tscn</code>) ya usa <code>CapaSueloTileMap</code> y <code>CapaMurosTileMap</code> con colisión automática por baldosa.</li>
@@ -551,8 +563,8 @@ Tono: Didáctico, paso a paso y en español de Colombia (es-CO).
 Límites: Usa sintaxis exclusiva de Godot 4 (@onready, linear_to_db), no uses volume_db = 0 para silenciar y valida que los nodos existan antes de llamar .play().</code></pre>
             </article>
 
-            <details class="accordion-card">
-              <summary>Mini-receta en Godot 4 · Cómo importar un sprite animado (<code>AnimatedSprite2D</code>) y actualizar el HUD (<code>CanvasLayer</code>)</summary>
+            <details class="accordion-card depth-card">
+              <summary><span class="layer-pill layer-pill-depth">Profundización</span> Mini-receta en Godot 4 · Cómo importar un sprite animado (<code>AnimatedSprite2D</code>) y actualizar el HUD (<code>CanvasLayer</code>)</summary>
               <ol class="steps-list">
                 <li><strong>Texturas pixeladas sin borrosidad:</strong> en <em>Proyecto → Configuración del proyecto → Renderizado → Texturas</em> deja <code>Default Texture Filter = Nearest</code> (en <code>project.godot</code> ya está en <code>0</code>).</li>
                 <li><strong>Hoja de animación (Spritesheet):</strong> en tu escena del jugador añade <code>AnimatedSprite2D</code>, en <strong>Sprite Frames</strong> crea <em>Nuevo SpriteFrames</em>, Presiona el icono de cuadrícula (<em>Añadir fotogramas desde hoja</em>), selecciona <code>guardiana_sheet.png</code> con <code>4</code> columnas horizontales y <code>1</code> fila, y asigna los cuadros a las animaciones <code>reposo</code> y <code>caminar</code>.</li>

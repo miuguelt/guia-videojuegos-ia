@@ -243,3 +243,13 @@ Entrada, la suite de **43 aserciones** tenía **0 referencias** en el portal, y 
 - **Licencias verificadas y micro-glosas en lenguaje llano (`modulo-4-arte-ui-audio.html`, `modulo-8-salto-2d-a-3d.html`):**
   - Se verificaron en fuentes oficiales (`2026-12-01`) las condiciones de uso comercial y plan gratuito de Meshy, Tripo, Hyper3D Rodin y Adobe Mixamo, se explicaron *PBR*, *rigging* y *topología de cuadriláteros* en lenguaje llano y se corrigieron las erratas `rigea` y `Si te salta uno`.
 - **Cero `404` por favicon (`img/favicon.svg` + 18 páginas HTML):** se creó el icono SVG offline en paleta Verde Salvia y se enlazó en todas las páginas del portal y en `downloads/gdd-centinela-del-faro.html`, con validación automatizada en `tests/portal.test.mjs`.
+
+## Iteración 15 · 2026-12-01 (Rediseño didáctico en doble capa, mapas mentales visuales, 8 PNG editoriales nuevos y coherencia documental)
+- **Doble capa explícita (*Ruta Esencial* + *Profundización*) en los 11 módulos (`modulo-1`..`modulo-11`, `css/components.css`):**
+  - Se incorporó al inicio de la Fase 1 de cada módulo la tarjeta visual `[data-mental-map]` (`.mental-map-card`) con insignias `.layer-pill-essential` / `.layer-pill-depth` y 4 micro-pasos escaneables (`Qué traes → Qué ocurre → Qué cambia en el juego → Siguiente paso`) para formar una imagen mental clara del proceso sin perder profundidad técnica.
+  - Se diferenciaron visualmente los acordeones técnicos avanzados con `.accordion-card.depth-card` e insignia `Profundización` para separar lo indispensable de la referencia extendida.
+- **Cobertura editorial PNG al 100 % en los 11 módulos (`img/`):**
+  - Se generaron y exportaron 8 nuevas ilustraciones editoriales PNG (`1280×720`, paleta Verde Salvia, sin texto incrustado): `m1-gameloop-escena.png`, `m2-motores-taller.png`, `m3-vertical-slice-plano.png`, `m5-flujo-ia-git-escena.png`, `m7-gamefeel-laboratorio.png`, `m9-publicacion-mundos.png`, `m10-red-servidor-clientes.png` y `m11-ia-tactica-escena.png` (sumando **13 ilustraciones PNG** junto a las 5 previas).
+- **Coherencia documental (`deliverables.registry.json`, `guide.manifest.json`, `tests/portal.test.mjs`):**
+  - Se corrigió la desalineación entre `artifacts`, `submission.competencyMap` y `guide.manifest.json` para `H08` (`desempeño`), `H10` (`desempeño`) y `H11` (`producto`), blindando la coherencia y la doble capa con la nueva **Prueba 15** en `tests/portal.test.mjs`.
+- **Validación medida:** `npm run test:ci` en verde (**27/27 pruebas**, **100,00 % funciones**, **99,90 % líneas**, **97,38 % ramas**); `npm run test:godot` con **64 aserciones `PASS:`** (`GODOT_TESTS_PASSED`); `Test-PromptCanon.ps1` código `0` y auditoría de bloques HTML sin incidencias.

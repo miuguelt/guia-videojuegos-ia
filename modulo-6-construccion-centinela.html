@@ -91,6 +91,18 @@
             <span><strong>Juega y prueba las señales en vivo:</strong> salta al inspector visual, al mini-juego espejo y al validador JSON.</span>
             <button type="button" class="btn btn-primary" data-jump-phase="m6-fase-3">Jugar Mini-Centinela y Ver Señales →</button>
           </div>
+          <section class="mental-map-card" data-mental-map aria-label="Mapa mental del proceso del Módulo 6">
+            <div class="layer-badge-row">
+              <span class="layer-pill layer-pill-essential">Ruta Esencial · Imagen mental del Módulo 6</span>
+              <span class="layer-pill layer-pill-depth">Profundización plegable más abajo</span>
+            </div>
+            <div class="mental-map-steps">
+              <article class="mental-map-step"><strong>1. Hito 0 en editor</strong><p>Creas carpeta propia, 6 acciones de entrada y 5 capas físicas antes de pedir código.</p></article>
+              <article class="mental-map-step"><strong>2. Micro-hitos 1 a 5</strong><p>Armas Autoload, jugador, muros, cristales con señal y dron con máquina de estados.</p></article>
+              <article class="mental-map-step"><strong>3. Micro-hitos 6 a 8</strong><p>Cierras HUD con anclas, baliza a Zona 2, menú y guardado seguro en JSON.</p></article>
+              <article class="mental-map-step"><strong>4. Siguiente paso</strong><p>Pulir sensación de juego y depurar errores con V.E.R.A. en el Módulo 7.</p></article>
+            </div>
+          </section>
           <h2>Orden de construcción desde la primera línea (un hito 0 de preparación y 8 micro-hitos verificables)</h2>
           <ol class="steps-list">
             <li><strong>Hito 0 · Proyecto, Mapa de Entrada y capas de física:</strong> antes de la primera línea de código hay que crear el proyecto, declarar las 6 acciones de entrada y nombrar las 5 capas de colisión. Sin esto, el jugador del Hito 2 no se mueve y las colisiones del Hito 4 no se detectan, <em>sin que aparezca ningún error en rojo</em>.</li>
@@ -176,8 +188,8 @@
 
           <h2>La respuesta: lectura guiada de <code>jugador.gd</code> y <code>dron_patrulla.gd</code></h2>
           <p>Esto es la solución del Hito 2 y del Hito 5 ya resueltos, explicada bloque por bloque. Consúltala cuando tu versión no se comporte como esperas o cuando quieras comparar lo que te devolvió la IA con una referencia revisada. <strong>Ábrela después de intentar el hito, no antes:</strong> leer la respuesta primero es lo que convierte este módulo en un recorrido de lectura en lugar de una construcción.</p>
-          <details class="accordion-card">
-            <summary>Ver la lectura guiada de los dos scripts (es la respuesta, no el enunciado)</summary>
+          <details class="accordion-card depth-card">
+            <summary><span class="layer-pill layer-pill-depth">Profundización</span> Ver la lectura guiada de los dos scripts (es la respuesta, no el enunciado)</summary>
           <div class="grid-two">
             <article class="card-subtle">
               <h3>Qué hace cada bloque de <code>scripts/jugador.gd</code></h3>
@@ -202,8 +214,8 @@
           </div>
           </details>
 
-          <details class="accordion-card">
-            <summary>Guía completa: tipos de cuerpos físicos, Capas/Máscaras (<code>Layer/Mask</code>) y resto de scripts</summary>
+          <details class="accordion-card depth-card">
+            <summary><span class="layer-pill layer-pill-depth">Profundización</span> Guía completa: tipos de cuerpos físicos, Capas/Máscaras (<code>Layer/Mask</code>) y resto de scripts</summary>
             <div class="table-scroll">
               <table>
                 <thead>

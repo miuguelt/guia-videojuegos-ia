@@ -83,6 +83,18 @@
             <span><strong>Experimenta con la cámara 3D:</strong> mueve ángulo y muros en el simulador de <code>SpringArm3D</code>.</span>
             <button type="button" class="btn btn-primary" data-jump-phase="m8-fase-3">Probar Simulador 3D y SpringArm3D →</button>
           </div>
+          <section class="mental-map-card" data-mental-map aria-label="Mapa mental del proceso del Módulo 8">
+            <div class="layer-badge-row">
+              <span class="layer-pill layer-pill-essential">Ruta Esencial · Imagen mental del Módulo 8</span>
+              <span class="layer-pill layer-pill-depth">Profundización plegable más abajo</span>
+            </div>
+            <div class="mental-map-steps">
+              <article class="mental-map-step"><strong>1. Equivalencias 2D → 3D</strong><p>Cambias nodos (<code>CharacterBody3D</code>, <code>SpringArm3D</code>) conservando tu misma lógica de juego.</p></article>
+              <article class="mental-map-step"><strong>2. Movimiento y cámara</strong><p>Calculas avance relativo a la cámara aplanada en el suelo y agregas gravedad + salto.</p></article>
+              <article class="mental-map-step"><strong>3. Mallas y presupuesto</strong><p>Importas <code>.glb</code> con licencia verificada y mides triángulos, luces y milisegundos.</p></article>
+              <article class="mental-map-step"><strong>4. Siguiente paso</strong><p>Explorar red autoritativa (Módulo 10), IA táctica (Módulo 11) o cierre (Módulo 9).</p></article>
+            </div>
+          </section>
 
           <div class="callout callout-warn">
             <h3>Antes de empezar: cuándo NO conviene pasar a 3D</h3>
@@ -167,8 +179,8 @@
             <p>La escena declara capas de física 3D con los mismos nombres que las 2D (Muros, Jugador, Cristales, Enemigos, Baliza), así que todo lo que aprendiste sobre capas y máscaras en el Módulo 6 aplica igual.</p>
           </div>
 
-          <details class="accordion-card">
-            <summary>Escala, ejes y origen: por qué los modelos llegan acostados o del tamaño de un edificio</summary>
+          <details class="accordion-card depth-card">
+            <summary><span class="layer-pill layer-pill-depth">Profundización</span> Escala, ejes y origen: por qué los modelos llegan acostados o del tamaño de un edificio</summary>
             <ul class="steps-list">
               <li><strong>Una unidad de Godot es un metro.</strong> No es una convención decorativa: la gravedad, la altura del salto, la velocidad y el alcance del audio 3D están calibrados en metros. Si tu personaje mide 20 unidades, caerá como una pluma y la cámara quedará absurdamente lejos.</li>
               <li><strong>Blender mira hacia arriba con <code>+Z</code>; Godot con <code>+Y</code>.</strong> El exportador de glTF hace la conversión, pero si rotaste el objeto en lugar de rotar su malla, el modelo entra acostado. La regla práctica: deja las rotaciones en cero y aplica las transformaciones antes de exportar.</li>
@@ -178,8 +190,8 @@
             </ul>
           </details>
 
-          <details class="accordion-card">
-            <summary>Qué motor de render elegir en Godot 4 y qué estás renunciando con cada opción</summary>
+          <details class="accordion-card depth-card">
+            <summary><span class="layer-pill layer-pill-depth">Profundización</span> Qué motor de render elegir en Godot 4 y qué estás renunciando con cada opción</summary>
             <p>Godot 4 ofrece tres métodos de render y la elección se hace una vez, al crear el proyecto. No es un detalle: condiciona qué efectos de iluminación puedes usar y en qué equipos corre tu juego.</p>
             <ul class="steps-list">
               <li><strong>Forward+</strong> es el completo. Habilita luz indirecta en tiempo real (<code>SDFGI</code>), oclusión ambiental, reflejos en pantalla y niebla volumétrica. Exige una tarjeta gráfica moderna con soporte de Vulkan y no funciona en equipos antiguos ni en muchos móviles.</li>
@@ -189,8 +201,8 @@
             <p><strong>Centinela del Faro usa Compatibility a propósito</strong> (<code>renderer/rendering_method="gl_compatibility"</code> en <code>project.godot</code>), por dos razones del curso: corre en portátiles sin tarjeta gráfica dedicada y permite la exportación a navegador del Módulo 9. Por eso el prototipo 3D ilumina con un <code>DirectionalLight3D</code> y la luz de ambiente del <code>WorldEnvironment</code>, en lugar de pedirle al motor que calcule el rebote de la luz. Si tu segundo juego necesita iluminación cinematográfica, crea ese proyecto con Forward+ desde el principio y asume el requisito de equipo.</p>
           </details>
 
-          <details class="accordion-card">
-            <summary>Materiales PBR y colisiones automáticas desde el <code>.glb</code></summary>
+          <details class="accordion-card depth-card">
+            <summary><span class="layer-pill layer-pill-depth">Profundización</span> Materiales PBR y colisiones automáticas desde el <code>.glb</code></summary>
             <ul class="steps-list">
               <li><strong>Materiales PBR con dos propiedades bastan para empezar:</strong> <em>Albedo</em> (el color base) y <em>Roughness</em> (0 = brillante como un espejo, 1 = mate como la piedra). Añade <em>Metallic</em> solo cuando el objeto sea realmente metálico; dejarlo a medias es lo que produce ese aspecto plástico tan reconocible.</li>
               <li><strong>Cada material distinto cuesta.</strong> El motor agrupa en un solo dibujo los objetos que comparten material; si cada pieza tiene el suyo, pierdes ese agrupamiento. Para <em>low-poly</em>, un puñado de materiales compartidos rinde mucho mejor que uno por objeto.</li>
@@ -565,8 +577,8 @@ Límites: Reutiliza el enfoque de máquina de estados que ya aplicamos al dron 2
             </div>
           </section>
 
-          <details class="accordion-card">
-            <summary>Animación 3D mínima viable: del <code>.glb</code> al <code>AnimationTree</code></summary>
+          <details class="accordion-card depth-card">
+            <summary><span class="layer-pill layer-pill-depth">Profundización</span> Animación 3D mínima viable: del <code>.glb</code> al <code>AnimationTree</code></summary>
             <p>Un personaje 3D que se desliza sin mover las piernas rompe la ilusión más que cualquier problema de triángulos. La buena noticia es que no necesitas aprender animación: ya sabes máquinas de estados del dron del Módulo 6, y es exactamente el mismo concepto.</p>
             <ul class="steps-list">
               <li><strong>Las animaciones viajan dentro del <code>.glb</code>.</strong> Al importar el modelo, Godot crea un <code>AnimationPlayer</code> con una pista por animación. Si descargaste el personaje de un banco o lo rigeaste con Rigify, ahí están.</li>
@@ -577,8 +589,8 @@ Límites: Reutiliza el enfoque de máquina de estados que ya aplicamos al dron 2
             </ul>
           </details>
 
-          <details class="accordion-card">
-            <summary>Perfilar en Godot en lugar de adivinar, y qué hacer con lo que midas</summary>
+          <details class="accordion-card depth-card">
+            <summary><span class="layer-pill layer-pill-depth">Profundización</span> Perfilar en Godot en lugar de adivinar, y qué hacer con lo que midas</summary>
             <p>Cuando el juego va lento, la tentación es borrar objetos al azar. El camino profesional es medir primero, porque el culpable casi nunca es el que uno sospecha.</p>
             <ul class="steps-list">
               <li><strong>Monitores de rendimiento.</strong> Con el juego corriendo, en el panel de depuración del editor están los monitores. Los que importan en 3D: tiempo de fotograma, tiempo de proceso y de física, <em>draw calls</em> por fotograma, triángulos dibujados y memoria de video. Si el tiempo de fotograma pasa de 16,7 ms, ya sabes que no llegas a 60 cuadros.</li>

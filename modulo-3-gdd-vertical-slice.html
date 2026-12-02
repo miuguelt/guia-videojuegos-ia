@@ -83,6 +83,22 @@
             <span><strong>Dibuja tu propio mapa en vivo:</strong> arma un nivel 8×5 y comprueba si tiene salida jugable.</span>
             <button type="button" class="btn btn-primary" data-jump-phase="m3-fase-3">Probar Constructor de Nivel y Simulador 3 →</button>
           </div>
+          <section class="mental-map-card" data-mental-map aria-label="Mapa mental del proceso del Módulo 3">
+            <div class="layer-badge-row">
+              <span class="layer-pill layer-pill-essential">Ruta Esencial · Imagen mental del Módulo 3</span>
+              <span class="layer-pill layer-pill-depth">Profundización plegable más abajo</span>
+            </div>
+            <div class="mental-map-steps">
+              <article class="mental-map-step"><strong>1. Idea abierta</strong><p>Un concepto amplio con el riesgo de crecer sin fin.</p></article>
+              <article class="mental-map-step"><strong>2. GDD de 1 página</strong><p>Fijas bucle de 30 s, controles, victoria, derrota y 3 métricas de mapa.</p></article>
+              <article class="mental-map-step"><strong>3. Corte vertical</strong><p>Pruebas 1 nivel completo con bloques grises antes de decorar 10 mapas.</p></article>
+              <article class="mental-map-step"><strong>4. Siguiente paso</strong><p>Definir arte y audio coherentes para ese corte en el Módulo 4.</p></article>
+            </div>
+            <figure class="figure-slot editorial-figure">
+              <img src="img/m3-vertical-slice-plano.png" alt="Ilustración editorial isométrica de un corte vertical: bloques geométricos grises sobre una cuadrícula de diseño transformándose en un muelle costero terminado con faro, cristales y dron patrullero." />
+              <figcaption>Imagen mental del Módulo 3: primero valida el recorrido con cajas grises (<em>greyboxing</em>) y luego cierra un solo nivel completo antes de escalar.</figcaption>
+            </figure>
+          </section>
           <h2>Las 6 piezas de un GDD de 1 página (aplicado a Centinela del Faro)</h2>
           <div class="grid-cards">
             <article class="card-subtle"><h3>1. Bucle central (30 segundos)</h3><p>Moverse por el muelle, esquivar el cono del dron, recoger los cristales y cruzar la baliza encendida.</p></article>
@@ -199,8 +215,8 @@
             </article>
           </div>
 
-          <details class="accordion-card">
-            <summary>Plantilla real de GDD de 1 página (lista para copiar a <code>docs/GDD.md</code>)</summary>
+          <details class="accordion-card depth-card">
+            <summary><span class="layer-pill layer-pill-depth">Profundización</span> Plantilla real de GDD de 1 página (lista para copiar a <code>docs/GDD.md</code>)</summary>
             <pre><code># GDD Mínimo · [Nombre de tu juego]
 - Bucle de 30 s: Moverse -&gt; Esquivar peligro -&gt; Recoger objetivo -&gt; Cruzar salida.
 - Cámara y vista: 2D Top-Down fija/suave a 960×540.

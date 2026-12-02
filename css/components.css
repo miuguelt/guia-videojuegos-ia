@@ -829,4 +829,102 @@ kbd {
   object-fit: cover;
 }
 
+/* Doble capa didáctica: Ruta Esencial + Profundización + Mapa mental del proceso */
+.mental-map-card {
+  background: var(--bg-surface);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: clamp(0.95rem, 1.8vw, 1.3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.layer-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.layer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  max-inline-size: 100%;
+}
+
+.layer-pill-essential {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  border: 1px solid var(--accent);
+}
+
+.layer-pill-depth {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  border: 1px dashed var(--border);
+}
+
+.mental-map-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+  gap: 0.65rem;
+}
+
+.mental-map-step {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  padding: 0.7rem 0.85rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+  align-content: start;
+}
+
+.mental-map-step strong {
+  color: var(--accent-strong);
+  font-size: var(--fs-sm);
+}
+
+.mental-map-step p {
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+.mental-map-svg-wrap {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  padding: 0.65rem;
+  overflow-x: auto;
+}
+
+.mental-map-svg-wrap svg {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+details.accordion-card.depth-card {
+  border-style: dashed;
+  background: var(--bg-subtle);
+}
+
+details.accordion-card.depth-card > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+
 

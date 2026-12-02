@@ -83,6 +83,22 @@
             <span><strong>Mueve muros en vivo:</strong> coloca o quita paredes en el tablero táctico y observa cambiar la ruta A* al instante.</span>
             <button type="button" class="btn btn-primary" data-jump-phase="m11-fase-3">Probar Tablero IA y Simulador 11 →</button>
           </div>
+          <section class="mental-map-card" data-mental-map aria-label="Mapa mental del proceso del Módulo 11">
+            <div class="layer-badge-row">
+              <span class="layer-pill layer-pill-essential">Ruta Esencial · Imagen mental del Módulo 11</span>
+              <span class="layer-pill layer-pill-depth">Profundización plegable más abajo</span>
+            </div>
+            <div class="mental-map-steps">
+              <article class="mental-map-step"><strong>1. Malla navegable</strong><p><code>NavigationRegion2D</code> marca el suelo caminable y descarta muros u obstáculos.</p></article>
+              <article class="mental-map-step"><strong>2. Visión honesta</strong><p><code>RayCast2D</code> comprueba línea de visión real: si hay un muro en medio, el dron no te ve.</p></article>
+              <article class="mental-map-step"><strong>3. Alerta justa y ruta A*</strong><p>El dron pausa antes de perseguir y rodea esquinas con <code>NavigationAgent2D</code>.</p></article>
+              <article class="mental-map-step"><strong>4. Siguiente paso</strong><p>Empaquetar y publicar tu proyecto completo en el Módulo 9 (Cierre).</p></article>
+            </div>
+            <figure class="figure-slot editorial-figure">
+              <img src="img/m11-ia-tactica-escena.png" alt="Ilustración editorial de un mapa táctico de patio costero con malla de navegación luminosa rodeando pilares de piedra, un dron con cono de visión ámbar y la guardiana a cubierto." />
+              <figcaption>Imagen mental del Módulo 11: un enemigo justo combina malla de navegación para rodear muros, rayo de visión real y una pausa breve de alerta.</figcaption>
+            </figure>
+          </section>
           <h2>Tres piezas para un enemigo inteligente y justo</h2>
           <ol class="steps-list">
             <li><strong>Malla navegable (<code>NavigationRegion2D</code>):</strong> define por dónde sí puede caminar el enemigo y excluye muros o agua.</li>
@@ -124,8 +140,8 @@
             <p><strong>No llames a <code>target_position = jugador.global_position</code> 60 veces por segundo para 40 enemigos simultáneos.</strong> Actualiza el destino con un <code>Timer</code> cada <code>0,15 s</code> a <code>0,25 s</code> para mantener 60 FPS fluidos en cualquier portátil.</p>
           </div>
 
-          <details class="accordion-card">
-            <summary>Explora la Zona 3 real en Godot: <code>zona_faro_tactico.tscn</code> y <code>DronTactico</code></summary>
+          <details class="accordion-card depth-card">
+            <summary><span class="layer-pill layer-pill-depth">Profundización</span> Explora la Zona 3 real en Godot: <code>zona_faro_tactico.tscn</code> y <code>DronTactico</code></summary>
             <p>El proyecto incluido <code>centinela-del-faro/</code> ya implementa todo este módulo en una tercera zona jugable después de superar la Zona 2:</p>
             <ul>
               <li><strong>Mapa con <code>TileMapLayer</code> y <code>NavigationRegion2D</code>:</strong> <code class="tech-value">scenes/niveles/zona_faro_tactico.tscn</code> usa dos capas modernas de baldosas (<code>CapaSueloTileMap</code> y <code>CapaMurosTileMap</code>) y una malla de navegación horneada alrededor de las columnas.</li>
@@ -133,8 +149,8 @@
             </ul>
           </details>
 
-          <details class="accordion-card">
-            <summary>La misma IA táctica en 3D: <code>NavigationRegion3D</code> y <code>NavigationAgent3D</code></summary>
+          <details class="accordion-card depth-card">
+            <summary><span class="layer-pill layer-pill-depth">Profundización</span> La misma IA táctica en 3D: <code>NavigationRegion3D</code> y <code>NavigationAgent3D</code></summary>
             <p>Lo valioso de esta arquitectura es que la parte difícil —decidir cuándo perseguir, cuándo buscar y cuándo volver— no cambia al pasar a tres dimensiones. La máquina de cinco estados se queda igual. Lo que cambia son los nodos que la mueven y la ven.</p>
             <ul class="steps-list">
               <li><strong>La región navegable se hornea sobre el relieve.</strong> En 2D dibujabas un polígono plano; en 3D, <code>NavigationRegion3D</code> calcula a partir de la geometría de la escena por dónde cabe un agente de cierta altura y radio, y qué pendientes puede subir. Ese cálculo se llama horneado y hay que repetirlo cada vez que mueves el terreno.</li>

@@ -83,6 +83,22 @@
             <span><strong>Calibra velocidades en vivo:</strong> prueba la arena de Game Feel y diagnostica errores de consola en el Simulador 7.</span>
             <button type="button" class="btn btn-primary" data-jump-phase="m7-fase-3">Probar Arena Game Feel y Simulador 7 →</button>
           </div>
+          <section class="mental-map-card" data-mental-map aria-label="Mapa mental del proceso del Módulo 7">
+            <div class="layer-badge-row">
+              <span class="layer-pill layer-pill-essential">Ruta Esencial · Imagen mental del Módulo 7</span>
+              <span class="layer-pill layer-pill-depth">Profundización plegable más abajo</span>
+            </div>
+            <div class="mental-map-steps">
+              <article class="mental-map-step"><strong>1. Juego funcional</strong><p>Ya terminaste los 8 micro-hitos, pero aún se siente rígido o con fallos ocultos.</p></article>
+              <article class="mental-map-step"><strong>2. Pulido y playtesting</strong><p>Ajustas cámara suave, invulnerabilidad justa, <code>Tween</code> y pruebas en silencio con 3 personas.</p></article>
+              <article class="mental-map-step"><strong>3. Depuración V.E.R.A.</strong><p>Lees el error rojo con archivo y línea antes de pedirle a la IA un parche quirúrgico.</p></article>
+              <article class="mental-map-step"><strong>4. Siguiente paso</strong><p>Proyectar tu arquitectura 2D hacia entornos 3D medidos en el Módulo 8.</p></article>
+            </div>
+            <figure class="figure-slot editorial-figure">
+              <img src="img/m7-gamefeel-laboratorio.png" alt="Ilustración editorial de laboratorio de game feel y depuración con control de juego, perillas de ajuste, destello de cristal, arcos de cámara y lupa sobre una onda." />
+              <figcaption>Imagen mental del Módulo 7: el <em>game feel</em> y la depuración se afinan midiendo señales, tiempos y consola, no adivinando.</figcaption>
+            </figure>
+          </section>
           <h2>Cuatro pilares del Game Feel y protocolo de depuración</h2>
           <div class="grid-cards">
             <article class="card-subtle"><h3>1. Cámara suave</h3><p><code>position_smoothing_enabled = true</code> en <code>Camera2D</code> elimina sacudidas bruscas al girar.</p></article>
@@ -154,8 +170,8 @@ efecto.tween_property(_sprite, "modulate:a", 0.0, 0.22)</code></pre>
             <li><strong>Corrige primero señalización y ritmo:</strong> ajusta contraste, velocidad o distancia antes de agregar párrafos de instrucciones en pantalla.</li>
           </ol>
 
-          <details class="accordion-card">
-            <summary>Cómo usar las 3 pestañas del Depurador de Godot 4 y técnicas extra de <em>Game Feel</em></summary>
+          <details class="accordion-card depth-card">
+            <summary><span class="layer-pill layer-pill-depth">Profundización</span> Cómo usar las 3 pestañas del Depurador de Godot 4 y técnicas extra de <em>Game Feel</em></summary>
             <ul class="steps-list">
               <li><strong>Pestaña <em>Errores</em> (abajo):</strong> copia el mensaje rojo completo con nombre de archivo y línea antes de consultar a la IA.</li>
               <li><strong>Pestaña <em>Pila de llamadas (Stack Frames)</em>:</strong> muestra qué función llamó a cuál antes del fallo (ideal para encontrar rutas nulas <code>null instance</code>).</li>
@@ -164,8 +180,8 @@ efecto.tween_property(_sprite, "modulate:a", 0.0, 0.22)</code></pre>
             </ul>
           </details>
 
-          <details class="accordion-card">
-            <summary>Medir antes de optimizar: monitores de rendimiento y perfilador de Godot</summary>
+          <details class="accordion-card depth-card">
+            <summary><span class="layer-pill layer-pill-depth">Profundización</span> Medir antes de optimizar: monitores de rendimiento y perfilador de Godot</summary>
             <p>Cuando el juego se siente lento, la reacción instintiva es borrar cosas al azar. El camino profesional es el contrario: medir primero, porque el culpable casi nunca es el que uno sospecha. A 60 cuadros por segundo tienes <strong>16,7 ms</strong> por fotograma para todo; a 30, tienes 33,3 ms. Esa cifra es tu presupuesto y conviene tenerla presente.</p>
             <ul class="steps-list">
               <li><strong>Monitores de rendimiento.</strong> Con el juego corriendo desde el editor, el panel de depuración muestra gráficas en vivo. Las tres que importan: tiempo de fotograma (si pasa de 16,7 ms no llegas a 60 cuadros), tiempo de proceso y tiempo de física. Separar proceso de física te dice de inmediato si el problema está en tu lógica o en las colisiones.</li>
